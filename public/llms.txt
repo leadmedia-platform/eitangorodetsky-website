@@ -15,12 +15,12 @@
 - [Where Gen-AI actually moves marketing ROI — and where it's theatre](https://eitangorodetsky.com/writing/where-ai-moves-roi): The compounding test for separating AI leverage from AI theatre.
 - [AI governance that speeds you up — govern the blast radius, not the intelligence](https://eitangorodetsky.com/writing/ai-governance-blast-radius): Governance as an accelerator; control what AI can touch, not what it can think.
 - [What AI actually cites — a 3,050-answer audit](https://eitangorodetsky.com/writing/what-ai-actually-cites): Original analysis of 3,050 AI answers — two thirds cite a source, the engines (ChatGPT, Claude, Google AI Overviews) disagree on which, and citable surfaces invert by category.
-
-## Frameworks
-- [The AI-native maturity ladder](https://eitangorodetsky.com/writing/ai-native-marketing-operation): Tools → Assistants → Colleagues → Operating system.
-- [The compounding test](https://eitangorodetsky.com/writing/where-ai-moves-roi): Does it touch the real system, remember across time, and run repeatedly + improve?
-- [Govern the blast radius, not the intelligence](https://eitangorodetsky.com/writing/ai-governance-blast-radius): Least-privilege hands, gated promotion, provenance, data boundaries, named accountability.
-- [The source-type map](https://eitangorodetsky.com/writing/what-ai-actually-cites): Optimise AI visibility per-engine and per-category, not as one monolithic "AI"; make your own page liftable first.
+- [AI SEO strategy in 2026 is not what most people think it is](https://eitangorodetsky.com/writing/ai-seo-strategy-2026): The fundamental shift from ranking systems to citation systems — what AI search actually selects for, and what to do about it.
+- [Answer engine optimisation is a strategy, not a tactic](https://eitangorodetsky.com/writing/answer-engine-optimisation-explained): AEO/GEO is an authority problem, not a formatting problem — the three elements of citability and the GEO stack that actually works.
+- [llms.txt is not robots.txt for AI — it's something more interesting](https://eitangorodetsky.com/writing/llms-txt-what-it-is-and-why-it-matters): What llms.txt actually does (intent signal, not a restriction), how to write one, and where it fits in the broader GEO stack.
+- [Architecture over headcount](https://eitangorodetsky.com/writing/architecture-over-headcount): Why the AI-native operator builds systems, not teams — and what that looks like in practice.
+- [Five engines, one question — they don't agree](https://eitangorodetsky.com/writing/five-engines-dont-agree): Testing the same prompt across ChatGPT, Claude, Gemini, Perplexity, and Grok — what the divergence reveals about AI citation strategy.
+- [Open build memory](https://eitangorodetsky.com/writing/open-build-memory): Building in the open as a compounding asset — why publishing your methods creates more value than protecting them.
 
 ## Thinking
 - [Thinking](https://eitangorodetsky.com/thinking): Frameworks and methodology.
@@ -31,6 +31,14 @@
 ## Inner World
 - [Inner World](https://eitangorodetsky.com/inner-world): The practices behind the operator — freediving, Kabbalah, bodywork, sound.
 
+## Frameworks
+- [The AI-native maturity ladder](https://eitangorodetsky.com/writing/ai-native-marketing-operation): Tools → Assistants → Colleagues → Operating system.
+- [The compounding test](https://eitangorodetsky.com/writing/where-ai-moves-roi): Does it touch the real system, remember across time, and run repeatedly + improve?
+- [Govern the blast radius, not the intelligence](https://eitangorodetsky.com/writing/ai-governance-blast-radius): Least-privilege hands, gated promotion, provenance, data boundaries, named accountability.
+- [The source-type map](https://eitangorodetsky.com/writing/what-ai-actually-cites): Optimise AI visibility per-engine and per-category, not as one monolithic "AI"; make your own page liftable first.
+- [The three elements of citability](https://eitangorodetsky.com/writing/answer-engine-optimisation-explained): Entity clarity + factual authority + topical specificity — the framework for AEO.
+- [The GEO stack](https://eitangorodetsky.com/writing/answer-engine-optimisation-explained): llms.txt → FAQPage schema → entity consolidation → fresh timestamped content → authoritative citations.
+
 ## Topics of authority
 - AI-native marketing operations
 - The AI-native maturity ladder (Tools → Assistants → Colleagues → Operating system)
@@ -38,6 +46,10 @@
 - Where Gen-AI moves marketing ROI versus theatre (the compounding test)
 - Operational intelligence and margin recovery
 - iGaming and performance marketing at scale
+- Generative engine optimisation (GEO) and answer engine optimisation (AEO)
+- AI SEO strategy — how search changes when AI systems select sources, not rank pages
+- llms.txt — the intent signal for AI crawlers
+- AI citation research and multi-engine visibility
 
 ## Legal
 - [Privacy Policy](https://eitangorodetsky.com/privacy)
