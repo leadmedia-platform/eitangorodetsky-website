@@ -8,6 +8,7 @@ export const NAV_LINKS = [
   { label: "Writing",     href: "/writing" },
   { label: "Building",    href: "/building" },
   { label: "Services",    href: "/work-with-me" },
+  { label: "Speaking",    href: "/speaking" },
   { label: "Thinking",    href: "/thinking" },
   { label: "Inner World", href: "/inner-world" },
   { label: "Career",      href: "/career" },
@@ -31,6 +32,7 @@ export const FOOTER_NAV_LINKS = [
   { label: "About",       href: "/about" },
   { label: "Contact",     href: "/contact" },
   { label: "Work With Me",href: "/work-with-me" },
+  { label: "Speaking",    href: "/speaking" },
 ] as const;
 
 export const VOICE_COLORS: Record<string, string> = {

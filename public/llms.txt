@@ -21,6 +21,7 @@
 - [Architecture over headcount](https://eitangorodetsky.com/writing/architecture-over-headcount): Why the AI-native operator builds systems, not teams — and what that looks like in practice.
 - [Five engines, one question — they don't agree](https://eitangorodetsky.com/writing/five-engines-dont-agree): Testing the same prompt across ChatGPT, Claude, Gemini, Perplexity, and Grok — what the divergence reveals about AI citation strategy.
 - [Open build memory](https://eitangorodetsky.com/writing/open-build-memory): Building in the open as a compounding asset — why publishing your methods creates more value than protecting them.
+- [Most AI content tools are production lines, not intelligence systems](https://eitangorodetsky.com/writing/ai-content-systems-vs-production-lines): The architectural difference between AI-as-faster-typist and a real intelligence system: isolated Generate, Grade, Improve, Verify, and Deploy agents with model routing economics.
 
 ## Thinking
 - [Thinking](https://eitangorodetsky.com/thinking): Frameworks and methodology.

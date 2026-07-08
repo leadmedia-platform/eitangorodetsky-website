@@ -7,7 +7,7 @@ import { getProfilePageSchema } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Born in Israel. Shaped by Malta. Now building on the Central Coast of Australia. The full story of 15 years finding what's hidden.",
+    "Operator and architect running an AI-native marketing operation. 15+ years in digital — iGaming scale, €100M+ budgets, multicultural teams scaled to 120 — now building AI-augmented systems in public and helping senior marketing leaders do the same.",
   alternates: { canonical: "/about" },
   openGraph: { title: "About — Eitan Gorodetsky", url: "/about", type: "profile" },
 };
@@ -23,66 +23,61 @@ const timeline = [
     year: "2014",
     title: "888 Holdings",
     description:
-      "Joined one of the best companies in Israel to work for. Discovered iGaming and never looked back. SEO went from a skill to a craft.",
+      "Joined one of the best companies in Israel to work for. Discovered iGaming and never looked back. SEO went from a skill to a craft — and a lens for seeing what dashboards miss.",
   },
   {
     year: "2016",
     title: "Malta chapter begins",
     description:
-      "Moved to Malta for Catena Media. The iGaming capital of the world. Learned what scale looks like — hundreds of sites, millions of visitors.",
+      "Moved to Malta for Catena Media. The iGaming capital of the world. Learned what real scale looks like — hundreds of sites, millions of visitors, multicultural teams across a dozen languages.",
   },
   {
     year: "2018",
     title: "Betsson Group",
     description:
-      "Director of Acquisition across 20+ regulated markets. €100M+ budgets. 40+ person team. This is where the pattern became clear: the biggest opportunities are hiding in plain sight.",
+      "Director of Acquisition across 20+ regulated markets. €100M+ budgets. A team I grew to 120 people across fifteen nationalities. The pattern became clear: the biggest opportunities are always hiding in plain sight.",
   },
   {
     year: "2022",
     title: "CPO at Speed Media Group",
     description:
-      "Became Chief Product Officer. Ran multiple M&A deals from the inside — due diligence, integration, portfolio strategy. Saw companies in a completely new way.",
+      "Became Chief Product Officer. Ran multiple M&A deals from the inside — due diligence, integration, portfolio strategy. Saw companies through an acquisitor's eyes. The quiet dependencies and hidden costs show up fast when there's money on the table.",
   },
   {
     year: "2023",
     title: "TonyBet and new markets",
     description:
-      "Director of Performance Marketing across 6 markets: Ireland, Canada, Netherlands, Spain, Latvia, Estonia. TV, sponsorships, the full spectrum.",
+      "Director of Performance Marketing across six markets: Ireland, Canada, Netherlands, Spain, Latvia, Estonia. TV campaigns, sponsorships, the full spectrum. Proved the framework was portable.",
   },
   {
     year: "2025",
     title: "The intentional year",
     description:
-      "Travelled. Went deep on AI. Built an AI-agent product from scratch to understand the architecture from the inside. Surfed. Read. Thought. This is how I do transitions.",
+      "Travelled. Went deep on AI — not reading about it, building with it. Built an AI agent product from scratch to understand the architecture from the inside. Surfed. Read. Thought. This is how I do transitions.",
   },
   {
     year: "2026",
     title: "Australia and what's next",
     description:
-      "Central Coast. Ocean. Clarity. Building and running an AI-native operation — agency work, owned ventures, products — and writing about what it takes, in the open.",
+      "Central Coast. Ocean. Clarity. Building and running an AI-native operation — agency engagements, owned ventures, products — on my own, on an AI layer. Writing about what it actually takes, in the open.",
   },
 ];
 
-const values = [
+const engagements = [
   {
-    title: "Honest",
-    body: "The truth about operations is rarely comfortable. I say what needs to be said.",
+    title: "AI/MarTech audit & transformation roadmap",
+    description:
+      "An honest read on where your AI implementation is stalling and what to build next. Documented audit of the stack, the gaps, and a sequenced roadmap. The entry point for deeper work.",
   },
   {
-    title: "Warm",
-    body: "Behind every broken process is a team doing their best. I lead with empathy.",
+    title: "Fractional advisory",
+    description:
+      "Senior operator perspective — a few hours per month on AI-augmented marketing operations, growth architecture, or the back-office systems that make compound-context work possible. Two shapes: 2-hour strategy sprint or monthly retainer.",
   },
   {
-    title: "Deep",
-    body: "Surface-level analysis creates surface-level fixes. I go deep.",
-  },
-  {
-    title: "Curious",
-    body: "I never stop learning. From AI architecture to Kabbalah to freediving.",
-  },
-  {
-    title: "Present",
-    body: "The best insights come from paying attention. To data, to people, to silence.",
+    title: "Speaking, podcasts, and writing",
+    description:
+      "Board talks and team sessions on AI in marketing operations, governance that speeds you up rather than slowing you down, and operating models that actually ship. Open to conference appearances and podcasts for senior marketing leaders.",
   },
 ];
 
@@ -90,6 +85,7 @@ export default function AboutPage() {
   return (
     <div className="pt-20">
       <SchemaOrg data={getProfilePageSchema()} />
+
       {/* Hero */}
       <section
         className="py-24 md:py-32"
@@ -100,38 +96,58 @@ export default function AboutPage() {
             About
           </p>
           <h1 className="font-serif text-4xl font-bold text-white md:text-5xl">
-            The full story
+            Operator. Architect.
           </h1>
-          <p className="mt-4 text-lg text-white/70">
-            Born in Israel. Built in Malta. Now on the Central Coast of Australia.
+          <p className="mt-4 max-w-[620px] text-lg text-white/80">
+            I build AI-native marketing operations and help senior marketing leaders do the same.
+            Fifteen years in digital — iGaming, tech, and regulated markets — now running a
+            multi-pillar operation on the Central Coast of Australia, largely on my own, on an AI layer.
           </p>
         </div>
       </section>
 
-      {/* Narrative */}
+      {/* Opening narrative — BLUF first */}
       <section className="bg-brand-bg py-24 md:py-32">
         <div className="mx-auto max-w-[680px] px-6">
           <div className="space-y-6 text-lg leading-[1.85] text-brand-dark">
             <p>
-              I grew up in Israel and stumbled into digital marketing the way most people do — curiosity, necessity, and a job posting at the right moment. That was 2010. I didn&apos;t know then that I&apos;d spend the next 15 years inside some of the most complex, fast-moving, and fascinating businesses in the world.
+              Most people who call themselves AI transformation experts have never had to make one work
+              on their own money. I have. I run a multi-pillar marketing operation — agency
+              engagements, owned ventures, products — largely on my own, on an AI operating layer.
+              That&apos;s the credential. Everything I write and every engagement I take comes from
+              having built the thing, not from having advised on it.
             </p>
             <p>
-              888 Holdings was where it clicked. One of the best companies in Israel to work for — rigorous, global, genuinely interesting. SEO stopped being a job and became a lens. I started seeing patterns: in traffic, in conversion, in the gap between what the numbers showed and what was actually happening.
+              The fifteen years before that were proof-building in the hardest digital environments
+              I could find. 888 Holdings in Tel Aviv, where SEO stopped being a job and became a
+              craft for seeing what dashboards miss. Catena Media and then Betsson Group in Malta,
+              where I ran digital acquisition across 20+ regulated markets with €100M+ in annual
+              budgets and a team I grew to 120 people across fifteen nationalities. Speed
+              Media Group, where M&A gave me an acquisitor&apos;s eye for how companies actually
+              work versus how they think they work. TonyBet, where I launched six markets in two
+              years and proved the framework was portable.
             </p>
             <p>
-              Then Malta. The move that changed everything. Catena Media, then Betsson Group. I went from managing SEO to leading digital acquisition across 20+ regulated markets, with €100M+ budgets and a team that grew to 120 people. Somewhere in there, a job title became irrelevant. What mattered was the work: finding what was hidden, fixing what was broken, building what would last.
+              The through-line in every role: the biggest opportunities are hiding in plain sight.
+              The costs nobody&apos;s measuring. The process running on institutional memory
+              that&apos;s one resignation away from collapsing. The gap between what the numbers say
+              and what&apos;s actually happening. Finding that gap — and fixing it — is the craft.
             </p>
             <p>
-              As CPO at Speed Media Group, I sat in on M&A deals from the inside — seeing companies through an acquisitor&apos;s eyes. The pattern showed up again. The biggest risks were always the things nobody was looking at. The quiet dependencies. The processes running on institutional memory. The costs hiding in plain sight.
+              Then AI changed the economics of all of it. I went deep.
             </p>
             <p>
-              TonyBet gave me six new markets in two years: Ireland, Canada, Netherlands, Spain, Latvia, Estonia. TV campaigns. Sponsorships. Performance marketing at full tilt. By this point I&apos;d built enough of a framework that launching a market felt like something I could do in my sleep. Which meant it was time to learn something new.
+              2025 was intentional. I surfed. I read. I built an AI agent product from scratch to
+              understand the architecture from the inside — not the chat interface, the memory layer,
+              the integration model, the governance architecture that makes an autonomous system
+              trustworthy rather than dangerous. Then I moved to the Central Coast of Australia and
+              applied everything to an operation I own.
             </p>
             <p>
-              2025 was intentional. I travelled. I went deep on AI — not reading about it, building with it. I built an AI product from scratch, just to understand the architecture from the inside. I surfed. I read. I thought about what the next chapter should look like.
-            </p>
-            <p>
-              The answer was Australia. Central Coast. Ocean. Clarity. Now I build and run an AI-native marketing operation — agency work, owned ventures, products — largely on my own, on the AI layer. And I write about what it actually takes, in the open. Fifteen years of finding what&apos;s hidden, pointed at the thing I think matters most now: building businesses that actually run on AI, not just use it.
+              What I now know: there&apos;s a gap between &quot;we use AI&quot; and &quot;we run on
+              AI&quot; that most teams have no map for. I&apos;ve built that map by living inside
+              it. Everything on this site — the essays, the frameworks, the original research —
+              is the map, in public.
             </p>
           </div>
         </div>
@@ -147,12 +163,43 @@ export default function AboutPage() {
             What &ldquo;AI-native&rdquo; actually means here
           </h2>
           <p className="mt-3 max-w-[640px] text-brand-gray">
-            Not AI bolted on as a feature. Four layers that let the business run
-            <em> on</em> it — and the reason one operator can run what used to take a team.
+            Not AI bolted on as a feature. Four layers that let the business run{" "}
+            <em>on</em> it — and the reason one operator can run what used to take a team.
           </p>
           <div className="mt-12">
             <AiNativeDiagram />
           </div>
+        </div>
+      </section>
+
+      {/* Original research — AI citation audit */}
+      <section className="bg-brand-bg py-20 md:py-24">
+        <div className="mx-auto max-w-[680px] px-6">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
+            Original research
+          </p>
+          <h2 className="font-serif text-2xl font-bold text-brand-dark md:text-3xl">
+            What AI answer engines actually cite — and why it matters
+          </h2>
+          <div className="mt-6 space-y-4 text-lg leading-[1.85] text-brand-dark">
+            <p>
+              In early 2026, I ran a 3,050-answer audit across ChatGPT, Perplexity, Google AI
+              Overviews, and Claude — tracking which content they cite, how often, and what
+              structural features predict a citation. Not what the SEO consensus says. What the
+              data says.
+            </p>
+            <p>
+              The findings changed how I think about every piece of content I publish. They&apos;re
+              also the most concrete, honest account of AI citation mechanics I&apos;ve seen
+              published — which is exactly why I made it public.
+            </p>
+          </div>
+          <Link
+            href="/writing/what-ai-actually-cites"
+            className="mt-6 inline-block font-semibold text-brand-blue transition-colors hover:text-brand-teal"
+          >
+            Read: What AI Actually Cites →
+          </Link>
         </div>
       </section>
 
@@ -164,7 +211,7 @@ export default function AboutPage() {
               { value: "€100M+", label: "Annual budgets managed" },
               { value: "120",    label: "Largest team led" },
               { value: "20+",    label: "Regulated markets" },
-              { value: "15+",    label: "Years of experience" },
+              { value: "15+",    label: "Years in digital" },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <p className="font-serif text-4xl font-bold text-brand-blue">{stat.value}</p>
@@ -211,27 +258,38 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Values */}
+      {/* Three ways to engage */}
       <section className="bg-brand-card py-24 md:py-32">
         <div className="mx-auto max-w-[1280px] px-6">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
-            What I Believe
+            Work with me
           </p>
-          <h2 className="mb-16 font-serif text-3xl font-bold text-brand-dark md:text-4xl">
-            Five values. Non-negotiable.
+          <h2 className="mb-4 font-serif text-3xl font-bold text-brand-dark md:text-4xl">
+            Three ways to work together
           </h2>
-          <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-5">
-            {values.map((v) => (
-              <div key={v.title}>
-                <h3 className="font-serif text-xl font-bold text-brand-blue">
-                  {v.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-brand-gray">
-                  {v.body}
-                </p>
+          <p className="mb-14 max-w-[620px] text-brand-gray">
+            I take on a small amount of outside work alongside running my own operation.
+            I don&apos;t sell packages off a shelf — but these are the shapes most engagements take.
+          </p>
+          <div className="grid gap-6 md:grid-cols-3">
+            {engagements.map((e, i) => (
+              <div
+                key={e.title}
+                className="rounded-2xl border border-brand-dark/8 bg-brand-bg p-8"
+              >
+                <p className="mb-3 font-mono text-xs font-bold text-brand-gold">0{i + 1}</p>
+                <h3 className="font-serif text-xl font-bold text-brand-dark">{e.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-brand-gray">{e.description}</p>
               </div>
             ))}
           </div>
+          <p className="mt-10 text-sm text-brand-gray">
+            Not currently doing: Director / VP / CMO / COO employment. Generic consulting outside
+            this scope.{" "}
+            <Link href="/work-with-me" className="font-medium text-brand-blue hover:text-brand-teal">
+              Full details →
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -239,17 +297,25 @@ export default function AboutPage() {
       <section className="bg-brand-bg py-20">
         <div className="mx-auto max-w-[600px] px-6 text-center">
           <h2 className="font-serif text-2xl font-bold text-brand-dark md:text-3xl">
-            Want to have an interesting conversation?
+            Want to have a real conversation?
           </h2>
           <p className="mt-4 text-base text-brand-gray">
-            Whether you want to talk about building an AI-native operation, compare notes, or just say hello — I&apos;m easy to reach.
+            Tell me what you&apos;re working on. We&apos;ll figure out if — and how — I can help.
           </p>
-          <Link
-            href="/contact"
-            className="mt-8 inline-block rounded-full bg-brand-blue px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-teal"
-          >
-            Get in touch
-          </Link>
+          <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+            <Link
+              href="/contact"
+              className="inline-block rounded-full bg-brand-blue px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-teal"
+            >
+              Reach out
+            </Link>
+            <Link
+              href="/writing"
+              className="inline-block rounded-full border border-brand-dark/20 px-8 py-3.5 text-sm font-semibold text-brand-dark transition-colors hover:border-brand-blue hover:text-brand-blue"
+            >
+              Read the essays
+            </Link>
+          </div>
         </div>
       </section>
     </div>

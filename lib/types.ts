@@ -8,13 +8,21 @@ export interface EssayFrontmatter {
   title: string;
   dek: string;
   date: string;
+  /** Separate last-modified date; falls back to `date` in structured data if omitted. */
+  dateModified?: string;
   readTime: string;
   excerpt: string;
   author?: string;
   pillar?: string;
   framework?: string;
+  /** Extra schema keywords beyond framework + pillar (e.g. primary target phrases). */
+  keywords?: string[];
   /** Machine-readable citations → Article.citation[] (AI-citation readiness). */
   sources?: EssaySource[];
+  /** Q&A pairs for FAQPage structured data — only add where genuine Q&A exists. */
+  faqs?: { question: string; answer: string }[];
+  /** Slug list for related-reading cluster links (2–3 slugs, same topical cluster). */
+  related?: string[];
 }
 
 export interface Essay {

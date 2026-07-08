@@ -1,0 +1,108 @@
+---
+title: "AI SEO strategy in 2026 is not what most people think it is"
+dek: "Most marketers are optimising for AI search the same way they optimised for Google in 2005 — chasing rankings, stuffing keywords, measuring positions. But AI search doesn't rank pages. It selects sources to cite. That's a different game entirely."
+date: "2026-06-27"
+readTime: "9 min"
+excerpt: "Search engines rank based on signals. AI systems cite based on authority, specificity, and entity clarity. If your AI SEO strategy is still built around positions and keywords, you're playing the old game on a new board — and losing ground you don't even know you've lost."
+author: "Eitan Gorodetsky"
+pillar: "Frameworks & teardowns"
+framework: "The three-layer AI search model"
+related:
+  - "what-ai-actually-cites"
+  - "answer-engine-optimisation-explained"
+  - "five-engines-dont-agree"
+sources:
+  - name: "Google Search Central — FAQPage structured data documentation."
+    url: "https://developers.google.com/search/docs/appearance/structured-data/faqpage"
+    date: "2026"
+  - name: "Original observation, June 2026 — AI citation behaviour across Perplexity, ChatGPT Search, and Google AI Overviews."
+    date: "2026-06"
+---
+
+**The short version:** AI search doesn't rank your page — it decides whether to cite it. Ranking signals and citation signals overlap in some places and diverge sharply in others. If you haven't rebuilt your search strategy around that distinction, you're spending on the wrong things.
+
+I've spent the better part of a year building systems that measure AI citation — watching which pages get pulled into ChatGPT answers, which ones surface in Perplexity, which ones Google's AI Overviews decides to attribute. The pattern is clear: the pages that rank well on traditional Google don't automatically get cited by AI. And the pages that get cited by AI aren't always the ones ranking number one.
+
+The game has changed. Most advice about "AI SEO" hasn't.
+
+## The fundamental shift: ranking systems vs citation systems
+
+Traditional search is a ranking system. It takes a pool of eligible pages and sorts them. Your job is to outrank competitors on measurable signals — backlinks, authority, relevance, technical health, engagement. The whole industry is built around surfacing, tracking, and moving those signals.
+
+AI search is a citation system. When a user asks Perplexity or ChatGPT Search a question, the model doesn't rank pages and serve you a list. It synthesises an answer — and decides, in the process of generating that answer, whether to attribute a source and which one to pull. The question the AI is asking isn't "which page ranks highest?" It's "which source would a careful researcher cite to support this claim?"
+
+That reframe matters because citation decisions weight different signals. A ranking system rewards authority at the domain level and keyword match at the page level. A citation system rewards **factual density, structural clarity, entity disambiguation, and source credibility** — not at the domain level in aggregate, but claim by claim.
+
+You can have a DA 60 site with a thousand backlinks and still not get cited if your pages are vague, poorly structured, or don't make citable claims. You can have a DA 20 niche site and get cited regularly if every page is a well-structured, specific answer to a real question.
+
+## The three layers of AI search presence
+
+Not all AI search works the same way. I think about it as three distinct layers, each requiring a different strategy.
+
+### Layer 1: AI Overviews (Google)
+
+This is the closest to traditional SEO. Google's AI Overviews (formerly SGE) pulls from pages that Google has already indexed and trusts — meaning your existing ranking and technical SEO foundations still matter here. But there's a crucial addition: **structured data**.
+
+FAQPage schema is the single highest-leverage structural signal for AI Overviews. A page that answers a question clearly, marks that answer up with FAQPage schema, and sits in Google's trusted index is giving the AI Overviews system an explicit machine-readable signal that says "this page answers this question, here is the answer." That's a much stronger citation signal than ranking position alone.
+
+Most sites don't have this on their answer-first pages. It's an immediate implementation gap worth closing before you do anything else for AI Overviews presence.
+
+### Layer 2: Conversational AI search (Perplexity, ChatGPT Search)
+
+This is where the citation game is most active and where traditional SEO produces the least carry-over value. These systems crawl live, run their own indexing, and select sources based on a different trust model than Google's PageRank descendants.
+
+From what I've observed building measurement systems across these platforms, the signals that move citation rate here are:
+
+**Factual density.** Pages that make specific, verifiable claims are cited more than pages that gesture at topics. "The average cost of X is $Y–$Z depending on A, B, and C" is citable. "X costs various amounts depending on your situation" is not. Vagueness is the primary citation killer.
+
+**Entity clarity.** AI systems are entity-aware. Pages that clearly establish *what* the subject is — named things, places, people, organisations with consistent labelling — are easier for the model to reason about. If your page is about a topic but never clearly names or defines the entities involved, you're asking the AI to infer what you're talking about. It often won't bother.
+
+**Timestamped freshness.** Perplexity in particular has a strong recency bias for factual queries. Pages with visible publication dates and update dates get a citation signal boost. A page without a date signals "I don't know how fresh this is" — the system defaults to fresher alternatives.
+
+**Structural answer framing.** Pages structured as direct answers — question stated, answer given in the first paragraph, supporting detail following — map more cleanly to how conversational AI constructs responses. The model is generating an answer and looking for pieces to cite. If your page's answer is buried in paragraph six after three paragraphs of context-setting, it's harder to lift.
+
+### Layer 3: LLM training corpus presence
+
+This is the longest-tail and least controllable layer, but also the most durable. When Claude or GPT-4 answers a question without web search — drawing purely from training data — what they cite or reference reflects what was in the corpus they were trained on.
+
+You can't directly optimise for training corpus inclusion in the way you can optimise a page. But the proxy that works is: **being cited by authoritative human sources.** Academic papers, journalism, high-authority industry publications — when those sources reference your work, your concepts, or your original research, that signal can end up in the training data of the next model generation.
+
+This is why original research and named frameworks compound over time in a way that keyword-optimised content doesn't. A study you published in 2024 that got picked up by five authoritative sources might influence how AI systems talk about your topic in 2027, after training on that corpus. A keyword-stuffed guide doesn't have that trajectory.
+
+## What "AI SEO strategy" actually looks like in practice
+
+Given the three layers, an actual AI search strategy in 2026 has to be layered to match.
+
+**For AI Overviews:** Audit your answer-first pages and implement FAQPage structured data. Every page that directly answers a question buyers ask — whether it currently ranks in position one or position five — should have schema-marked Q&A blocks that the AI Overviews system can parse without guessing. This is not glamorous work. It's also not being done by most sites.
+
+**For conversational AI:** Rewrite your key pages around factual density and entity clarity. Ask the question: if a researcher were citing this page in an academic paper, what specific claim would they cite? If you can't answer that, your page isn't citable. Add publication and last-updated dates. Structure answers before context, not after.
+
+**For the training corpus:** Produce original research with real methodology, even if the sample sizes are modest. Build named frameworks — concepts you can genuinely claim credit for introducing. Get those referenced in external publications. This is the slowest layer but the one that builds the most defensible presence.
+
+## The measurement gap that's holding most teams back
+
+The biggest practical problem with AI SEO strategy right now isn't knowing what to do. It's knowing whether any of it is working.
+
+Traditional SEO has a measurement infrastructure built over twenty years — rank trackers, organic traffic attribution, backlink monitors, crawl diagnostics. None of that tells you what's happening in AI search. You can be cited in every Perplexity answer in your category and see zero of it in your GA4 dashboard, because those answers don't always drive clicks.
+
+Measuring AI citation requires different tooling: actually running your target queries through the AI systems and recording what they cite, systematically, over time. Most teams aren't doing this. They're guessing based on traffic trends and occasional manual checks.
+
+If you're not measuring citation rate separately from organic traffic, you're flying blind on half your search presence. The gap between "showing up in AI answers" and "not showing up" matters — it's just not visible in the dashboards most teams are already watching.
+
+## What changes now
+
+The teams that treat AI SEO strategy as "do the old thing plus some schema" will underperform the teams that genuinely restructure around the ranking-to-citation shift. The structural changes that matter most:
+
+1. **Switch your primary content metric from rank to citation rate.** Not instead of rank — both matter for different layers — but citation rate has to be a tracked variable, not an afterthought.
+
+2. **Reframe your content brief.** The question driving a new page shouldn't be "what keyword does this target?" alone. It should also be "what specific, verifiable claim does this page make that an AI system would attribute to us?" Pages with no citable claim are mostly invisible to layer 2.
+
+3. **Implement FAQPage schema on every answer-first page.** This is the one mechanical change with the most direct impact on AI Overviews presence. Do it before you do anything else.
+
+4. **Invest in original research and named frameworks.** The training corpus layer rewards content that gets cited by humans. The only reliable path to that is producing something genuinely worth citing — not just optimised for search.
+
+The fundamental shift from ranking systems to citation systems is not a future trend. It's already the environment. The AI search platforms that deliver most of the growth in search behaviour over the next three years are already live, already selecting sources, already ignoring the sites that haven't adapted.
+
+The teams that understand citation signals now — and build for them deliberately — are accumulating an advantage that will compound. Everyone else is optimising positions on a leaderboard that AI search isn't reading.
+
+I've covered some of this from the measurement side in [an audit of 3,050 AI answers](/writing/what-ai-actually-cites) — what the engines actually cite and how sharply the patterns diverge by engine and category. The data there supports most of the strategic framing above, but with specific numbers behind it. Worth reading alongside this if you're planning where to spend.

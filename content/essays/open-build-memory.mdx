@@ -7,10 +7,22 @@ excerpt: "Most AI forgets everything when you close the tab, so a human carries 
 author: "Eitan Gorodetsky"
 pillar: "Build-in-public"
 framework: "The Compounding Memory Loop"
-frameworks: ["The Compounding Memory Loop"]
+related:
+  - "ai-native-marketing-operation"
+  - "architecture-over-headcount"
+  - "ai-content-systems-vs-production-lines"
 sources:
   - name: 'MIT Project NANDA, 2025 study of more than 300 enterprise generative-AI initiatives (reported by Fortune, 18/08/2025)'
     date: '2025-08-18'
+faqs:
+  - question: "What is the Compounding Memory Loop for AI operations?"
+    answer: "The Compounding Memory Loop is a four-move architecture for giving an AI operation persistent memory: Capture (write down what was decided at the end of each session), Recall (load the relevant memory back at the start of the next session), Decay (stale commitments expire automatically so the store stays signal-rich, not noise-rich), and Promote (only evidence-verified lessons enter the permanent canon)."
+  - question: "Isn't persistent AI memory just a vector database or RAG?"
+    answer: "No. Retrieval finds relevant text; it doesn't decide what's worth keeping, expire what's stale, or refuse to trust an unproven lesson. The Compounding Memory Loop is a discipline — Capture, Recall, Decay, Promote — that runs on top of any store. The store is the easy part; the loop is the architecture."
+  - question: "What stops an AI memory system filling up with junk over time?"
+    answer: "Two mechanisms: Decay expires stale, untouched items by default so the backlog can't rot into noise, and Promote only lets evidence-verified lessons into the permanent canon so confident-but-wrong claims never harden into facts. Forgetting and gating are features, not gaps."
+  - question: "Where should a team start if they want persistent AI memory?"
+    answer: "Start with Recall and Capture on one workflow — the monthly report, the recurring audit. Have the AI load the last run's context before it starts and write down what changed when it finishes. Get that compounding on one thing before you generalise. One workflow that remembers teaches you more than ten that reset."
 ---
 
 **The short version:** Almost every AI setup forgets everything the moment you close the tab, so a human re-briefs it every session and becomes the bottleneck. The fix isn't a bigger model — it's a memory layer that runs a loop: **Capture → Recall → Decay → Promote.** Capture and Recall make it persist; Decay and Promote keep it trustworthy. Build memory before you buy a bigger model.

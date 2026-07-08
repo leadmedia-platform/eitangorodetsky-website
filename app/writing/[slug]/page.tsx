@@ -7,7 +7,7 @@ import { mdxComponents } from "@/components/mdx/MDXComponents";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import ScrollDepthTracker from "@/components/global/ScrollDepthTracker";
 import NewsletterCTA from "@/components/NewsletterCTA";
-import { getEssayArticleSchema, getBreadcrumbSchema } from "@/lib/structured-data";
+import { getEssayArticleSchema, getBreadcrumbSchema, getFAQPageSchema } from "@/lib/structured-data";
 import { SITE_URL } from "@/lib/constants";
 import type { EssayFrontmatter } from "@/lib/types";
 
@@ -66,6 +66,10 @@ export default async function EssayPage({ params }: EssayPageProps) {
   const nextEssay = currentIndex > 0 ? allEssays[currentIndex - 1] : null;
   const eyebrow = [fm.pillar, fm.framework].filter(Boolean).join("  ·  ");
 
+  const relatedEssays = fm.related?.length
+    ? allEssays.filter((e) => fm.related!.includes(e.slug))
+    : [];
+
   return (
     <div className="pt-24 pb-16">
       <ScrollDepthTracker slug={slug} />
@@ -77,6 +81,9 @@ export default async function EssayPage({ params }: EssayPageProps) {
           { name: fm.title, url: `${SITE_URL}/writing/${slug}` },
         ])}
       />
+      {fm.faqs && fm.faqs.length > 0 && (
+        <SchemaOrg data={getFAQPageSchema(fm.faqs)} />
+      )}
 
       <article className="mx-auto max-w-[680px] px-6">
         <header className="mb-12">
@@ -124,6 +131,27 @@ export default async function EssayPage({ params }: EssayPageProps) {
 
         {/* Newsletter capture — highest-intent moment, just after the read */}
         <NewsletterCTA source={`essay:${slug}`} compact />
+
+        {/* Related reading — topical cluster links */}
+        {relatedEssays.length > 0 && (
+          <div className="mt-12 border-t border-brand-dark/8 pt-8">
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-gray">
+              Related reading
+            </p>
+            <ul className="mt-4 space-y-2">
+              {relatedEssays.map((e) => (
+                <li key={e.slug}>
+                  <Link
+                    href={`/writing/${e.slug}`}
+                    className="font-medium text-brand-blue hover:underline underline-offset-4"
+                  >
+                    {e.frontmatter.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* Prev / next */}
         {(prevEssay || nextEssay) && (

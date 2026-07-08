@@ -89,24 +89,49 @@ export function getEssayArticleSchema(
   wordCount?: number
 ) {
   const url = `${SITE_URL}/writing/${slug}`;
-  const keywords = [frontmatter.framework, frontmatter.pillar].filter(Boolean);
+  const keywords = [
+    ...(frontmatter.keywords ?? []),
+    frontmatter.framework,
+    frontmatter.pillar,
+  ].filter(Boolean) as string[];
+
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     "@id": url,
     headline: frontmatter.title,
     description: frontmatter.excerpt,
-    inLanguage: "en",
+    inLanguage: "en-AU",
     author: { "@id": PERSON_ID },
     publisher: { "@id": ORG_ID },
     datePublished: frontmatter.date,
-    dateModified: frontmatter.date,
+    dateModified: frontmatter.dateModified ?? frontmatter.date,
     url,
     mainEntityOfPage: url,
     isPartOf: { "@id": `${SITE_URL}/#website` },
     ...(keywords.length ? { keywords } : {}),
     ...(frontmatter.pillar ? { articleSection: frontmatter.pillar } : {}),
     ...(wordCount ? { wordCount } : {}),
+    // Named framework as a DefinedTerm so AI systems can resolve the concept to its author.
+    ...(frontmatter.framework
+      ? {
+          about: {
+            "@type": "DefinedTerm",
+            name: frontmatter.framework,
+            inDefinedTermSet: {
+              "@type": "DefinedTermSet",
+              name: "Eitan Gorodetsky — operating frameworks",
+              url: `${SITE_URL}/thinking`,
+            },
+          },
+        }
+      : {}),
+    // Speakable: opening summary paragraph (".prose-stories p strong" captures the
+    // "The short version:" bold lead that opens most essays).
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".prose-stories > p:first-of-type"],
+    },
     ...(frontmatter.sources?.length
       ? {
           citation: frontmatter.sources.map((s) => ({
@@ -181,6 +206,48 @@ export function getServiceSchema(
       ? { offers: { "@type": "Offer", description: s.investment, priceCurrency: "AUD" } }
       : {}),
   }));
+}
+
+/**
+ * Speaker page — Person with speaker-specific knowsAbout and past performer roles.
+ * Follows the same PERSON_ID anchor so crawlers merge it with the global Person node.
+ */
+export function getSpeakerPageSchema() {
+  const pageUrl = `${SITE_URL}/speaking`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${pageUrl}#page`,
+    url: pageUrl,
+    mainEntity: {
+      ...getPersonSchema(),
+      knowsAbout: [
+        "AI-native marketing operations",
+        "AI governance",
+        "Generative engine optimisation",
+        "Answer engine optimisation",
+        "AI-native maturity ladder",
+        "Architecture over headcount",
+        "Blast-radius governance",
+        "Marketing operations",
+        "Performance marketing",
+        "iGaming",
+        "Organisational design",
+      ],
+      performerIn: [
+        {
+          "@type": "Event",
+          name: "SIGMA Gaming Summit",
+          description: "Industry panels on digital acquisition and operational intelligence.",
+        },
+        {
+          "@type": "Event",
+          name: "MARE BALTICUM Gaming Summit",
+          description: "Industry panels on digital acquisition and operational intelligence.",
+        },
+      ],
+    },
+  };
 }
 
 /**
