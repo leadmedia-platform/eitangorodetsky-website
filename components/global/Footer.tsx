@@ -38,10 +38,10 @@ export default function Footer() {
             Central Coast, Australia.
           </p>
           <a
-            href="mailto:hello@leadmedia.cx"
+            href="mailto:eitangorodetsky@gmail.com"
             className="mt-3 block text-sm text-brand-gray transition-colors hover:text-brand-blue"
           >
-            hello@leadmedia.cx
+            eitangorodetsky@gmail.com
           </a>
           <a
             href="/work-with-me"
@@ -92,7 +92,7 @@ export default function Footer() {
             ))}
             <li>
               <a
-                href="mailto:hello@leadmedia.cx"
+                href="mailto:eitangorodetsky@gmail.com"
                 className="text-sm text-brand-gray transition-colors hover:text-brand-blue"
               >
                 Email
