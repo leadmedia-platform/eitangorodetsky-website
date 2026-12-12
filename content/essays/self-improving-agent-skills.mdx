@@ -1,0 +1,114 @@
+---
+title: "My agent skills kept a diary. Here's what 912 lessons taught me"
+dek: "I ran about 90 Claude Code skills for seven months with a loop that turns every mistake into a git-verified edit. 428 lessons are provably applied. Then the loop quietly stopped for four months, and nothing told me."
+date: "2026-12-13"
+readTime: "8 min"
+excerpt: "How I built Claude Code agent skills that learn from every run, with git-verified lessons and an evidence-based grading tool that decides how much each skill may do unattended. The numbers after seven months, the four-month stall I didn't notice, and the open-source skeleton (skill-dojo)."
+author: "Eitan Gorodetsky"
+pillar: "Build-in-public"
+framework: "The skill dojo"
+keywords:
+  - "self-improving AI agent skills"
+  - "Claude Code skills"
+  - "agent skill evals"
+  - "LLM evals"
+related:
+  - "open-build-memory"
+  - "ai-content-systems-vs-production-lines"
+  - "ai-governance-blast-radius"
+sources:
+  - name: "skill-dojo — open-source skeleton of the system described here: skill spec, rubric, three example skills and the dojo grading tool with tests."
+    url: "https://github.com/eitangorodetsky/skill-dojo"
+    date: "2026-12"
+  - name: "Original data: the author's private skill library, 18/05/2026 to 13/12/2026, measured with the dojo tool (sha-resolved lessons, ceilings, monthly applied rate)."
+    date: "2026-12"
+faqs:
+  - question: "What is a Claude Code skill?"
+    answer: "A skill is a named procedure an agent loads on demand: a markdown file (SKILL.md) that tells the agent which steps to follow for a task, where to stop and what never to do. Claude Code loads each skill's short description every session and loads the full procedure only when the skill is used."
+  - question: "How do you make agent skills improve themselves?"
+    answer: "Give every skill an append-only LEARNINGS.md that real runs write lessons into, then run a scheduled review that forces a decision on each lesson: apply it by editing SKILL.md and committing, or dismiss it with a reason. Writing the commit sha back into the lesson makes each improvement verifiable in git rather than a claim."
+  - question: "What is the dojo ceiling?"
+    answer: "A read-only tool counts each skill's sha-proven lessons, whether it reads or writes memory, and whether it passes a frozen-scenario eval, and computes the highest mastery grade that evidence allows. The ceiling can cap a human's grade but never raise it, and it decides how much the skill may run unattended."
+---
+
+**The short version:** I ran about 90 agent skills for seven months with a loop that turns every mistake into a git-verified edit. 428 lessons are provably applied. Then the loop quietly stopped for four months: 132 lessons applied in June, 2 from August to November. Here's the design, the numbers, and what I'd change. The skeleton is open source on GitHub: [skill-dojo](https://github.com/eitangorodetsky/skill-dojo).
+
+A skill, in the Claude Code sense, is a named procedure an agent loads on demand: a markdown file that says "when asked to audit a site, do these steps, stop here, never do that". Skills are easy to write and easy to copy. The second part bothered me. If the file is the asset, anyone can take it in a minute.
+
+So for seven months I ran an experiment on my own operation: about 90 skills covering SEO audits, ad accounts, reporting, content, deploys and inbox triage, all built so that every run could make the next run sharper, with proof. This post covers the design, the numbers, and the parts that broke.
+
+## The idea: a rate, not a secret
+
+A copied skill is a snapshot. It freezes the moment it's taken. The original keeps improving, as long as something makes it improve. So the thing worth building wasn't better prompts. It was a loop that turns real mistakes into edits, and a way to tell whether that loop is actually running.
+
+## The design
+
+Every skill is a folder with two files. `SKILL.md` is the procedure. `LEARNINGS.md` is an append-only diary of what the skill should do differently next time, written from real runs in a fixed shape: **Lesson**, **Change**, **Why**.
+
+Three loops move things around (the full diagram is in the repo's [architecture doc](https://github.com/eitangorodetsky/skill-dojo/blob/main/docs/ARCHITECTURE.md)):
+
+1. **The session loop.** Step 0 of every skill reads its own LEARNINGS and recalls relevant memory before doing anything. At the end of a session, a `/wrapup` skill walks six lenses (decisions, commitments, surprises, preferences, mistakes, skills that ran) and routes each capture to memory or to the right skill's diary.
+2. **Autonomous loops.** Scheduled runs are only allowed to write to a staging area. Nothing load-bearing changes without a human gate, so the worst an overnight run can do is leave a junk row.
+3. **The improvement loop.** A `/skill-review` skill walks every untriaged lesson and forces a decision: apply it or dismiss it with a reason. Applying means editing `SKILL.md`, committing, and writing `Status: applied: <sha>` back into the lesson.
+
+That commit sha is the core of the design. "I improved the skill" stops being a feeling and becomes something git can verify.
+
+On top sits a register I called the Dojo. Each skill is placed on two axes: **altitude** (how hard the capability is, a five-level scale adapted from Bloom's taxonomy, L1 Recall to L5 Create) and **mastery** (how good my version is, the Dreyfus stages from Novice to Expert, plus one extra rung). A small read-only tool, `dojo`, computes the highest mastery the evidence allows:
+
+- no sha-proven lessons: Advanced Beginner at most
+- one or more: Competent
+- plus a passing frozen-scenario eval: Verified
+- three or more, and the skill reads or writes the memory layer: Proficient
+- Expert: never granted by the tool. It needs two or more real outcomes logged as successes, and a human call that the skill is genuinely hard to replicate.
+
+The tool's charter is one line at the top of the file: it measures evidence and never builds, promotes or loops. Its output is a ceiling, not a score. It can cap a grade I give, but never raise it.
+
+The ceiling then sets autonomy. A new skill can only stage its output for me. A Verified skill can run unattended on internal data. Only Proficient skills run unattended with broad reach. Reliability earns breadth, and the safety rules never relax.
+
+## The numbers
+
+As of 13/12/2026:
+
+- 91 skills, 83 with a diary, 394 commits
+- 912 lessons written; 655 marked applied, 109 dismissed
+- **428** of those applied lessons point at a commit that actually exists. Another 229 say "applied" but carry only a date, and 2 point at a sha that doesn't resolve.
+- Ceilings: 22 Proficient, 1 Verified, 18 Competent, 50 Advanced Beginner, **0 Expert**
+- 2 skills have frozen-scenario evals, judged by a small model that has to quote the skill's text as evidence for each check. Both pass 5/5.
+
+The gap between 655 and 428 was the first thing the tool earned its keep on. Without the sha rule I would have reported the bigger number and believed it.
+
+## What worked
+
+**Proof over claims.** The sha rule and the ceiling kept the register honest. Zero Expert after seven months is the truthful answer, and I'd rather publish that than a wall of gold stars.
+
+**Stage-only by default.** I never had an unattended run damage a real skill. Making autonomy something a skill earns, rather than a setting, removed a whole class of worry.
+
+**Themed consolidation.** When a dozen lessons describe the same underlying bug, the review makes one fix and stamps all of them with the same sha. The trick that made it safe: match themes on the Lesson and Change lines only, never the Why (which mentions file names and drags unrelated lessons in), and dry-run every batch first.
+
+**Frequency compounds.** The two session skills, which run every single session, hold half of all proven lessons (215 of 428). The skills that run most sharpen fastest.
+
+## What failed
+
+**The loop stopped for four months and I didn't notice.** Here are proven lessons applied per month: June 132, July 68, August to November **2**, December 230. Lessons kept being written the whole time. They just sat uncommitted in a working tree from late July until one sweep in December cleared the backlog in a day. The cause was simple. The weekly scheduled job only surfaced the queue as a digest and an email draft; the review itself needed me at the machine. A reminder is not a loop.
+
+**An automation ran 100 times and did nothing.** A scheduled sweep that applied approved drafts logged dozens of consecutive "verified no-op" runs, because nothing upstream was approving drafts. No errors, so no alerts. I now think zero-output streaks deserve the same alerting as failures.
+
+**Skills disappeared silently.** Every skill's description is loaded every session, and the loader has a budget for the whole list: roughly 16,000 characters by default when I hit it (newer Claude Code versions scale it with the context window). My spec documented it. My descriptions still grew to 42.4k characters, and one skill had no frontmatter at all. Skills over budget don't throw errors; they just aren't there. A rewrite to verb-first, 180-character descriptions brought it to 14.2k. That check belonged in CI from the first commit.
+
+**My own dashboard under-counted.** The status tool grepped for the word "advisory", but the convention was to leave new lessons with no status line at all. The queue looked small when it wasn't. Measure the thing, not a proxy for the thing.
+
+**Breadth beat depth.** 50 of 91 skills have never had a single proven lesson. Writing a skill was cheap; running it enough times to learn from it was not.
+
+**Lessons are not outcomes.** This is the big one. The system proves a skill *changed*. It does not prove it got *better at the job*. The metric I designed for that, lessons that coincide with a logged real-world success, reads zero, because outcome capture was never wired into the tool. Until it is, Expert is unreachable by design, and the "moat" is a hypothesis.
+
+## What I'd do differently
+
+- Schedule the review, not the reminder, and alert on any month with zero applied lessons.
+- Put the description budget and the evidence scan in CI on day one.
+- Wire outcome capture before skill number twenty.
+- Fewer skills, run more often. A workflow earns a skill after its third manual run.
+- No unattended runs above L3 without an eval.
+
+## Try it
+
+I've published the skeleton as [skill-dojo](https://github.com/eitangorodetsky/skill-dojo): the spec, the rubric, three example skills, and a cleaned-up `dojo` with tests. Point it at your own skill library and run `dojo compounding`. If the last few months are flat, your skills aren't learning, however many lessons you're writing.
