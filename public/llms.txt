@@ -23,6 +23,7 @@
 - [Open build memory](https://eitangorodetsky.com/writing/open-build-memory): Building in the open as a compounding asset — why publishing your methods creates more value than protecting them.
 - [Most AI content tools are production lines, not intelligence systems](https://eitangorodetsky.com/writing/ai-content-systems-vs-production-lines): The architectural difference between AI-as-faster-typist and a real intelligence system: isolated Generate, Grade, Improve, Verify, and Deploy agents with model routing economics.
 - [My agent skills kept a diary: 912 lessons on self-improving AI skills](https://eitangorodetsky.com/writing/self-improving-agent-skills): Seven months of Claude Code skills that learn from every run via git-verified lessons, an evidence-based mastery ceiling that gates autonomy, the numbers, and the four-month stall nobody noticed. Open-source skeleton: skill-dojo.
+- [I tested whether my AI's lessons actually help. Mostly they don't.](https://eitangorodetsky.com/writing/ai-lessons-off-test): A lessons-off test on two daily Claude Code skills: 12 fixed scenarios, 72 blind-graded runs, 54/54 with lessons vs 46/54 without. Only lessons written as steps mattered; warnings for older models were dead weight.
 
 ## Thinking
 - [Thinking](https://eitangorodetsky.com/thinking): Frameworks and methodology.

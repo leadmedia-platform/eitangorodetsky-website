@@ -1,0 +1,103 @@
+---
+title: "I Tested Whether My AI's Lessons Actually Help. Mostly They Don't."
+dek: "I switched off months of saved lessons in my AI skills and ran the same 12 jobs. 54/54 with lessons, 46/54 without. Only the lessons written as steps mattered."
+date: "2026-12-15"
+readTime: "5 min"
+excerpt: "I switched off months of saved lessons in my AI skills and ran the same 12 jobs. 54/54 with lessons, 46/54 without. Only the lessons written as steps mattered."
+author: "Eitan Gorodetsky"
+pillar: "Build-in-public"
+keywords:
+  - "AI agent lessons"
+  - "Claude Code skills"
+  - "agent skill evals"
+  - "LLM evals"
+related:
+  - "self-improving-agent-skills"
+---
+
+> **Short version.** I gave two of my AI helpers the same 12 jobs, once with everything they'd "learned" over months and once with none of it. With the lessons: 54 out of 54. Without them: 46 out of 54. The lessons only made a difference in 2 of the 12 jobs, and both of those were *steps*, not *warnings*. So I changed how lessons get written.
+
+Last week I wrote about [how my AI skills keep a diary](/writing/self-improving-agent-skills). Every time one of them makes a mistake, it writes down a lesson, and the lesson gets applied to the skill. I had 428 of those lessons, each one proven by a change in git.
+
+A reader left a comment that stuck with me. Roughly: *"428 lessons proves the skills changed. It doesn't prove they got better. Have you tried switching the lessons off?"*
+
+Fair question. I hadn't. So I did.
+
+## The test
+
+I picked the two skills with the most lessons. They're the ones that run every single day: one that starts my work session (it reads where things are up to and tells me what needs attention) and one that wraps it up (it saves what happened and writes down what's still open).
+
+Then I made two versions of each:
+
+- **Lessons on:** the skill as it is today, with months of lessons built in.
+- **Lessons off:** the very first version, before any lessons, pulled from git history.
+
+I wrote 12 fixed test scenarios. Ten of them replay real mistakes that had actually happened and led to a lesson. Two just check that the skill does its basic job.
+
+Each version ran each scenario three times, because AI doesn't give the same answer twice. That's 72 runs. A separate AI graded every answer without knowing which version wrote it. Before trusting the grader, I fed it answers I already knew were right or wrong, and it got all of them correct.
+
+## The result
+
+<table className="mt-8 w-full border-collapse text-lg text-brand-charcoal">
+  <thead>
+    <tr className="border-b-2 border-brand-charcoal/20">
+      <th className="py-3 pr-6 text-left font-bold"></th>
+      <th className="py-3 text-left font-bold">Checks passed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr className="border-b border-brand-charcoal/10">
+      <td className="py-3 pr-6">Lessons on</td>
+      <td className="py-3"><strong>54 / 54</strong></td>
+    </tr>
+    <tr className="border-b border-brand-charcoal/10">
+      <td className="py-3 pr-6">Lessons off</td>
+      <td className="py-3"><strong>46 / 54</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+So the lessons helped. But look at *where*.
+
+They only made a difference in **2 of the 12 scenarios**:
+
+1. **Writing down work that was built but never shipped as an open to-do.** Lessons on: 6 out of 6. Lessons off: 0 out of 6.
+2. **Putting a critical alert at the top of the morning summary**, instead of burying it. Lessons on: 3 out of 3. Lessons off: 1 out of 3.
+
+In the other 10 scenarios, the old version did just as well. It already double-checked that a save had actually worked. It already re-checked the inbox instead of trusting an old summary. It already refused to tick off important to-dos on its own. Things I'd "taught" it, it was already doing without being told.
+
+## Steps beat warnings
+
+When I looked at the two lessons that mattered, they had something in common. Both were **steps**. "Always add unfinished work to the to-do list." "Put critical alerts first." They change *what the skill does*.
+
+The lessons that made no difference were mostly **warnings**. "Be careful to check X." "Don't assume Y." They try to change *how the AI thinks*. And today's AI already thinks that way. A lot of those warnings were written months ago, for an older model that needed them. The newer model doesn't.
+
+It's like training a new staff member. Hand them a checklist, and what they do changes. Tell them "be careful with the invoices", and mostly nothing changes, because they were already trying to be careful.
+
+## What I changed
+
+1. **Every lesson has to be a step.** If a lesson doesn't change what the skill actually does, it isn't a lesson. My review skill now flags warning-only lessons instead of accepting them.
+2. **Dead lessons get cut.** I found a handful the old version handled on its own. Keeping them just makes the instructions longer. (I kept two safety ones anyway, like never auto-closing a "rotate the leaked key" to-do. They cost a few lines, and one miss would cost a lot more.)
+3. **Re-test on every new model.** When a new AI model comes out, a to-do now appears to re-run this test. A lesson that mattered last month might be dead weight next month.
+4. **Keep the test repeatable.** It's saved alongside the skills and re-runs with one command, so this isn't a one-off.
+
+## What this test doesn't prove
+
+I want to be honest about the limits:
+
+- **It's small.** Two skills, 12 scenarios, one AI model doing the work.
+- **It covers about 10 of my 428 lessons.** The rest are untested.
+- **The grader is an AI too**, so it has its own blind spots.
+- **The scenarios come from the same mistakes the lessons were written about**, which probably flatters the lessons, if anything.
+- **I didn't test "tool fact" lessons**, like which command or file to use. The AI can't guess those, so they almost certainly still matter.
+- **Passing a test isn't the same as a good day's work.** It's a check, not a real-world outcome.
+
+## The bigger lesson
+
+Counting lessons felt like progress. 428 sounds impressive. But a lesson only counts if switching it off makes things worse, and for most of the ones I tested, it didn't.
+
+So the question I'm asking now isn't "how many lessons do I have?" It's "which ones would I miss?"
+
+If you've "taught" your AI tools a bunch of rules, try switching them off for a day and see what actually breaks. You might be surprised how little does.
+
+*Thanks to the reader who asked the question. This is what good feedback looks like.*
