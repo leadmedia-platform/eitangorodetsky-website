@@ -4,6 +4,7 @@ import SchemaOrg from "@/components/global/SchemaOrg";
 import { getFrameworkSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/thinking/oia" },
   title: "Operations Intelligence Architecture",
   description:
     "The OIA framework for finding what's hidden and fixing what's broken in operations.",

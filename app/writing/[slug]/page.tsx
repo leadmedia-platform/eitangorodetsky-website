@@ -29,6 +29,7 @@ export async function generateMetadata({
   return {
     title: essay.frontmatter.title,
     description: essay.frontmatter.excerpt,
+    alternates: { canonical: `/writing/${slug}` },
     openGraph: {
       title: `${essay.frontmatter.title} — Eitan Gorodetsky`,
       description: essay.frontmatter.excerpt,
@@ -66,9 +67,14 @@ export default async function EssayPage({ params }: EssayPageProps) {
   const nextEssay = currentIndex > 0 ? allEssays[currentIndex - 1] : null;
   const eyebrow = [fm.pillar, fm.framework].filter(Boolean).join("  ·  ");
 
-  const relatedEssays = fm.related?.length
-    ? allEssays.filter((e) => fm.related!.includes(e.slug))
-    : [];
+  // Always three: the hand-picked ones first, then same pillar, then newest.
+  const picked = allEssays.filter((e) => fm.related?.includes(e.slug));
+  const others = allEssays.filter((e) => e.slug !== slug && !picked.includes(e));
+  const relatedEssays = [
+    ...picked,
+    ...others.filter((e) => e.frontmatter.pillar === fm.pillar),
+    ...others.filter((e) => e.frontmatter.pillar !== fm.pillar),
+  ].slice(0, Math.max(3, picked.length));
 
   return (
     <div className="pt-24 pb-16">

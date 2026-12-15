@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/inner-world/sound-healing" },
   title: "Sound Healing",
   description: "How sound healing practice shapes operational leadership and human awareness.",
 };

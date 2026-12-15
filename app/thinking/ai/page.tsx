@@ -4,6 +4,7 @@ import SchemaOrg from "@/components/global/SchemaOrg";
 import { getFrameworkSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/thinking/ai" },
   title: "AI in Operations & Marketing",
   description:
     "How AI actually changes the way businesses run — beyond the hype, into real workflow architecture.",

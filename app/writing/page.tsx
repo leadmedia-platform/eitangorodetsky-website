@@ -4,6 +4,7 @@ import { getAllEssays } from "@/lib/essays";
 import Section from "@/components/shared/Section";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/writing" },
   title: "Writing",
   description:
     "Essays on building and operating an AI-native marketing business — frameworks, teardowns, and what actually moves the number, written for marketing leaders.",

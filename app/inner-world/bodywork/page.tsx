@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/inner-world/bodywork" },
   title: "Bodywork",
   description: "Thai yoga massage, couples treatments, and how working with bodies informs working with teams.",
 };

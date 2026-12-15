@@ -31,7 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/inner-world/bodywork`,        lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
 
     // Utility
-    { url: `${SITE_URL}/tools`,                       lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/privacy`,                     lastModified: new Date(), changeFrequency: "yearly",  priority: 0.2 },
     { url: `${SITE_URL}/terms`,                       lastModified: new Date(), changeFrequency: "yearly",  priority: 0.2 },
   ];

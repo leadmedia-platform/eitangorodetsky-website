@@ -4,6 +4,7 @@ import SchemaOrg from "@/components/global/SchemaOrg";
 import { getFrameworkSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/thinking/scu" },
   title: "The SCU Framework",
   description:
     "See. Clarify. Use. A three-step methodology for turning operational complexity into measurable improvement.",
