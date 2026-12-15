@@ -2,7 +2,7 @@
 title: "My Websites Send Me 167 Notes Every Morning. Reading Them Was the Easy Part."
 dek: "I look after 132 websites. A small program reads their numbers every night and tells me what changed. Here are the seven stages of the loop behind it, with the real numbers, including the ones that don't flatter me."
 date: "2026-12-16"
-readTime: "8 min"
+readTime: "10 min"
 excerpt: "A seven-stage loop that reads 132 websites every night, picks what to fix, ships the fix and checks whether it worked. Real numbers from one morning and the last 28 days: 167 notes, 17 fixes shipped, 3 clear wins. The first stage is open source as site-sense."
 author: "Eitan Gorodetsky"
 pillar: "Build-in-public"
@@ -28,14 +28,19 @@ faqs:
   - question: "Can I run this on my own website?"
     answer: "The first stage is open source as site-sense. It runs on bundled sample data with no logins, and it can read your own Google Analytics 4 and Search Console with read-only access. The later stages (rank, prepare, gate, ship, judge, learn) are described in the repository but are not included as code."
   - question: "Does the loop make money?"
-    answer: "Not yet. In the last 28 days it shipped 17 changes. Of 40 changes old enough to judge, 3 were clear wins. On the sites where sales are tracked from click to sale, recorded sales so far are zero."
+    answer: "Not yet. In the last 28 days it shipped 17 changes. Of 40 changes old enough to judge, 3 were clear wins. On the author's own commission sites, 34 people clicked through to a recommended company in 28 days and no sale has been recorded. That figure covers those sites only, not client websites."
 ---
 
-> **Short version.** Every night a small program reads the numbers for 132 websites and writes me a list of what changed. This morning it had 167 notes. I thought reading the numbers would be the hard part. It was the easy part. The hard parts are picking what to act on, getting a fix live, and finding out if the fix did anything. In the last 28 days the loop shipped 17 fixes. Of 40 changes old enough to judge, 3 were clear wins. The reading part is now open source: [site-sense](https://github.com/eitangorodetsky/site-sense).
+> **Short version.** Every night a small program reads the numbers for 132 websites and writes me a list of what changed. This morning it had 167 notes. I thought reading the numbers would be the hard part. It was the easy part. The hard parts are picking what to act on, getting a fix live, and finding out if the fix did anything. In the last 28 days the loop shipped 17 fixes. Of 40 changes old enough to judge, 3 were clear wins. Near the end I follow one note on my own site from start to finish. The reading part is now open source: [site-sense](https://github.com/eitangorodetsky/site-sense).
 
-I look after 132 websites as part of an operation I run. Some are mine, some belong to clients.
+I look after 132 websites as part of an operation I run. Some are mine, some belong to clients. On client sites the loop only reads and reports. It changes nothing there unless a person says yes.
 
-Nobody can open 132 dashboards before breakfast. So I stopped trying. A loop does it for me, in seven stages. I'll go through each one with its real numbers.
+Nobody can open 132 dashboards before breakfast. So I stopped trying. A loop does it for me, in seven stages. Here is the whole thing in one picture. Then I'll go through each stage with its real numbers.
+
+<figure className="mt-10">
+  <img src="/essays/website-sensing-loop/loop.svg" alt="The seven stages of the loop: sense, rank, prepare, gate, ship, judge, learn, with the count each one produced." className="w-full rounded-xl border border-brand-charcoal/10" />
+  <figcaption className="mt-3 text-sm text-text-secondary">The loop, with what each stage produced. The 167 is one morning. The other counts are the 28 days to 15 December 2026.</figcaption>
+</figure>
 
 Think of a car dashboard. You don't want every reading from the engine. You want the one light that says "check this." That's the idea.
 
@@ -89,7 +94,13 @@ Then it compares this week with last week and writes a note for each thing that 
 
 The other 15 notes are about outreach and lead tracking.
 
-One caution on the biggest number. 55 of the 72 "broken" notes are the same one: most of a site's pages aren't showing up in Google. That check has given me false alarms before, when it was reading old data. I haven't re-checked all 55 by hand, so treat that count as "the loop says so", not as fact.
+The biggest group needs a closer look, because "something may be broken" is vague.
+
+Most of those 72 are one problem, on 53 different sites: Google is missing most of the site's pages. This isn't a guess from traffic. For each site the loop takes up to 50 pages and asks Google about each one, using Google's own page check. Across the 53 sites that was 2,411 pages. Google had 427 of them. About 18%.
+
+I didn't take that on trust. Today I picked four of the 53 sites and checked 32 pages myself. Google had 6 of them. That's 19%, the same picture. And the check doesn't just say "no" to everything: on my own site it found 25 of 33 pages, as you'll see below.
+
+Most of those 53 are small local-service sites and comparison sites, with many pages Google hasn't decided to keep. So this isn't 53 emergencies. It's one job, repeated 53 times: make the pages worth keeping.
 
 ## Stage 2: Rank
 
@@ -103,7 +114,14 @@ Here's the honest bit. So far the score has not been good at predicting which fi
 
 For the notes at the top, an AI agent opens the site's code, works out what's wrong, and prepares a fix on a separate copy. Nothing is live yet.
 
-This is where most of the work dies. In the last 28 days:
+This is where most of the work dies.
+
+<figure className="mt-10">
+  <img src="/essays/website-sensing-loop/funnel.svg" alt="Of 283 fixes handed to AI agents in 28 days, 190 were worked on, 31 came back ready to ship and 17 went live. Of 40 changes old enough to judge, 3 were clear wins." className="w-full rounded-xl border border-brand-charcoal/10" />
+  <figcaption className="mt-3 text-sm text-text-secondary">Where the work went in 28 days. Each bar is a count of fixes.</figcaption>
+</figure>
+
+In the last 28 days:
 
 - 283 items came out of the list.
 - 190 were worked on.
@@ -129,9 +147,13 @@ A fix that shipped is not a fix that worked. So 7, 14 and 28 days later the loop
 
 So far, 40 changes are old enough to judge. 3 were clear wins. That's 7%. With a looser standard, it's 4.
 
-And the number that matters most: on the sites where I can track a sale from click to sale, recorded sales so far are zero.
+There's one more number, and I want to be exact about what it covers.
 
-I'm putting that in because it's true, and because it changes what I build next. A loop that makes many small fixes to pages nobody visits doesn't earn anything. The sensing works. What it's pointed at needs to change.
+Some of my own sites earn a commission. A visitor reads a comparison, clicks through to a company I recommend, and if they buy, I get paid. In the last 28 days, 34 real people clicked through. No sale has been recorded yet, from those clicks or any earlier ones.
+
+That is about my own commission sites only. It says nothing about client websites. Those are judged on enquiries and calls, and the loop doesn't change them on its own.
+
+The number that explains the zero is the 34. That is far too few people for sales to happen. A loop that makes many small fixes to pages nobody visits doesn't earn anything, however well each fix is made. The sensing works. What it's pointed at needs to change: fewer, bigger bets, on pages that already have visitors.
 
 ## Stage 7: Learn
 
@@ -140,6 +162,34 @@ Each kind of note keeps a track record. If "search term nearly at the top" fixes
 One in ten items skips this and keeps its raw score. That's there so I can check whether the learning is helping or just agreeing with itself.
 
 It has very little to learn from yet. Three wins is not a pattern.
+
+## One note, followed to the end
+
+Numbers are easier with one example. So here is one note, on my own site, from start to finish.
+
+**The note.** I pointed the free tool at eitangorodetsky.com. It said: most pages not in Google. The sitemap lists 33 pages, and only 5 showed up in any Google search in two weeks.
+
+**The check.** That's a count. It isn't proof. A page can be in Google and simply never be shown to anyone. So I asked Google about all 33 pages, one at a time, with its own page check.
+
+<figure className="mt-10">
+  <img src="/essays/website-sensing-loop/example.svg" alt="The note said only 5 of 33 pages showed up in search. A page by page check found 25 of 33 pages are in Google, 2 were read and not kept, 2 were found but not read yet, and 4 are unknown to Google." className="w-full rounded-xl border border-brand-charcoal/10" />
+  <figcaption className="mt-3 text-sm text-text-secondary">Each square is one page of my site. Checked on 16 December 2026.</figcaption>
+</figure>
+
+- **25 are in Google.**
+- **2 Google read and chose not to keep.** Both are essays from June.
+- **2 Google has found but not read yet.** One is an essay I published three days ago, so that's normal.
+- **4 Google doesn't know exist**, even though the sitemap lists them. One is an essay from June.
+
+**What it means.** The note made it sound like 28 pages were missing. The real number is 8. The note was wrong about the size and right that something was off.
+
+It also turned up a second problem I wasn't looking for. 20 of my pages are in Google and weren't shown in a single search in two weeks. Being in Google isn't the same as being found.
+
+**The fix.** Three things. I reworded the note in the tool, because "not in Google" claimed more than a count can know. It now says "not seen in Google searches". For the 8 missing pages: link to them from pages Google already visits, and ask Google to read them. For the 20 that nobody finds: that's a writing job. They need to answer something people actually search for.
+
+**The result.** None yet. I ran this check today. I'll look again in 7, 14 and 28 days and put the numbers here, whichever way they go.
+
+That's the loop in small. A note, a check, a fix, a wait.
 
 ## What I'd build first
 
@@ -157,9 +207,8 @@ I've put the sensing stage on GitHub as [site-sense](https://github.com/eitangor
 - Point it at your own Google Analytics and Search Console (read-only) and it writes the list for your site.
 - It includes the silence alert.
 
-I ran it on this website before sharing it. Three things happened, and they're a fair picture of what you'll get:
+Running it on my own site also caught two things about the tool itself:
 
-- It told me my sitemap lists 33 pages, but only 5 had shown up in any Google search in two weeks. That's a count, not a proper index check, and the tool says so. But it's a fair poke.
 - It flagged that the AI-assistant read came back empty. I checked. It was a true zero: nobody arrived from an AI assistant in those two weeks.
 - The first run counted 118 visits for a week where the real number was 90. It was counting a visit once for every page the person viewed. I found that only because I compared it with a separate count. It's fixed now.
 
