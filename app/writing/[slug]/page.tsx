@@ -6,7 +6,6 @@ import { getEssayBySlug, getEssaySlugs, getAllEssays } from "@/lib/essays";
 import { mdxComponents } from "@/components/mdx/MDXComponents";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import ScrollDepthTracker from "@/components/global/ScrollDepthTracker";
-import NewsletterCTA from "@/components/NewsletterCTA";
 import { getEssayArticleSchema, getBreadcrumbSchema, getFAQPageSchema } from "@/lib/structured-data";
 import { SITE_URL } from "@/lib/constants";
 import type { EssayFrontmatter } from "@/lib/types";
@@ -110,9 +109,6 @@ export default async function EssayPage({ params }: EssayPageProps) {
           </p>
         </header>
 
-        {/* Early newsletter touchpoint — ~70% of readers never reach the end CTA */}
-        <NewsletterCTA source={`essay:${slug}:top`} inline />
-
         <div className="prose-stories prose prose-lg max-w-none">{content}</div>
 
         {/* Author box */}
@@ -124,19 +120,22 @@ export default async function EssayPage({ params }: EssayPageProps) {
             Eitan Gorodetsky
           </p>
           <p className="mt-1 text-sm text-brand-gray">
-            I run an AI-native marketing operation, and write about
-            what it takes to operate this way.{" "}
+            I build websites and the AI systems that run them, and
+            write about how, with the real numbers.{" "}
             <Link
               href="/about"
               className="text-brand-blue hover:underline underline-offset-4"
             >
               Full story →
+            </Link>{" "}
+            <Link
+              href="/building"
+              className="text-brand-blue hover:underline underline-offset-4"
+            >
+              How I build →
             </Link>
           </p>
         </div>
-
-        {/* Newsletter capture — highest-intent moment, just after the read */}
-        <NewsletterCTA source={`essay:${slug}`} compact />
 
         {/* Related reading — topical cluster links */}
         {relatedEssays.length > 0 && (

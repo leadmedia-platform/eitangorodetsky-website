@@ -5,14 +5,13 @@ import FeaturedWriting from "@/components/home/FeaturedWriting";
 import WhatIDo from "@/components/home/WhatIDo";
 import ProofBar from "@/components/home/ProofBar";
 import SocialProof from "@/components/home/SocialProof";
-import Section from "@/components/shared/Section";
-import NewsletterCTA from "@/components/NewsletterCTA";
+import BuildingNow from "@/components/home/BuildingNow";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: { absolute: "Eitan Gorodetsky — AI-native marketing operator" },
   description:
-    "I run an AI-native marketing operation and write about what it takes to build one — memory, integration, codified workflows, and governance. 15 years in iGaming, tech and digital.",
+    "I build websites and the AI systems that run them, and I show how with the real numbers. 15 years in iGaming, tech and digital.",
   alternates: {
     canonical: SITE_URL,
   },
@@ -23,12 +22,10 @@ export default function Home() {
     <>
       <HeroSection />
       <CareerHighlights />
+      <BuildingNow />
       <WhatIDo />
       <FeaturedWriting />
       <ProofBar />
-      <Section id="newsletter">
-        <NewsletterCTA source="home" />
-      </Section>
       <SocialProof />
     </>
   );

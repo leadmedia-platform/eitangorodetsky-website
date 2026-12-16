@@ -28,6 +28,10 @@ export default function Navigation() {
     return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
+  // The home page opens on a dark hero: use light text until the bar gets its own background.
+  const onDark = pathname === "/" && !scrolled && !mobileOpen;
+  const ink = onDark ? "text-white" : "text-brand-dark";
+
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
@@ -46,7 +50,7 @@ export default function Navigation() {
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-brand-dark"
+          className={`flex items-center gap-2.5 ${ink}`}
           aria-label="Eitan Gorodetsky — home"
         >
           <Monogram size={30} />
@@ -65,7 +69,7 @@ export default function Navigation() {
                 className={`text-[14px] font-medium transition-colors hover:text-brand-blue ${
                   isActive(link.href)
                     ? "text-brand-blue border-b-2 border-brand-gold pb-0.5"
-                    : "text-brand-dark"
+                    : ink
                 }`}
               >
                 {link.label}
@@ -94,17 +98,17 @@ export default function Navigation() {
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
         >
           <span
-            className={`block h-[2px] w-6 bg-brand-dark transition-transform duration-300 ${
+            className={`block h-[2px] w-6 ${onDark ? "bg-white" : "bg-brand-dark"} transition-transform duration-300 ${
               mobileOpen ? "translate-y-[7px] rotate-45" : ""
             }`}
           />
           <span
-            className={`block h-[2px] w-6 bg-brand-dark transition-opacity duration-300 ${
+            className={`block h-[2px] w-6 ${onDark ? "bg-white" : "bg-brand-dark"} transition-opacity duration-300 ${
               mobileOpen ? "opacity-0" : ""
             }`}
           />
           <span
-            className={`block h-[2px] w-6 bg-brand-dark transition-transform duration-300 ${
+            className={`block h-[2px] w-6 ${onDark ? "bg-white" : "bg-brand-dark"} transition-transform duration-300 ${
               mobileOpen ? "-translate-y-[7px] -rotate-45" : ""
             }`}
           />

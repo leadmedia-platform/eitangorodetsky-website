@@ -34,11 +34,11 @@ export default function HeroSection() {
           </h1>
 
           <p className="mt-6 text-xl font-light leading-relaxed text-white/85 md:text-2xl">
-            I run an AI-native marketing operation — and I write about what it actually takes to build one.
+            I build websites and the AI systems that run them. Here I show how, with the real numbers.
           </p>
 
           <p className="mt-3 text-base text-white/60 md:text-lg">
-            15 years inside iGaming, tech and digital — €100M+ budgets, 20+ markets, teams of 120. Now building in the open.
+            15 years inside iGaming, tech and digital. €100M+ budgets, 20+ markets, teams of 120. Now building in the open.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
@@ -49,10 +49,10 @@ export default function HeroSection() {
               Read the essays
             </Link>
             <Link
-              href="#newsletter"
+              href="/building"
               className="rounded-full border border-white/40 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20"
             >
-              Subscribe
+              See how I build
             </Link>
           </div>
         </div>
