@@ -4,6 +4,7 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import Link from "next/link";
 import { getEssayBySlug, getEssaySlugs, getAllEssays } from "@/lib/essays";
 import { mdxComponents } from "@/components/mdx/MDXComponents";
+import NewsletterCTA from "@/components/NewsletterCTA";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import ScrollDepthTracker from "@/components/global/ScrollDepthTracker";
 import { getEssayArticleSchema, getBreadcrumbSchema, getFAQPageSchema } from "@/lib/structured-data";
@@ -110,6 +111,19 @@ export default async function EssayPage({ params }: EssayPageProps) {
         </header>
 
         <div className="prose-stories prose prose-lg max-w-none">{content}</div>
+
+        <NewsletterCTA compact source={`essay:${slug}`} />
+
+        <p className="mt-8 text-brand-gray">
+          I also build websites for small businesses, fast and clear, with
+          search basics and tracking built in.{" "}
+          <Link
+            href="/work-with-me"
+            className="font-medium text-brand-blue hover:underline underline-offset-4"
+          >
+            See how I build websites →
+          </Link>
+        </p>
 
         {/* Author box */}
         <div className="mt-16 rounded-xl bg-brand-card p-6">
