@@ -7,13 +7,18 @@ import { getFAQPageSchema, getServiceSchema } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "Work With Me",
   description:
-    "How I work with founders and operators on AI-native operations — no packages off a shelf. Reach out and we figure out the fit together.",
+    "I build websites and AI-run operations for small businesses, founders and operators. No packages off a shelf. Reach out and we figure out the fit together.",
   alternates: { canonical: "/work-with-me" },
   openGraph: { title: "Work With Me — Eitan Gorodetsky", url: "/work-with-me", type: "website" },
 };
 
 // Kinds of work — described, never priced. Schema carries no Offer.
 const areas = [
+  {
+    title: "Websites",
+    description:
+      "I design and build websites for small businesses: fast, clear, and set up so you can see what the site is doing for you. Search basics and tracking are part of the build, not an extra.",
+  },
   {
     title: "AI-native operations",
     description:
@@ -45,7 +50,7 @@ const faqs = [
   {
     question: "Who do you work with?",
     answer:
-      "Founders and operators who want their business to genuinely run on AI, and leaders who'd rather build the thing than just talk about it.",
+      "Small business owners who need a website that brings in enquiries, founders and operators who want their business to genuinely run on AI, and leaders who'd rather build the thing than just talk about it.",
   },
   {
     question: "Remote or on-site?",

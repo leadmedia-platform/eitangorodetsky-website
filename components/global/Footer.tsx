@@ -6,6 +6,8 @@ import SocialLink from "@/components/global/SocialLink";
 const navigate = [
   { label: "Home",         href: "/" },
   { label: "Writing",      href: "/writing" },
+  { label: "Building",     href: "/building" },
+  { label: "Speaking",     href: "/speaking" },
   { label: "Career",       href: "/career" },
   { label: "Thinking",     href: "/thinking" },
   { label: "OIA Framework", href: "/thinking/oia" },
