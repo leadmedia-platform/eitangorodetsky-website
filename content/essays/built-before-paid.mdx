@@ -1,0 +1,167 @@
+---
+title: "I Built 46 Websites Before I Had a Way to Get Paid"
+dek: "In six months I built 46 comparison websites with 5,325 pages. Google sent 661 clicks. The 8 partner networks that report earnings show no commission. Here is what it cost, the four decisions that went wrong, and the checks I now run before I build anything."
+date: "2026-12-17"
+readTime: "11 min"
+excerpt: "A build-in-public post-mortem on 46 commission websites: 5,325 pages, 2,568 changes, 661 Google clicks in six months and no commission recorded. The four decisions behind it, one site followed from start to now, and a money-first checklist for deciding when to start, cut and stop a project."
+author: "Eitan Gorodetsky"
+pillar: "Build-in-public"
+framework: "Money path first"
+keywords:
+  - "when to stop a side project"
+  - "how to validate a business idea"
+  - "affiliate website lessons"
+  - "building with AI profitably"
+related:
+  - "website-sensing-loop"
+  - "where-ai-moves-roi"
+  - "affiliate-toplists-on-trial"
+sources:
+  - name: "Original data: Google Search Console for the 46 sites, 22/06/2026 to 16/12/2026, pulled 17/12/2026. Live sitemap counts read 17/12/2026. Git history of the sites' code. Domain order emails. Partner network dashboards and APIs read 16/12/2026."
+    date: "2026-12"
+faqs:
+  - question: "Did the websites make any money?"
+    answer: "No commission has been recorded. On 16/12/2026 all 8 partner networks that report earnings showed 0 for their period. Four small networks have no earnings report I can read yet, so those are unknown rather than zero. These figures cover my own commission sites only, not client websites."
+  - question: "What did it cost?"
+    answer: "The cash was small: about US$600 for 41 domain names. The bigger costs were time, about 100 to 170 hours of building going by the timing of the code changes, and AI usage, roughly 1 to 3 billion tokens. Hosting is shared with other projects, so I left it out."
+  - question: "What is the money path?"
+    answer: "The shortest chain from your work to a payment. For a commission site it is: a partner approves you, one tracking link goes live, one real person clicks it, one sale is recorded. Prove that chain once on one page before you build a second page."
+  - question: "How do you decide when to stop a project?"
+    answer: "Write the stop rule on the day you start: a date and the result you need by then, measured in money or paying users. On that date you either continue or stop. Most of my dead projects were never stopped. They just went quiet."
+---
+
+> **Short version.** In six months I built 46 comparison websites with 5,325 pages. Google sent them 661 clicks. The 8 partner networks that report earnings show no commission. The cash cost was small. The real cost was time: six months of building in the wrong order. I built the shop before I had anything to sell in it. It wasn't wasted, because I learned a lot about building with AI along the way. Below are the four decisions that went wrong, what I got out of it anyway, and the checks I now run before I build anything.
+
+Everyone is building right now. I am too. AI made building fast and cheap, so I built a lot.
+
+This post is about the gap between building something and building something that pays. I'll use my own numbers, including the ones that don't flatter me.
+
+The sites are part of an operation I run. They compare companies in a few online markets and earn a commission when a reader signs up through a link. Every figure below covers these commission sites only, not client websites.
+
+<figure className="mt-10">
+  <img src="/essays/built-before-paid/built-vs-back.svg" alt="What I built: 46 websites, 5,325 pages, 2,568 changes to the code. What came back: 661 clicks from Google in six months, 21 real clicks to a partner in the last 28 days, and $0 commission on the 8 partner networks that report earnings." className="w-full rounded-xl border border-brand-charcoal/10" />
+  <figcaption className="mt-3 text-sm text-text-secondary">Built: sites, pages and code changes from 22 June to 16 December 2026. Came back: Google clicks for the same period; partner clicks and commission for the 28 days to 16 December, on the 8 partner networks that report earnings.</figcaption>
+</figure>
+
+## What I built
+
+On 22 June the first of these sites showed up in Google. Between 22 June and 8 July I bought about 40 domain names. Of the 57 code projects behind the sites, 51 were started in July.
+
+Today 46 sites are live with 5,325 pages between them. I counted the pages from each site's live sitemap on 17 December. The biggest site has 640 pages. The smallest has 20.
+
+It felt like progress. Every day there were more pages, more sites, more countries. That is the trap. Pages are easy to count. Money takes longer to arrive, so it's easy to stop looking for it.
+
+## What it cost
+
+Here is what I can trace, and what I can't.
+
+<table className="mt-8 w-full border-collapse text-lg text-brand-charcoal">
+  <thead><tr className="border-b border-brand-charcoal/20 text-left"><th className="py-2 pr-4">Cost</th><th className="py-2">What I know</th></tr></thead>
+  <tbody>
+    <tr className="border-b border-brand-charcoal/10"><td className="py-2 pr-4">Domain names</td><td className="py-2">About US$600 for 41 domains, 22 June to 8 July. From the order emails.</td></tr>
+    <tr className="border-b border-brand-charcoal/10"><td className="py-2 pr-4">AI usage</td><td className="py-2">About 0.8 to 2.1 billion tokens in the one month I have logs for (15 November to 16 December), which covers 70% of the code changes. Scaled to the whole project, roughly 1 to 3 billion. 97% of that is the AI re-reading context it already had. It ran on a flat monthly plan, so this was not a per-token bill.</td></tr>
+    <tr className="border-b border-brand-charcoal/10"><td className="py-2 pr-4">Hosting</td><td className="py-2">Shared with other projects. I can't split out this one's share honestly, so I left it out.</td></tr>
+    <tr className="border-b border-brand-charcoal/10"><td className="py-2 pr-4">My time</td><td className="py-2">About 100 to 170 hours of building, going by when the 2,568 code changes landed. That doesn't count research, partner applications or thinking time, so the real number is higher.</td></tr>
+  </tbody>
+</table>
+
+The cash was never the problem. US$600 is a cheap lesson. Time was the real cost. Every hour on these sites was an hour not spent on work that already pays. And I had to rebuild the hours afterwards from the code history, because I never wrote them down.
+
+That's the first lesson, before any of the others: **if you don't track your hours, you can't know if a project is worth it.** AI makes building cheaper. It doesn't make your time cheaper.
+
+## Four decisions that went wrong
+
+<figure className="mt-10">
+  <img src="/essays/built-before-paid/timeline.svg" alt="Changes to the code per month and Google clicks per month, June to December 2026. 691 changes in July, none from August to October, then 794 in November and 1,057 in December. Google clicks stayed between 71 and 136 in each full month." className="w-full rounded-xl border border-brand-charcoal/10" />
+  <figcaption className="mt-3 text-sm text-text-secondary">Building came in bursts. Google clicks barely moved. June starts on 22 June and December runs to 16 December. Clicks cover 45 of the 46 sites (one site's monthly split was not pulled).</figcaption>
+</figure>
+
+### 1. I built before I signed up with the companies
+
+A commission site earns nothing until a company approves you as a partner and gives you a tracking link. That step happens behind a login, a form and a person who reviews you. It can take weeks. Some say no.
+
+I did it backwards. I built the pages first and planned to add the links later. On 23 July I counted every place on the sites where a partner link should go: 588. Only 73 had one. Most of the empty ones weren't waiting on anybody. I had simply never applied.
+
+AI sped up the part I control (writing and building). It did nothing for the part other people control: approvals, contracts, and the licence rules that differ by country. That part decided whether the sites could ever earn.
+
+### 2. I measured activity, not money
+
+In July my click tracker said people were clicking partner links. I checked the details on 16 July. Of 282 recorded clicks, about 7 came from real visitors. The rest were automated programs that follow links.
+
+I fixed it, and it happened again. On 17 November the tracker said 1,362 people had clicked in a week. A stricter check said 18.
+
+A number that goes up feels good. It's only useful if it's the number that pays you. I now look at two numbers for these sites: real clicks to a partner, and money recorded by the partner. In the 28 days to 16 December, that was 21 real clicks on partner links, and $0 recorded on the 8 partner networks that report earnings. Four smaller networks don't give me an earnings report yet, so I don't count them either way.
+
+### 3. I went wide instead of deep
+
+Google did start to show the sites. In the six months to 16 December they appeared 355,993 times in Google results. But showing up is not the same as being clicked. In the last 28 days, 84% of the appearances I can see were on page three of the results or further back. Almost nobody looks there.
+
+Google takes time to trust a new site. Forty-six new sites means splitting that trust-building forty-six ways. One site with real depth, links from other sites and a working partner deal would have taught me more by now than 46 sites with none.
+
+### 4. I never decided when to stop
+
+On 14 August I parked the sites to test a different idea for 90 days. That test had a written review date. The sites didn't. The code history shows no changes at all in August, September or October.
+
+Looking back over my own projects that day, I wrote this down: most of my dormant projects were never stopped. They just went quiet. Nobody decided. A project with no stop date never fails. It just keeps taking a little attention forever.
+
+In November I came back and worked on them again (794 changes that month). On 2 December I finally cut to 14 sites. That cut should have happened in July.
+
+## One site, from start to today
+
+Take my best performer.
+
+- **Built:** code started 16 July. It has 640 pages today.
+- **Traffic:** it got the most Google clicks of all 46: 84 clicks from 52,639 appearances, 22 June to 16 December.
+- **First partner link:** live on 18 November, five months in. And only for visitors in one country, because that was the one place where both the partner's licence and the local rules clearly allowed it.
+- **Money:** in the 28 days to 16 December, 1 real visitor clicked that partner link. The partner's dashboard shows 0 earned, all time.
+
+640 pages, and the thing that decided whether it could earn was one licence check in one country. I could have found that out in an afternoon, before writing a single page.
+
+## What I got out of it
+
+The sites didn't pay. That doesn't make the six months a waste.
+
+Building 46 sites with AI taught me things I now use every week. How to set up AI agents so they can work across many projects at once without stepping on each other. How to wire tracking that tells real people from bots. How to turn a process I've done once into a reusable step, so the next project starts further ahead. A lot of that now carries into my other work.
+
+So the honest summary is: the product failed, the practice didn't. But I'd rather have learned the same things on a project that also paid. That's what the rest of this post is about.
+
+## How I'd do it now: money path first
+
+The money path is the shortest chain from your work to a payment. For a commission site it has four links. Prove all four, once, on one page, before you build the second page.
+
+<figure className="mt-10">
+  <img src="/essays/built-before-paid/money-path.svg" alt="What I did: build 46 sites, wait for Google traffic, then add partner links, then look for money. What I do now: get approved by one partner, put one link live, get one real click, see one sale recorded, and only then build more." className="w-full rounded-xl border border-brand-charcoal/10" />
+  <figcaption className="mt-3 text-sm text-text-secondary">The same steps in a different order. The second order finds the problem in week one instead of month six.</figcaption>
+</figure>
+
+This works for any business, not just commission sites. Swap in your own four links: someone agrees to pay, you can take the payment, one person uses the thing, one payment arrives.
+
+### Before you start: five questions
+
+I now answer these in writing before I build anything. If I can't answer one, that's the first job, and it's usually not a building job.
+
+1. **Who pays, and how much?** A name or a company, and a number. "Advertisers" is not an answer.
+2. **What is the first moment money changes hands?** Describe it. How many steps away from it are you?
+3. **What can't AI speed up here?** Approvals, licences, trust, sales calls, Google's patience. That part sets your real timeline.
+4. **What will it cost?** Money, and hours per week. Track the hours from day one.
+5. **What result, by what date, means you stop?** Write the date down. Put it in your calendar.
+
+### While you build: cut to the first payment
+
+Anything that doesn't move you closer to the first payment can wait. For me that would have meant one site, one country and one partner, not 46 sites in a dozen countries. More pages, translations, design and dashboards all come after the money path works once.
+
+### What to watch: one number
+
+Pick the number that pays you, and look at it every week. For a commission site it's money recorded by the partner. Clicks, visits and appearances in Google are early signs at best. Check them against reality now and then, because tools that count clicks get fooled.
+
+### When to stop
+
+On the date you wrote down, you do one of three things: continue, cut down, or stop. Write down which one and why. Stopping is a result. Drifting isn't.
+
+## What I'm doing now
+
+The 14 sites I kept are the ones where real people search and a partner deal exists or is close. The work now is the dull part I skipped: partner applications, one link on each page that already gets visitors, and checking what's recorded each week.
+
+I'll re-check the money for these 14 sites on 14 January and 14 February 2027 and add the numbers to this post, whatever they say.
+
+If you're building right now, with AI or without it, try this one question on your project before your next build session: **what is the first moment someone pays you, and how many steps away is it?**
