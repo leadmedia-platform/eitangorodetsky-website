@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
       { source: "/go/built-before-paid", destination: "/writing/built-before-paid?utm_source=linkedin&utm_medium=social&utm_content=li-built-before-paid", permanent: false },
       { source: "/go/artifacts", destination: "/writing/ephemeral-vs-living-artifacts?utm_source=linkedin&utm_medium=social&utm_content=li-artifacts", permanent: false },
       { source: "/go/artifacts-x", destination: "/writing/ephemeral-vs-living-artifacts?utm_source=x&utm_medium=social&utm_content=x-artifacts", permanent: false },
+      { source: "/go/setup", destination: "/writing/rules-belong-in-the-setup?utm_source=linkedin&utm_medium=social&utm_content=li-setup", permanent: false },
+      { source: "/go/setup-x", destination: "/writing/rules-belong-in-the-setup?utm_source=x&utm_medium=social&utm_content=x-setup", permanent: false },
     ];
   },
 };

@@ -1,0 +1,116 @@
+---
+title: "My Instructions Said Never. About 200 of My Commits Did It Anyway."
+dek: "The Claude Code team says getting more out of Claude has moved from the prompt to the setup. I checked one of my own written rules against seven weeks of work. It was broken every single week. Here is where each kind of rule should live, and what I am moving."
+date: "2026-12-18"
+readTime: "7 min"
+excerpt: "One rule in my instructions file says never. Across about 2,950 commits in seven weeks, about 200 broke it, and no week was clean. The Claude Code team's new best practices explain why: a never in a text file is still up to the model."
+author: "Eitan Gorodetsky"
+pillar: "Build-in-public"
+framework: "Rules in the setup"
+keywords:
+  - "Claude Code best practices"
+  - "CLAUDE.md rules"
+  - "Claude Code hooks"
+  - "AI coding agent guardrails"
+related:
+  - "ephemeral-vs-living-artifacts"
+  - "self-improving-agent-skills"
+  - "open-build-memory"
+sources:
+  - name: "Lydia Hallie, Rethinking Claude Code best practices, Claude (16 Dec 2026). Source of the main idea and the quotes in this essay."
+    url: "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+    date: "2026-12"
+  - name: "Original data: the author's own git history across the repositories of one operation, 2 November to 18 December 2026, counted by commit on 18/12/2026."
+    date: "2026-12"
+faqs:
+  - question: "What should go in a CLAUDE.md file?"
+    answer: "Only what Claude cannot see from the code itself, like the exact command that runs your tests, and the reason behind each rule. The Claude Code team suggests removing folder descriptions, step-by-step procedures, fixes for old mistakes, and words like IMPORTANT and MUST in capitals."
+  - question: "Why do rules in CLAUDE.md get broken?"
+    answer: "Because the model reads them and decides. As the Claude Code team puts it, a never or always in your CLAUDE.md is still up to the model. If another instruction pulls the other way, the written rule can lose some of the time."
+  - question: "What is a hook in Claude Code?"
+    answer: "A script that runs at a set moment, for example when Claude is about to finish. If the script finds a problem, it can send Claude back to fix it. Unlike a written rule, it runs every time."
+  - question: "When should I use a deny rule instead?"
+    answer: "For anything you could not take back if it went wrong once, like deleting work or reading a secrets file. A deny rule blocks the action before it runs, so nothing has to judge it."
+---
+
+> **Short version.** The Claude Code team published new best practices this week. The main idea: getting more out of Claude has moved from the prompt to the setup. A rule written in a text file is something the model reads and weighs. A check, a block or a second reviewer is something it can't skip. I tested this on my own work. One rule in my instructions says never add a certain line to my commits. Over seven weeks, about 200 of about 2,950 commits had it anyway. No week was clean. The rule wasn't unclear. It was in the wrong place.
+
+The piece is [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) by Lydia Hallie, published on 16 December 2026. It is long, and it covers a lot. But one sentence carries most of it: best practice has moved "from the prompt to your setup".
+
+It names four parts of a setup. Steering, which is what you tell Claude. Approving, which is what it may do without asking. Checking, which is how you know the work is right. And orchestrating, which is one session starting others.
+
+I read it the way I read most of these now. I went looking for the place in my own system where it would hurt.
+
+## The rule that kept breaking
+
+I keep an instructions file that Claude reads at the start of every session. One line in it says my commits should never carry an extra credit line that names Claude as a co-author. It's a small rule. I have my reasons, and they are written next to it.
+
+The trouble is that Claude Code has its own standing instruction to add that same line. So in every session, two instructions point in opposite directions. Mine is supposed to win.
+
+On 18 December I counted. I went through every commit since the start of November, across all the repositories of one operation I run. I counted by commit, not by line, and checked the count against one commit from that same day that I knew carried the line.
+
+<figure className="mt-10">
+  <img src="/essays/rules-belong-in-the-setup/weekly.svg" alt="Bar chart of the share of my commits each week that carried a line my instructions forbid: 18, 27, 6, 6, 1, 11 and 5 percent from the week of 2 November to the week of 14 December 2026. It never reached zero." className="w-full rounded-xl border border-brand-charcoal/10" />
+  <figcaption className="mt-3 text-sm text-text-secondary">My own commits, counted on 18 December 2026. About 2,950 commits, about 200 with the line.</figcaption>
+</figure>
+
+- **About 7% of commits broke the rule.** Roughly 200 out of about 2,950.
+- **It happened every week.** The best week was 1%. The worst was 27%.
+- **It was still happening today.** Commits from the day I wrote this still had the line.
+
+My first instinct was to make the rule louder. Capital letters. Put it at the top. Say it twice.
+
+The article argues against exactly that. "A never or always in your CLAUDE.md is still up to the model." A louder sentence is still a sentence. And the team adds that capitals tend to backfire: "Claude applies those too widely. Keep the rule, just write it as a normal sentence".
+
+## Where a rule should live
+
+The useful part of the article, for me, is that it sorts rules by where they belong. Here is how I read it.
+
+<figure className="mt-10">
+  <img src="/essays/rules-belong-in-the-setup/ladder.svg" alt="Four places a rule can live. The instruction file, where Claude reads and decides. A check or hook, which runs every time. A deny rule, which blocks before anything runs. A fresh review, where a new session checks the work. My own setup has 16 never or always lines, 14 hooks, 15 deny rules and a reviewer agent." className="w-full rounded-xl border border-brand-charcoal/10" />
+  <figcaption className="mt-3 text-sm text-text-secondary">The four places come from the Claude Code team's article. The counts on the right are my own setup on 18 December 2026.</figcaption>
+</figure>
+
+**The instruction file** is for what Claude can't see. "Your CLAUDE.md file should really only include the things that Claude cannot see from your code". The exact test command. Why a rule exists. Not a tour of the folders, not a ten-step procedure, and not a fix for a mistake an older model used to make.
+
+**A check** is for anything a script can test. A hook is a small script that runs at a set moment, like when Claude says it is done. If the check fails, Claude is sent back to fix it. It doesn't matter how the instructions are worded, because the script doesn't read them.
+
+**A deny rule** is for what you can't take back. The article's test is simple: if Claude gets this wrong once, can you undo it? If not, block it. And a block comes first: "if a tool call matches a deny rule, the classifier never even sees it."
+
+**A fresh review** is for what the working session can't see in itself. A new session, with none of the old one's assumptions, checks the work before it ships.
+
+My commit rule is clearly in the wrong row. A script can check a commit message in a few milliseconds. It should never have been a sentence.
+
+## What I already had right
+
+To be fair to my past self, some of this was already in place.
+
+- **A proof check at the end of each turn.** When Claude finishes work that changed something, a hook looks for evidence: the command it ran and the real output. No evidence, and it gets sent back once to add it. I built that one because "done" kept meaning "I think it's done".
+- **A reviewer with fresh eyes.** A separate agent that only sees the task, the change and the evidence, and returns pass or fail.
+- **15 deny rules.** Mostly for folders and accounts that are off limits.
+
+The pattern is plain. The rules I moved into the setup held. The one I left in the text file didn't.
+
+## What else the article made me look at
+
+Two more things came out of my own setup when I held it up to the article.
+
+**Wide allow rules.** I have 47 rules that let commands run without asking. Some are wide, like letting any command from my hosting tool through. The article warns that specific allow rules can skip the safety check that would otherwise look at a risky command. A wide rule I added for convenience months ago may be letting through the very thing I'd want a second look at.
+
+**16 lines that say never or always.** My main instructions file has 16 lines that use never or always. Only one is in capitals, so I'm in better shape than I feared. But each of those 16 is a request, not a guarantee. Some of them are things a script could check.
+
+## What I am changing
+
+1. **The commit rule becomes a check.** A small script on every commit that removes the line or stops the commit. Then I delete the sentence.
+2. **Every never and always gets sorted.** For each of the 16: can a script check it? Then it becomes a hook. Could I not undo it? Then it becomes a deny rule. Neither? It stays as a normal sentence, with its reason.
+3. **The wide allow rules get narrowed.** Anything that can push to production or merge work gets taken off the allow list, so it gets looked at.
+4. **The instructions file gets shorter.** Procedures move into skills. Folder descriptions go. Old fixes go.
+5. **Re-check on each new model.** What a new model no longer needs to be told should come out.
+
+## What I would do first
+
+If you use Claude Code, try this. Pick the one rule in your instructions file that matters most to you. Then go and count how often it was actually followed. Your git history, your logs, whatever records the result.
+
+If the answer isn't 100%, don't rewrite the sentence. Move the rule into the setup.
+
+A rule you have to hope for is a request. A rule that runs every time is a rule.
