@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       { source: "/go/loop", destination: "/writing/website-sensing-loop?utm_source=linkedin&utm_medium=social&utm_content=li-loop", permanent: false },
       { source: "/go/example", destination: "/writing/website-sensing-loop?utm_source=linkedin&utm_medium=social&utm_content=li-example", permanent: false },
       { source: "/go/built-before-paid", destination: "/writing/built-before-paid?utm_source=linkedin&utm_medium=social&utm_content=li-built-before-paid", permanent: false },
+      { source: "/go/artifacts", destination: "/writing/ephemeral-vs-living-artifacts?utm_source=linkedin&utm_medium=social&utm_content=li-artifacts", permanent: false },
+      { source: "/go/artifacts-x", destination: "/writing/ephemeral-vs-living-artifacts?utm_source=x&utm_medium=social&utm_content=x-artifacts", permanent: false },
     ];
   },
 };
