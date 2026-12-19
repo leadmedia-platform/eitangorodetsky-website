@@ -16,6 +16,7 @@ related:
   - "open-build-memory"
   - "ai-content-systems-vs-production-lines"
   - "ai-governance-blast-radius"
+  - "ai-lessons-off-test"
 sources:
   - name: "skill-dojo — open-source skeleton of the system described here: skill spec, rubric, three example skills and the dojo grading tool with tests."
     url: "https://github.com/eitangorodetsky/skill-dojo"
@@ -29,6 +30,8 @@ faqs:
     answer: "Give every skill an append-only LEARNINGS.md that real runs write lessons into, then run a scheduled review that forces a decision on each lesson: apply it by editing SKILL.md and committing, or dismiss it with a reason. Writing the commit sha back into the lesson makes each improvement verifiable in git rather than a claim."
   - question: "What is the dojo ceiling?"
     answer: "A read-only tool counts each skill's sha-proven lessons, whether it reads or writes memory, and whether it passes a frozen-scenario eval, and computes the highest mastery grade that evidence allows. The ceiling can cap a human's grade but never raise it, and it decides how much the skill may run unattended."
+  - question: "How do I know whether my agent skills are actually improving?"
+    answer: "Count the lessons that point at a real git commit per month, not the lessons written. If that monthly count goes flat, the skills have stopped learning however many notes pile up. Then check separately whether the changes helped: in my own test, switching the lessons off only changed the result in 2 of 12 scenarios."
 ---
 
 **The short version:** I ran about 90 agent skills for seven months with a loop that turns every mistake into a git-verified edit. 428 lessons are provably applied. Then the loop quietly stopped for four months: 132 lessons applied in June, 2 from August to November. Here's the design, the numbers, and what I'd change. The skeleton is open source on GitHub: [skill-dojo](https://github.com/eitangorodetsky/skill-dojo).
@@ -112,3 +115,11 @@ The gap between 655 and 428 was the first thing the tool earned its keep on. Wit
 ## Try it
 
 I've published the skeleton as [skill-dojo](https://github.com/eitangorodetsky/skill-dojo): the spec, the rubric, three example skills, and a cleaned-up `dojo` with tests. Point it at your own skill library and run `dojo compounding`. If the last few months are flat, your skills aren't learning, however many lessons you're writing.
+
+## Your next step
+
+1. Clone [skill-dojo](https://github.com/eitangorodetsky/skill-dojo) and run `dojo compounding` on your own skills folder.
+2. Look at the month-by-month count of lessons that point at a real commit. A flat stretch is your stall.
+3. Then test whether the lessons matter at all. I did, and [only 2 of 12 scenarios changed](/writing/ai-lessons-off-test).
+
+A related loop, the one that reads my 132 websites every night, is in [the website sensing loop](/writing/website-sensing-loop).
