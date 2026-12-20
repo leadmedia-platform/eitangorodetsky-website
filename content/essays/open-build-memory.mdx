@@ -64,7 +64,7 @@ Two failures taught me the moves that aren't obvious.
 
 **It became a write-only log.** Early on, capture worked and nothing ever closed. Commitments piled up — over eighty open, zero ever marked done — because closing one cost a deliberate action and skipping it was free. The log was growing; the signal was rotting. The fix was **Decay**: stale commitments now auto-expire unless I actively keep them. The default flipped from *accumulate* to *forget*, and the list became trustworthy again.
 
-Then there's **Promote**, the move I'm most opinionated about. Lessons don't enter the permanent canon because the AI thinks they're good. They enter only when there's *evidence* they were applied — verified against the actual history. The system can't promote a capability by claiming it; it has to show the receipt. That one rule is what stops a memory layer from slowly filling with confident nonsense.
+Then there's **Promote**, the move I'm most opinionated about. Lessons don't enter the permanent canon because the AI thinks they're good. They enter only when there's *evidence* they were applied — verified against the actual history. The system can't promote a capability by claiming it; it has to show the receipt. That one rule is what stops a memory layer from slowly filling with confident nonsense. I later applied the same rule to my agent skills, with the numbers, in [My agent skills kept a diary](/writing/self-improving-agent-skills).
 
 ## What this means if you run an operation
 

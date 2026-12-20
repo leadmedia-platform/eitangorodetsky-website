@@ -29,6 +29,10 @@ faqs:
     answer: "Give every skill an append-only LEARNINGS.md that real runs write lessons into, then run a scheduled review that forces a decision on each lesson: apply it by editing SKILL.md and committing, or dismiss it with a reason. Writing the commit sha back into the lesson makes each improvement verifiable in git rather than a claim."
   - question: "What is the dojo ceiling?"
     answer: "A read-only tool counts each skill's sha-proven lessons, whether it reads or writes memory, and whether it passes a frozen-scenario eval, and computes the highest mastery grade that evidence allows. The ceiling can cap a human's grade but never raise it, and it decides how much the skill may run unattended."
+  - question: "Why did my self-improving skill loop stop working?"
+    answer: "In my case the review step needed me at the machine. The weekly job only produced a digest and an email draft, so when I stopped reviewing, applied lessons fell from 132 in June to 2 from August to November while new lessons kept being written. A reminder is not a loop: schedule the review itself, and alert on any month with zero applied lessons."
+  - question: "Does a lesson prove a skill got better?"
+    answer: "No. A lesson with a commit sha proves the skill changed, not that it got better at the job. The metric I designed for outcomes read zero because outcome capture was never wired in. A later test, switching the lessons off and rerunning 12 jobs, is written up in the follow-up essay."
 ---
 
 **The short version:** I ran about 90 agent skills for seven months with a loop that turns every mistake into a git-verified edit. 428 lessons are provably applied. Then the loop quietly stopped for four months: 132 lessons applied in June, 2 from August to November. Here's the design, the numbers, and what I'd change. The skeleton is open source on GitHub: [skill-dojo](https://github.com/eitangorodetsky/skill-dojo).
@@ -112,3 +116,19 @@ The gap between 655 and 428 was the first thing the tool earned its keep on. Wit
 ## Try it
 
 I've published the skeleton as [skill-dojo](https://github.com/eitangorodetsky/skill-dojo): the spec, the rubric, three example skills, and a cleaned-up `dojo` with tests. Point it at your own skill library and run `dojo compounding`. If the last few months are flat, your skills aren't learning, however many lessons you're writing.
+
+## Questions this answers
+
+**What is a Claude Code skill?** A named procedure an agent loads on demand: a markdown file (`SKILL.md`) that says which steps to follow for a task, where to stop and what never to do. Claude Code loads each skill's short description every session and the full procedure only when the skill is used.
+
+**How do you make agent skills improve themselves?** Give every skill an append-only `LEARNINGS.md` that real runs write lessons into, then run a scheduled review that forces a decision on each lesson: apply it by editing `SKILL.md` and committing, or dismiss it with a reason. Writing the commit sha back into the lesson makes each improvement verifiable in git rather than a claim.
+
+**What is the dojo ceiling?** A read-only tool counts each skill's sha-proven lessons, whether it reads or writes memory, and whether it passes a frozen-scenario eval, and computes the highest mastery grade that evidence allows. The ceiling can cap a grade I give but never raise it, and it decides how much the skill may run unattended.
+
+**Why did the loop stop working?** The review needed me at the machine. The weekly job only produced a digest and an email draft, so when I stopped reviewing, applied lessons fell from 132 in June to 2 from August to November, even though lessons kept being written. A reminder is not a loop: schedule the review itself, and alert on any month with zero applied lessons.
+
+**Does a lesson prove a skill got better?** No. A sha proves the skill changed, not that it got better at the job. The outcome metric I designed read zero because outcome capture was never wired in.
+
+## Next read
+
+The obvious objection to this essay is the last point above: lessons are not outcomes. A reader put it to me, so I switched the lessons off and reran the same 12 jobs: [I Tested Whether My AI's Lessons Actually Help. Mostly They Don't.](/writing/ai-lessons-off-test) Two related pieces: [the memory layer behind the operation](/writing/open-build-memory) and [where a rule has to live to hold](/writing/rules-belong-in-the-setup).
