@@ -1,0 +1,151 @@
+---
+title: "I Built an AI Copy of Myself. It Agrees With Me 89% of the Time. That's the Problem."
+dek: "Every morning at 7:20 an AI copy of me reads what changed overnight, decides what gets done and guesses how I'll answer the rest. In its first eight mornings it made 132 decisions. When I checked its guesses against a sticky note that just says yes, the sticky note tied. Here's how it's built, what it got right, and the one number that tells you whether a twin is a twin."
+date: "2026-12-21"
+readTime: "8 min"
+excerpt: "My AI copy agreed with me 34 times out of 38 => 89%. A sticky note saying yes would score 34 out of 38 too. Every card it sent me predicted yes. The four times I said no, all four were about someone else's business. How to build a decision twin, and how to tell if yours is any good."
+author: "Eitan Gorodetsky"
+pillar: "Build-in-public"
+framework: "The decision twin"
+keywords:
+  - "AI decision twin"
+  - "AI agent that decides like you"
+  - "autonomous AI agent business"
+  - "AI agent approval workflow"
+  - "how to trust an AI agent"
+related:
+  - "rules-belong-in-the-setup"
+  - "ai-lessons-off-test"
+  - "ai-governance-blast-radius"
+sources:
+  - name: "Original data: the author's own decision twin logs. Every morning run from 12 to 20 December 2026 (eight produced decisions, one failed), the twin's predictions, and the author's taps on its cards, matched only when the tap came after the prediction. Counted on 21/12/2026."
+    date: "2026-12"
+faqs:
+  - question: "What is an AI decision twin?"
+    answer: "An AI agent that makes the day-to-day calls you would make, using your written rules. It does the safe work on its own, sends you the rest as one-tap cards with its guess of your answer, and blocks anything outside what it's allowed to touch. The author's runs every morning at 7:20."
+  - question: "How do you know if an AI twin actually decides like you?"
+    answer: "Compare it with the dumbest possible guess. If you say yes 89% of the time, a note that always says yes is right 89% of the time. A twin is only useful if it beats that, which means it has to predict your no's. The author's twin tied the note, because it never once predicted a no."
+  - question: "Which decisions should an AI agent never make on its own?"
+    answer: "Anything where a mistake lands on someone else or can't be undone. In the author's setup that's client work, money, legal, ad spend, emails that make an offer and replies to people. Those rules live in code that the agent can't change, not in its instructions, so they hold even when the agent is confident."
+  - question: "How does an AI agent earn more autonomy?"
+    answer: "Put each kind of job on probation. It starts as a card. After five correct predictions in a row, with none of the last ten wrong, the agent can ask to run that job on its own, and one tap says yes or no. Some jobs are on a never list and can't graduate at all."
+---
+
+> **Short version.** I built an AI copy of myself that runs my websites every morning. In eight mornings it made 132 decisions. It did 65 on its own, sent me 62 as cards with a guess of my answer, and blocked 5. I answered 38 of those cards and it guessed right 34 times. That's 89%. Then I worked out what a sticky note that always says "yes" would score. Also 34 out of 38. My copy had never once predicted a no. A twin earns its name the day it predicts a no.
+
+Every morning at 7:20, before I've made coffee, a copy of me goes to work.
+
+It reads what changed overnight across the websites I own. It reads the queue of work that's waiting. It reads a rulebook I wrote: 1,750 words on how I decide things. Then it decides.
+
+Some work it just does. Some it sends to my phone as a card that says, in effect, "Eitan would say yes to this. Tap to confirm." Some it refuses to touch.
+
+I built it on 12 December. Here's what it did in its first eight mornings, and the number that humbled me.
+
+<figure className="mt-10">
+  <img src="/essays/ai-copy-of-myself/morning.svg" alt="Three inputs feed the AI copy, which sorts 132 decisions into three lanes: 65 done on its own, 62 sent as cards, 5 blocked" className="w-full rounded-lg border border-border" />
+  <figcaption className="mt-3 text-sm text-text-secondary">Eight mornings, 12 to 20 December 2026. One morning (19 December) it didn't run at all. More on that below.</figcaption>
+</figure>
+
+## Why I built a copy instead of hiring
+
+I run a lot of websites on my own. The work they need is endless and mostly small. Fix this page. Refresh that one. A ranking slipped. A job failed. Each item takes me thirty seconds to decide and costs me ten minutes of switching.
+
+The decisions were never hard. They were just mine. So the question wasn't "can AI do the work?" Agents already do the work. The question was:
+
+- Can AI make **my** calls => the way I'd make them
+- Can it know **when not to** => without me telling it each time
+- Can it **prove** it decides like me => before I let it run alone
+
+The first two are a build problem. The third is a measurement problem. The third is where it got interesting.
+
+## How it's built: five parts
+
+Think of it like hiring a deputy and putting them on probation. You don't hand a new deputy the keys on day one. You give them a handbook, a morning briefing, clear limits, and you watch their calls until they've earned your trust.
+
+**1. The handbook.** A plain document of how I decide. What the business is for. What I say yes to: automation that removes my hands, work close to revenue, quick wins with evidence. What I say no to: spending before proof, claims without a source, anything grey on compliance. It ends with a section called "Predicting his answer", with confidence rules. Above 0.8 only when I've made that exact call before.
+
+**2. The morning briefing.** A script gathers what changed into about 40,000 characters, roughly 15 pages: traffic, rankings, failed jobs, the queue, the last week of decisions. The copy reads that and my handbook. It can't open my inbox or send anything. A short, fresh briefing beats a long memory.
+
+**3. Three lanes.** Every decision lands in one of three places. Do it. Ask me. Refuse. Asking costs me attention, so cards are capped at six a day and arrive as one summary.
+
+**4. A guess on every card.** This is the part most "AI assistant" setups skip. Each card carries the copy's prediction of my answer and how sure it is. That turns every tap I make into a test it can pass or fail.
+
+**5. Limits in code, not in the handbook.** The handbook explains the why. The hard limits live in a separate file the agent can't edit. I wrote about why this matters in [rules belong in the setup](/writing/rules-belong-in-the-setup): an instruction is a request, a setting is a wall.
+
+Plus two brakes. A pause file that stops it dead. A spend cap of US$8 a run.
+
+<figure className="mt-10">
+  <img src="/essays/ai-copy-of-myself/probation.svg" alt="A job graduates after five correct predictions in a row and one tap; client work, money, legal, ad spend, offer emails and replies can never graduate" className="w-full rounded-lg border border-border" />
+  <figcaption className="mt-3 text-sm text-text-secondary">Probation. A kind of job only runs alone after it has predicted my answer right five times in a row, and I've tapped yes once more.</figcaption>
+</figure>
+
+## What it got right
+
+It was useful from the first morning, mostly by being blunt about the system it runs on.
+
+On 20 December its top decision wasn't about any website. It said 36 jobs had failed to ship that week, against 21 that went out, and that fixing this came before anything else. My own count of the logs came out at 37 and 21. I'd been looking at the work. It looked at the machine.
+
+It also caught a quiet one: a data feed had started returning 135 sites instead of 138, and the system had fallen back to an old list. A missing site doesn't throw an error. It just stops being watched.
+
+And it knew what wasn't its business. Four of the 5 blocked decisions were cases where it couldn't confirm I owned the thing. The fifth was missing the facts to decide. Each time it refused rather than guessed. That's the deputy you want.
+
+## The number that humbled me
+
+Here's the scoreboard. Across eight mornings I answered 38 of its cards. Its guess matched my answer 34 times.
+
+89%. I was pleased for about a minute.
+
+Then I asked the question you should ask of any forecast: what would a dumb guess score? I say yes to most of what lands on my phone, because the copy only sends me things it thinks are worth doing. So I imagined a sticky note on my desk that says "yes" and never changes its mind.
+
+The sticky note scores 34 out of 38. Also 89%.
+
+<figure className="mt-10">
+  <img src="/essays/ai-copy-of-myself/yes.svg" alt="The AI copy and a sticky note that always says yes both score 34 of 38, or 89%" className="w-full rounded-lg border border-border" />
+  <figcaption className="mt-3 text-sm text-text-secondary">Cards I answered, 12 to 20 December 2026. A tap only counts if it came after the prediction.</figcaption>
+</figure>
+
+It wasn't a coincidence. When I looked, every single card it had sent me predicted "he'll say yes". Not one predicted a no. Its average confidence was 0.67, so it wasn't sure. It just never bet the other way.
+
+So my copy and the sticky note tied, because my copy **was** the sticky note.
+
+- Agreement rate => looks like trust
+- Agreement rate minus the always-yes score => is trust
+- Mine => zero
+
+## Where it was wrong
+
+The four times I said no are the most useful data I have.
+
+All four were about someone else's business. A client's site. A reply to a company we'd contacted. Work where the right call depends on a relationship, a conversation I'd had, or something I know about a person that isn't written down anywhere.
+
+That's the honest map of where a decision twin stands today. Inside my own sites, my rules cover almost everything and it calls them like I would. The moment another person is involved, the handbook runs out and I'm the only one with the context.
+
+Which is also why those jobs are on the never list. Not because the copy is bad at them. Because when it's wrong, someone else pays.
+
+## The morning it didn't show up
+
+One more honest note. On 19 December it didn't run. The scheduler couldn't find the agent's file, so it stopped before it started, and saved an error.
+
+Nothing broke, because nothing ran. That's the problem. A copy that quietly doesn't show up looks exactly like a quiet morning. "It runs every morning" is a claim, and claims need a check.
+
+## What I'm changing
+
+- **Make it bet against me.** The handbook already lists what I say no to. The copy wasn't using it, so the next version must say yes or no and justify it. If it never predicts a no in a week, that's a fault, not a streak.
+- **Score it against the sticky note.** Every week's report shows two numbers: how often it agreed with me, and how often "always yes" would have. Only the gap counts.
+- **Alarm on silence.** A morning with no run sends me a message. Silence should never look like calm.
+- **Graduate by the gap.** A job runs alone only when the copy has called my no's as well as my yeses.
+
+## If you want to build one
+
+Start smaller than you think.
+
+1. Write down how you decide, in plain sentences. Include what you say **no** to. That half is what a twin is for.
+2. Pick one kind of small, reversible decision you make every day.
+3. Have the agent send you a card with its guess, every time, for two weeks.
+4. Count how often it's right. Then count how often "always yes" is right.
+5. Only when the first number beats the second, let it run that one job alone.
+
+Everything that touches money, a client or a promise stays on the never list.
+
+An AI that agrees with you => an assistant.
+An AI that knows when you'll say no => a deputy.
