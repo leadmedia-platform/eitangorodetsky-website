@@ -4,6 +4,7 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import Link from "next/link";
 import { getEssayBySlug, getEssaySlugs, getAllEssays } from "@/lib/essays";
 import { mdxComponents } from "@/components/mdx/MDXComponents";
+import FollowCapture from "@/components/shared/FollowCapture";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import ScrollDepthTracker from "@/components/global/ScrollDepthTracker";
 import { getEssayArticleSchema, getBreadcrumbSchema, getFAQPageSchema } from "@/lib/structured-data";
@@ -136,6 +137,8 @@ export default async function EssayPage({ params }: EssayPageProps) {
             </Link>
           </p>
         </div>
+
+        <FollowCapture />
 
         {/* Related reading — topical cluster links */}
         {relatedEssays.length > 0 && (
