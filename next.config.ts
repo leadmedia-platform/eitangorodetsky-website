@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
       { source: "/go/artifacts-x", destination: "/writing/ephemeral-vs-living-artifacts?utm_source=x&utm_medium=social&utm_content=x-artifacts", permanent: false },
       { source: "/go/setup", destination: "/writing/rules-belong-in-the-setup?utm_source=linkedin&utm_medium=social&utm_content=li-setup", permanent: false },
       { source: "/go/setup-x", destination: "/writing/rules-belong-in-the-setup?utm_source=x&utm_medium=social&utm_content=x-setup", permanent: false },
+      { source: "/go/build", destination: "/writing/one-file-424-pages-website-build?utm_source=linkedin&utm_medium=social&utm_content=li-build", permanent: false },
+      { source: "/go/build-x", destination: "/writing/one-file-424-pages-website-build?utm_source=x&utm_medium=social&utm_content=x-build", permanent: false },
       { source: "/go/twin", destination: "/writing/ai-copy-of-myself?utm_source=linkedin&utm_medium=social&utm_content=li-twin", permanent: false },
       { source: "/go/twin-x", destination: "/writing/ai-copy-of-myself?utm_source=x&utm_medium=social&utm_content=x-twin", permanent: false },
     ];

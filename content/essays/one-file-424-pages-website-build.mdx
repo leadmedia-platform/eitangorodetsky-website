@@ -1,0 +1,371 @@
+---
+title: "One Public File Became 424 Pages, a Search Tool and a Door for AI Agents. Here's the Whole Build."
+dek: "How I build a website from scratch with AI: the rules, the research, the architecture, the skills, the models, the tests and the results. One real site, all ten stages, nothing hidden."
+date: "2026-12-23"
+readTime: "17 min"
+excerpt: "One public register => 424 pages, a lookup tool, open datasets, alerts and a server AI agents can question. The full from-scratch build of Exchange Atlas in ten stages, with the architecture, the skills, the model choices, four persona tests and the real Google numbers."
+author: "Eitan Gorodetsky"
+pillar: "Build-in-public"
+framework: "The Cascade Build"
+keywords:
+  - "how to build a website with AI"
+  - "Claude Code website build"
+  - "programmatic SEO with real data"
+  - "generative engine optimisation"
+  - "MCP server for a website"
+related:
+  - "rules-belong-in-the-setup"
+  - "website-sensing-loop"
+  - "what-ai-actually-cites"
+sources:
+  - name: "European Securities and Markets Authority (ESMA), Markets in Crypto-Assets Regulation: the interim register the site is built on."
+    url: "https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica"
+    date: "2026-12"
+  - name: "Google Search Central, Understanding page experience in Google Search results. Source of the quote on speed and ranking."
+    url: "https://developers.google.com/search/docs/appearance/page-experience"
+    date: "2026-12"
+  - name: "Original data: the site's code history, Search Console (16 July to 20 December 2026), PageSpeed Insights, a clean build with every automatic check run, and a simulated persona test. All read on 23/12/2026."
+    date: "2026-12"
+faqs:
+  - question: "How do you build a website from scratch with AI?"
+    answer: "In ten stages: write the rules, collect the real questions, find one source you can trust, build the engine, generate the pages, add tools, shape every page for people, Google and AI agents, put automatic checks in front of it, have simulated personas try to use it, then measure clicks. The AI writes most of the code. The order and the checks are the builder's job."
+  - question: "What is a Cascade Build?"
+    answer: "A way of building a site from one checked source of data. The source feeds the pages, the tools, the downloads and the AI access, so updating the source and rebuilding updates all of them. On Exchange Atlas one public register feeds 424 pages, a tracker, a lookup tool, alerts and a server for AI agents."
+  - question: "Is it risky to generate hundreds of pages?"
+    answer: "It is if they say the same thing with a different name in the heading. Each page needs its own fact that answers its own question. In a random sample of 24 pages from the Exchange Atlas sitemap, Google had indexed 23."
+  - question: "Which AI model should I use to build a website?"
+    answer: "Use a strong mid-size model for most of the building, a small cheap one for collecting and sorting, and the most capable one for planning and unclear problems. In the build sessions I could trace for this site, 99 percent of model calls went to Claude Sonnet and 1 percent to Claude Opus."
+  - question: "Does a perfect speed score make a site rank?"
+    answer: "No. The Exchange Atlas home page scores 100 for mobile performance and the site's average Google position was still about 42 over the same month. Google says good scores don't guarantee top rankings. Speed removes a reason to leave. It doesn't give anyone a reason to come."
+---
+
+> **Short version.** I took one public file, a European regulator's list of crypto firms, and built a website on top of it. In five weeks that file became a tracker, 424 pages, open datasets, a lookup tool, email alerts and a server that AI agents can question. The pages made from the file got 6% of the site's views in Google and 47% of its clicks. Below is the whole build in ten stages: architecture, skills, models, speed, persona tests, and the parts that still need fixing.
+
+What people think building a website with AI looks like:
+
+- one big prompt => a website
+
+What it actually looks like:
+
+- one source you can trust => the foundation
+- one engine that knows nothing about your topic => the frame
+- a script that can say no => the building inspector
+- four pretend visitors trying the doors => the walk-through
+- the prompt => a hammer
+
+You don't build a house by describing it nicely to a hammer.
+
+The house in this essay is [Exchange Atlas](https://exchangeatlas.io), a site I own that helps people check whether a crypto exchange is licensed. It can earn a commission from two partners, so you know where I stand. You don't need to care about crypto. The method works for any topic with a public record behind it: builders' licences, food hygiene, medicines, schools, charities.
+
+## The whole build in one picture
+
+<figure className="mt-10"><img src="/essays/one-file-424-pages-website-build/stages.svg" alt="Ten stages: rules, questions, source, engine, pages, tools, readers, gates, personas, measure." loading="lazy" className="w-full rounded-xl border border-brand-charcoal/10" /><figcaption className="mt-3 text-sm text-text-secondary">The order matters. Each stage has one job, and you don't move on until it's done.</figcaption></figure>
+
+I call it the Cascade Build. You spend most of your care on one thing at the top, the source. Then everything below it is fed by that one thing.
+
+<figure className="mt-10"><img src="/essays/one-file-424-pages-website-build/cascade.svg" alt="One public file is read and checked, then feeds a tracker, 424 pages, datasets, a lookup tool, alerts and an AI server, which serve people, Google and AI agents." loading="lazy" className="w-full rounded-xl border border-brand-charcoal/10" /><figcaption className="mt-3 text-sm text-text-secondary">What came out of one file, with the date each part went in. The datasets also include tables from other public sources.</figcaption></figure>
+
+Two confessions before we start. The site existed before the cascade did: it began in the summer as a normal comparison site, and it was sliding by September. And I didn't do these ten stages in this neat order. This is the order I'd use now.
+
+## Stage 1: Write what the site will never do
+
+Before a colour, before a logo, before a page: the rules.
+
+Exchange Atlas has four that shape everything:
+
+- a number we can't verify => leave it blank, never estimate
+- a country where this kind of promotion is restricted => no partner offers shown
+- a date on a page => the day we really checked, not the day we rebuilt
+- written with an AI => says so on the page
+
+The important part is where those rules live. Not in a prompt. The blank is a rule in the data: a missing fee shows as a dash. The country block sits in one function that every listing has to pass through, so a page can't forget it.
+
+I've written before about [why a written "never" is only a suggestion](/writing/rules-belong-in-the-setup). Same idea here. Put the rule in the plumbing.
+
+**Done when:** you can point to the line of code that enforces each rule.
+
+## Stage 2: Collect the questions, not the keywords
+
+A keyword is a word. A question is a person.
+
+So the plan starts with twenty questions someone would really ask, sorted by what they need:
+
+- **Where am I allowed?** "Which crypto exchanges are MiCA-licensed in the EU?" (MiCA is the European Union's rulebook for crypto firms)
+- **What does it cost?** "Cheapest crypto exchange for spot trading"
+- **Is this one safe?** "Is Coinbase regulated?"
+- **This one or that one?** "Coinbase vs Kraken"
+
+Each question gets one home. A fact question goes to a review page. A this-or-that question goes to a comparison page. If a question has no home, you're missing a page. If a page has no question, you don't need it.
+
+The same twenty do a second job later. They're what you ask ChatGPT, Claude, Perplexity and Google's AI answers, to see whether they mention you. Write them once, use them as the blueprint and as the exam.
+
+**Done when:** every planned page has a question written next to it.
+
+## Stage 3: Find the one file
+
+This is the stage that changed the site.
+
+Until November, Exchange Atlas was like most comparison sites. Decent guides, carefully written, and a lot like everybody else's.
+
+Then I went one level down. Firms authorised under the EU's crypto rules go on a public list kept by ESMA, the European markets regulator. It's a spreadsheet. Free to download, reusable with credit, and unpleasant to read. Stray spaces everywhere. An ID number one character short, another one character long. A bank whose web address is entered as "Commerzbank AG – Investor Relations".
+
+That mess is the opportunity. The value was already there. Nobody enjoys opening it.
+
+What makes a good foundation file:
+
+- it's official => you can point at it
+- it changes => there's a reason to come back
+- it's ugly => there's work worth doing
+- each row is somebody's question => every row can be a page
+
+<figure className="mt-10"><img src="/essays/one-file-424-pages-website-build/shot-tracker.webp" alt="The Exchange Atlas tracker page, showing 423 entities, split into 196 authorisations, 181 notifications and 46 with no basis stated." loading="lazy" className="w-full rounded-xl border border-brand-charcoal/10" /><figcaption className="mt-3 text-sm text-text-secondary">The tracker. Three different kinds of entry, counted separately, with the date and the file's fingerprint underneath.</figcaption></figure>
+
+And here's how the file gets in the door. A script downloads it, takes a fingerprint, saves the raw copy untouched, cleans a second copy, then compares it with the last one and writes down who was added, removed or changed. If it finds fewer than 100 firms, it refuses to save anything, because that means something broke.
+
+Then it has to prove itself:
+
+<pre className="mt-8 overflow-x-auto rounded-xl border border-brand-charcoal/10 bg-brand-charcoal p-5 font-mono text-sm leading-relaxed text-white">Real one&nbsp;&nbsp;&nbsp;&nbsp;Coinbase, checked by hand&nbsp;&nbsp;&nbsp;=> must be found<br />Fake one&nbsp;&nbsp;&nbsp;&nbsp;"Acme Fictional Exchange"&nbsp;&nbsp;&nbsp;=> must not be<br />Recount&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a second, simpler script&nbsp;&nbsp;&nbsp;&nbsp;=> must agree</pre>
+
+If your checker can't find what you know is there, everything else it tells you is worthless.
+
+**Done when:** a wrong file can't get in quietly.
+
+## Stage 4: Build an engine that doesn't know the topic
+
+<figure className="mt-10"><img src="/essays/one-file-424-pages-website-build/architecture.svg" alt="Four layers: a source of truth at the bottom, a topic pack, a shared engine, and what visitors reach at the top, with automatic checks across all of them." loading="lazy" className="w-full rounded-xl border border-brand-charcoal/10" /><figcaption className="mt-3 text-sm text-text-secondary">The architecture. Only the green layer and the bottom file know this site is about crypto.</figcaption></figure>
+
+Four layers, like a house:
+
+1. **Foundation:** the source file, its history, the date we read it.
+2. **Topic pack:** exchanges, countries, wallets, coins, guides. Plain, typed data.
+3. **Engine:** layouts, page markup, country rules, sitemap dates. It never asks "is this the crypto site?" It asks "does this topic need a regulator box?"
+4. **Front doors:** pages, tools, downloads, and the AI server.
+
+Why bother? Because the second site costs a fraction of the thinking. You swap the topic pack and keep the house.
+
+The tools, and why each one is there:
+
+<div className="mt-8 overflow-x-auto"><table className="w-full border-collapse text-base text-brand-charcoal"><thead><tr><th className="border-b-2 border-brand-charcoal/30 py-3 pr-5 text-left font-bold">Tool</th><th className="border-b-2 border-brand-charcoal/30 py-3 pr-5 text-left font-bold">Its job here</th><th className="border-b-2 border-brand-charcoal/30 py-3 pr-5 text-left font-bold">Why this one</th></tr></thead><tbody><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Astro</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Builds the site into plain pages</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Mostly reading, so ship finished HTML and very little script</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Tailwind</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Styling</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Agents write it consistently</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Zod</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Checks the shape of incoming data</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">A bad value stops at the door</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Vercel</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Hosting, plus two small live functions</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Pages are static, only the link router and AI server run live</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>MCP kit</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">The door for AI agents</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">An open standard, so one server works with many assistants</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Claude Code</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Does the building</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Reads the whole project, runs commands, checks its own work</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Search Console, PageSpeed</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Outside opinions</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">I don't get to mark my own homework</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Headless Chrome</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Persona tests, screenshots</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Sees what a visitor sees</td></tr></tbody></table></div>
+
+It isn't a fancy stack. That's a compliment. If the whole site were a dashboard you log in to, I'd choose differently. It's a reference book, so it's built like one.
+
+**Done when:** you could change the topic without touching a layout.
+
+## Stage 5: Turn rows into pages, carefully
+
+On 21 November the file became pages. 403 on the first day, 424 now. One for every firm on the list, plus the brand names people actually search for.
+
+<figure className="mt-10"><img src="/essays/one-file-424-pages-website-build/shot-okx.webp" alt="A register page titled Is OKX MiCA licensed, with the answer in the first sentence and the register entry below." loading="lazy" className="w-full rounded-xl border border-brand-charcoal/10" /><figcaption className="mt-3 text-sm text-text-secondary">One page, one question. The answer is the first sentence, then the evidence.</figcaption></figure>
+
+Look at the shape:
+
+- **Heading** => the question, the way a person asks it
+- **First line** => yes or no, who approved it, and when
+- **Then** => the full record, as a table
+- **Always** => the date we read the file, and what the page doesn't prove
+
+There's a lazy version of this. Same 300 words, 400 times, swap the name. Don't. My test is simple: cover the heading with your hand. Can you still tell which page it is? If not, you've made wallpaper.
+
+**Done when:** every page holds a fact its neighbours don't.
+
+## Stage 6: Build the tool, not the article about it
+
+A guide tells you how to check a firm. A tool checks it.
+
+<figure className="mt-10"><img src="/essays/one-file-424-pages-website-build/shot-lookup.webp" alt="The lookup tool with Bitstamp typed in, showing one entry found with its authority, date and services." loading="lazy" className="w-full rounded-xl border border-brand-charcoal/10" /><figcaption className="mt-3 text-sm text-text-secondary">Type a name, get the record. I typed Bitstamp.</figcaption></figure>
+
+The lookup went in on 7 December. A country-by-country licence finder two days later. Alerts on the 12th. A personal watchlist and an embeddable badge on the 22nd.
+
+All of them sit on data that was already clean. That's the cascade paying you back. The tenth thing is easier than the first, because the hard part happened in stage 3.
+
+**Done when:** a visitor can finish the job on your page.
+
+## Stage 7: Design for three readers
+
+People ask me about SEO, then GEO (getting found and quoted by AI assistants), then user experience, as if they were three projects.
+
+It's one page with three readers.
+
+<figure className="mt-10"><img src="/essays/one-file-424-pages-website-build/readers.svg" alt="Three readers: a person wants a quick answer, Google wants a fast clear page, an AI agent wants a fact it can lift with its source." loading="lazy" className="w-full rounded-xl border border-brand-charcoal/10" /><figcaption className="mt-3 text-sm text-text-secondary">Same fact, three shapes.</figcaption></figure>
+
+**The person** wants the answer before they get bored. First line, big, no throat-clearing.
+
+**Google** wants to know the page is fast, clear and worth keeping. One title, one heading, a real update date, a sitemap that tells the truth. In a random sample of 24 pages from the sitemap, Google had indexed 23.
+
+**The AI agent** wants a fact it can lift cleanly and a source it can name. So the site has:
+
+- a welcome sign => robots.txt names the AI crawlers and lets them in
+- a map => llms.txt lists the key pages and every dataset
+- labels on every jar => tables with a caption, a source and a date
+- takeaway => the same data as CSV and JSON
+- a counter where you can ask => an MCP server
+
+That last one is my favourite. MCP is an open standard that lets an AI assistant use outside tools. So an assistant doesn't have to read my page and guess. It can ask.
+
+<figure className="mt-10"><img src="/essays/one-file-424-pages-website-build/shot-dev.webp" alt="The Exchange Atlas page for AI agents and developers, with the server address and steps to connect an assistant." loading="lazy" className="w-full rounded-xl border border-brand-charcoal/10" /><figcaption className="mt-3 text-sm text-text-secondary">The door for agents. Free, read-only, no account.</figcaption></figure>
+
+Try it from Claude Code:
+
+<pre className="mt-8 overflow-x-auto rounded-xl border border-brand-charcoal/10 bg-brand-charcoal p-5 font-mono text-sm leading-relaxed text-white">claude mcp add --transport http &#92;<br />&nbsp;&nbsp;exchangeatlas https://exchangeatlas.io/mcp<br /><br />> Is Bitstamp on the EU register? Who approved it?</pre>
+
+It opened on 22 December, one day before I wrote this. So I can tell you it works. I can't tell you yet that anyone uses it.
+
+### What GEO did, and what it didn't
+
+Here's the bit most GEO advice leaves out.
+
+In the summer I tested deeper content on its own, across four sites including this one. Better answers, better structure, more sources. After 21 days the number of AI citations had moved by exactly nothing. In a crowded topic the assistants kept quoting the big names.
+
+And being quoted isn't being visited. When I audited the site on 12 December, Microsoft's own report showed one guide cited about 3,500 times by Copilot over three months. That guide wasn't among the 40 pages where visits started most often.
+
+So:
+
+- good structure => lets you be quoted
+- a fact nobody else has laid out => gives them a reason to
+- something to do on the page => gives a person a reason to come
+
+**Done when:** you've checked the page as all three readers.
+
+## Stage 8: Put an inspector at the door
+
+An AI agent will tell you it's finished. It'll say it warmly. That's not evidence.
+
+So scripts check the work. I took a clean copy of the site today, built it, and ran all of them:
+
+<div className="mt-8 overflow-x-auto"><table className="w-full border-collapse text-base text-brand-charcoal"><thead><tr><th className="border-b-2 border-brand-charcoal/30 py-3 pr-5 text-left font-bold">Check</th><th className="border-b-2 border-brand-charcoal/30 py-3 pr-5 text-left font-bold">What it asks</th><th className="border-b-2 border-brand-charcoal/30 py-3 pr-5 text-left font-bold">Today</th></tr></thead><tbody><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Register</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Is every firm in the file on the site, and no invented ones?</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">97 of 97</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Licence finder</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Does every country row have valid dates and a source?</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">19 of 19</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>AI server</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Does it answer properly and admit what it doesn't know?</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">37 of 37</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Page gate</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Title, one heading, sources on tables, valid markup?</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">649 of 650 pages</td></tr></tbody></table></div>
+
+One page failed. Two days earlier I'd added a comparison table to a guide, and the table had no source line. It was already live.
+
+How did it get past the gate? The gate isn't connected to the build. It's a script you run, and nobody ran it. I built a lovely gate and left it standing next to an open field.
+
+A gate you can walk around => a signpost.
+
+Not the model's fault. Mine. Wiring it in is a small job and it's top of my list.
+
+**Done when:** a bad page can't go live, even when everyone's in a hurry.
+
+## Speed: how much is enough
+
+I tested five kinds of page on a simulated phone, twice each, with Google's PageSpeed Insights. Performance came back between 95 and 100. The main content usually appeared in about a second. The slowest run took 2.3.
+
+There's no trick. The pages are finished before you ask for them. The cheapest script is the one you never send.
+
+Now the uncomfortable part. The home page scores 100 for performance, and over the same month the site's average position in Google was about 42. Page five.
+
+Google says it plainly: good scores don't "guarantee that your pages will rank at the top of Google Search results".
+
+- slow => people leave
+- fast => people stay long enough to judge you
+- fast and empty => they judge you faster
+
+Get speed right in the foundation, then stop polishing it. My weaker score is accessibility, 93 to 96. That's where the next hour should go.
+
+## Stage 9: Let four strangers try the doors
+
+Everything above can pass and the site can still be annoying. So I send in personas.
+
+A persona here is an AI agent with a real browser, a situation and one question. It knows nothing about how the site was built. It isn't customer research and I never call it that. It's a rehearsal.
+
+The brief for each one has five lines:
+
+<pre className="mt-8 overflow-x-auto rounded-xl border border-brand-charcoal/10 bg-brand-charcoal p-5 font-mono text-sm leading-relaxed text-white">Who&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Maya, on her phone, opened an account from Germany<br />Asks&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Is my exchange on the EU list?<br />Starts&nbsp;&nbsp;&nbsp;the lookup tool<br />Does&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;types what she'd really type, including the mistakes<br />Reports&nbsp;&nbsp;what she saw, word for word, and scores out of 5</pre>
+
+<figure className="mt-10"><img src="/essays/one-file-424-pages-website-build/personas.svg" alt="Scores for four simulated personas. Maya 4, 3, 5. Tom 3, 2, 3. Ines 5, 4, 4. The agent 5, 5, 5." loading="lazy" className="w-full rounded-xl border border-brand-charcoal/10" /><figcaption className="mt-3 text-sm text-text-secondary">Run on the live site on 23 December 2026.</figcaption></figure>
+
+**Maya found a trap.** She typed Bybit and got her answer in one tap. Then she did something completely reasonable. She set the country to Germany, because that's where she lives. The tool said: not found.
+
+<figure className="mt-10"><img src="/essays/one-file-424-pages-website-build/shot-filter.webp" alt="Two phone screens. Searching Bybit with any country finds one entry. Searching Bybit with Germany selected says not found." loading="lazy" className="w-full rounded-xl border border-brand-charcoal/10" /><figcaption className="mt-3 text-sm text-text-secondary">Same firm, same tool. The filter means "where the firm is registered". Maya read it as "where I am".</figcaption></figure>
+
+The firm is registered in Austria and its entry covers Germany too. The code did exactly what it was told. The tool passes its own tests. And a real person would've walked away with the wrong answer.
+
+No script finds that. You need somebody who doesn't know what the filter means.
+
+**Tom asked "can I use this here?"** and got a very good answer to a different question. The page told him the licence position in the first line. Further down, an old paragraph said UK users can trade, and the FAQ said the page doesn't say. That one's going back to the workshop.
+
+**Ines wanted a number she could quote.** She found it straight away, with a date. The full download was a very long scroll below.
+
+**The robot had the best day.** One question, one sourced answer, five out of five.
+
+So I'd made the site easier for a machine than for a man called Tom. I suspect a lot of us are about to do the same.
+
+I confirmed Maya's and Tom's findings by hand before writing them here. Both are on the fix list.
+
+**Done when:** someone who's never seen the site gets the right answer without help.
+
+## Stage 10: Measure what happened, not what looks good
+
+<figure className="mt-10"><img src="/essays/one-file-424-pages-website-build/weeks.svg" alt="Weekly views in Google rose to 2,919 in August, fell to 740 in September and reached 5,864 in December." loading="lazy" className="w-full rounded-xl border border-brand-charcoal/10" /><figcaption className="mt-3 text-sm text-text-secondary">The whole story, including the bit in September.</figcaption></figure>
+
+Four weeks before the pages had settled in, against the four weeks after:
+
+<div className="mt-8 overflow-x-auto"><table className="w-full border-collapse text-base text-brand-charcoal"><thead><tr><th className="border-b-2 border-brand-charcoal/30 py-3 pr-5 text-left font-bold">Google, 28 days</th><th className="border-b-2 border-brand-charcoal/30 py-3 pr-5 text-left font-bold">26 Oct to 22 Nov</th><th className="border-b-2 border-brand-charcoal/30 py-3 pr-5 text-left font-bold">23 Nov to 20 Dec</th></tr></thead><tbody><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Times shown</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">9,627</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">18,967</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Clicks</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">7</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">26</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Average position</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">55</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">42</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Pages shown at least once</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">66</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">432</td></tr></tbody></table></div>
+
+Let's be grown-ups about it. 26 clicks is not a business. It's a pulse. And I changed plenty in those weeks, so I can't hand all the credit to one file.
+
+But look at where the clicks came from.
+
+<figure className="mt-10"><img src="/essays/one-file-424-pages-website-build/clicks.svg" alt="Register pages had 6 percent of views and 47 percent of clicks. One regulation guide had 25 percent of views and no clicks." loading="lazy" className="w-full rounded-xl border border-brand-charcoal/10" /><figcaption className="mt-3 text-sm text-text-secondary">Counted by page, which gives 36 clicks. Google's site total counts a search once, which is why the table says 26.</figcaption></figure>
+
+One guide was shown 4,898 times. A quarter of everything. Clicks: zero. It sits around position 53, where nobody goes.
+
+The 297 small firm pages that showed up were seen only 1,210 times between them. They got 17 clicks.
+
+If I'd looked only at views, I'd have written ten more big guides. The clicks say the opposite: more small pages that answer one exact question.
+
+**Done when:** the numbers have changed your mind about something.
+
+## The skills behind it
+
+A skill, in Claude Code, is a written playbook the agent loads when a job needs it. Think of the trades on a building site. You don't explain plumbing from scratch every morning.
+
+These are the ones I'd want on site for a build like this:
+
+<div className="mt-8 overflow-x-auto"><table className="w-full border-collapse text-base text-brand-charcoal"><thead><tr><th className="border-b-2 border-brand-charcoal/30 py-3 pr-5 text-left font-bold">Skill</th><th className="border-b-2 border-brand-charcoal/30 py-3 pr-5 text-left font-bold">The trade</th><th className="border-b-2 border-brand-charcoal/30 py-3 pr-5 text-left font-bold">What it does</th></tr></thead><tbody><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Site builder</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Architect</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Research, topic pack, page types, in a fixed order</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Site record</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Foreman</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">One page per site: state, numbers, what's next</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Content check</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Editor</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Marks a draft for substance before it ships</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>GEO deepening</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Signwriter</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Measures first, improves a page, measures again</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Index check</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Surveyor</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Asks Google page by page what it kept, and why not</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Persona walkthrough</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">The stranger</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Tries to use it and reports what went wrong</td></tr><tr><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top"><strong>Deploy check</strong></td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Inspector</td><td className="border-b border-brand-charcoal/10 py-3 pr-5 align-top">Confirms the live page is really the new one</td></tr></tbody></table></div>
+
+A good skill is short. When to use it. The steps. What "finished" means. And the mistakes it already made, so it doesn't make them twice. The persona skill has one line I'd put on a wall: report it as simulated, never as customer feedback.
+
+## Which model does what
+
+- **Small and cheap** (Claude Haiku) => collecting, sorting, counting
+- **The builder** (Claude Sonnet) => code, pages, fixes, tests, persona runs
+- **The architect** (Claude Opus) => the plan, the unclear problem, the second opinion
+- **No model at all** => anything with a right answer
+
+That last line saves the most. Is this date valid? Is this firm in the file? Has the page got a title? That's a script. It's free, it's instant and it doesn't have moods.
+
+What it took, as far as I can trace. My logs go back to 20 November, and I counted only the sessions that were mostly about this site:
+
+- 963 model calls => 952 Sonnet, 11 Opus
+- about 760,000 tokens written
+- about 134 million tokens re-read, because an agent re-reads its notes at every step
+- 1,001 terminal commands and 104 web pages opened
+
+The code history adds up to roughly 31 hours of working sessions since July, with agents doing much of the typing. The early build and the planning in other sessions aren't in there, so treat it as a floor.
+
+Look at the second and third numbers again. For every token written, about 177 were re-read. The cost of building with agents is mostly remembering. Short, focused sessions are the best discount you'll find.
+
+## What's still broken
+
+A house tour that skips the damp patch is a sales pitch. As of today:
+
+- **The filter that misled Maya** => needs one sentence: "registered in Austria, also covers Germany"
+- **Tom's page** => needs a rewrite
+- **The gate** => needs connecting to the build
+- **The register** => ESMA published a newer file on the evening of 22 December, and my copy is one behind. The refresh is still run by hand. It should run itself
+- **The menu** => thirteen items. Nobody needs thirteen doors in a hallway
+
+## If you're starting tomorrow
+
+1. Write three things your site will never do. Turn them into code.
+2. Write twenty questions. Real ones, in people's own words.
+3. Find the ugly public file behind your topic. Spend most of your first week there.
+4. Plant one known answer and one fake, and make your checker catch both.
+5. Build one perfect page from one row. Then, and only then, build the rest.
+6. Add one tool that finishes the job.
+7. Connect the gate before you need it.
+8. Send in a stranger. Do what they say.
+9. Wait 28 days. Look at clicks by type of page. Build more of what got clicked.
+
+The AI makes every one of these steps faster. It doesn't pick the order, and it won't tell you the foundation is missing.
+
+Pour that first. The rest cascades.
