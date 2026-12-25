@@ -10,16 +10,21 @@ export default function PrivacyPage() {
   return (
     <section className="mx-auto max-w-[720px] px-6 py-24">
       <h1 className="font-serif text-4xl font-bold text-brand-charcoal">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-text-secondary">Last updated: June 2026</p>
+      <p className="mt-2 text-sm text-text-secondary">Last updated: December 2026</p>
 
       <div className="prose prose-neutral mt-10 max-w-none">
         <h2>What I collect</h2>
         <p>
-          When you subscribe to the newsletter, I collect your email address. That&apos;s it. I don&apos;t
+          When you subscribe to the newsletter, I collect your email address. I don&apos;t
           use tracking pixels or sell data. Subscriptions use double opt-in — you confirm by email
           before anything is sent. Your email is stored on Supabase (database hosting) and delivered
           through Resend (email service); these are the only third parties that process it, and only
           to operate the newsletter.
+        </p>
+        <p>
+          When you use the contact form, I receive your name, email address, reason and message by
+          email through Resend. Messages are checked automatically for spam. A message that looks
+          like spam may be stored on Supabase instead of emailed, so I can check for mistakes.
         </p>
 
         <h2>How I use it</h2>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { trackContactSubmit } from "@/lib/analytics";
 
 export default function ContactForm() {
-  const [form, setForm] = useState({ name: "", email: "", reason: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", reason: "", message: "", company_website: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -21,7 +21,9 @@ export default function ContactForm() {
       });
 
       if (res.ok) {
-        trackContactSubmit(form.reason);
+        // The server decides whether this was a real enquiry; only those are counted.
+        const data = await res.json().catch(() => ({}));
+        if (data.counted !== false) trackContactSubmit(form.reason);
         setStatus("success");
       } else {
         const data = await res.json().catch(() => ({}));
@@ -47,6 +49,21 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+      {/* Spam trap: off-screen and skipped by keyboard, screen readers and autofill. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="company_website">Leave this empty</label>
+        <input
+          id="company_website"
+          name="company_website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          data-1p-ignore
+          data-lpignore="true"
+          value={form.company_website}
+          onChange={(e) => setForm({ ...form, company_website: e.target.value })}
+        />
+      </div>
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-brand-dark">
           Name

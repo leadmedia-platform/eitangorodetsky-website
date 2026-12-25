@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:contact": "node --experimental-strip-types --no-warnings scripts/test-contact-spam.mjs"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",

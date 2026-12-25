@@ -75,4 +75,4 @@ User-agent: FacebookBot
 Allow: /
 
 # Sitemap
-Sitemap: https://eitangorodetsky.com/sitemap.xml
+Sitemap: https://www.eitangorodetsky.com/sitemap.xml
