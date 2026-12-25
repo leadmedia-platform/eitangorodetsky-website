@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { classifyContact, escapeHtml } from "@/lib/contact-spam";
 import { saveFlaggedContact } from "@/lib/supabase";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 const MAX_NAME = 120;
 const MAX_EMAIL = 254;
 const MAX_MESSAGE = 10_000;
@@ -33,11 +33,11 @@ export async function POST(req: NextRequest) {
     if (!name || !email || !reason || !message) {
       return NextResponse.json({ error: "All fields are required." }, { status: 400 });
     }
-    if (!EMAIL_RE.test(email) || email.length > MAX_EMAIL) {
-      return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
-    }
     if (name.length > MAX_NAME || message.length > MAX_MESSAGE) {
       return NextResponse.json({ error: "That message is too long to send." }, { status: 400 });
+    }
+    if (email.length > MAX_EMAIL || !EMAIL_RE.test(email)) {
+      return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
 
     const reasonLabels: Record<string, string> = {
