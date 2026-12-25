@@ -21,7 +21,7 @@ export interface EssayFrontmatter {
   sources?: EssaySource[];
   /** Q&A pairs for FAQPage structured data — only add where genuine Q&A exists. */
   faqs?: { question: string; answer: string }[];
-  /** Slug list for related-reading cluster links (2–3 slugs, same topical cluster). */
+  /** Slug list for related-reading cluster links (2–5 slugs, same topical cluster). */
   related?: string[];
 }
 

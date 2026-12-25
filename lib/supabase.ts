@@ -128,3 +128,31 @@ export async function unsubscribeByToken(token: string): Promise<boolean> {
   const rows = (await res.json()) as SubscriberRow[];
   return rows.length > 0;
 }
+
+export interface FlaggedContact {
+  name: string;
+  email: string;
+  reason: string;
+  message: string;
+  spam_reasons: string[];
+}
+
+/**
+ * Keep a contact message the spam check held back from email. Never throws:
+ * returns false if the copy was not stored, so the caller can email it instead.
+ */
+export async function saveFlaggedContact(row: FlaggedContact): Promise<boolean> {
+  try {
+    const res = await rest("contact_flagged", {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify(row),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) console.error("contact_flagged insert failed:", res.status);
+    return res.ok;
+  } catch (err) {
+    console.error("contact_flagged insert failed:", err);
+    return false;
+  }
+}
