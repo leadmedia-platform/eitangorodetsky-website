@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllEssays } from "@/lib/essays";
+import { getListedEssays } from "@/lib/essays";
 import { SITE_URL } from "@/lib/constants";
 import { TRANSLATED_PATHS, languageUrls } from "@/lib/i18n";
 
@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/terms`,                       changeFrequency: "yearly",  priority: 0.2 },
   ];
 
-  const essayPages: MetadataRoute.Sitemap = getAllEssays().map((essay) => ({
+  const essayPages: MetadataRoute.Sitemap = getListedEssays().map((essay) => ({
     url: `${SITE_URL}/writing/${essay.slug}`,
     lastModified: new Date(essay.frontmatter.dateModified ?? essay.frontmatter.date),
     changeFrequency: "monthly",
