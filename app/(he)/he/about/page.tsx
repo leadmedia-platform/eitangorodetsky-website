@@ -87,6 +87,9 @@ export default function HebrewAboutPage() {
           />
         </div>
         <div className="rows">
+          <Link href="/he/ai">
+            <h3>מה אני בונה עם AI</h3>
+          </Link>
           <Link href="/he/career">
             <h3>איפה עבדתי</h3>
           </Link>

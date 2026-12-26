@@ -660,7 +660,7 @@ body:has(.site) .site-head {
 
 /* ---------- Hebrew ---------- */
 /* The tight tracking is drawn for Latin letters. Hebrew letters run into each other with it. */
-:lang(he) :is(.display, .display-1, .big-link, .site-menu nav, .rows h3, .jobs h2, .how h3, .questions h3, .work h3) {
+:lang(he) :is(.display, .display-1, .big-link, .site-menu nav, .rows h3, .jobs h2, .how h3, .questions h3, .work h3, .example h3) {
   letter-spacing: -0.01em;
 }
 :lang(he) .display {

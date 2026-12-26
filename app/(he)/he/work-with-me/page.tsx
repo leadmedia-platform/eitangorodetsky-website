@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
+import Steps from "@/components/site/Steps";
 import WhatsAppButton from "@/components/site/WhatsAppButton";
+import { ACORN_GAME } from "@/lib/clients";
 import { getFAQPageSchema, getServiceSchema } from "@/lib/structured-data";
 import { SHARE_IMAGE_HE } from "@/lib/constants";
 
@@ -22,15 +24,22 @@ export const metadata: Metadata = {
 
 const website = [
   "מחקר מלא של התחום שלכם ושל המתחרים",
+  "פרסונות: מי הלקוחות שלכם, ולמה הם באים אליכם",
   "המותג, הטון והקול שלכם",
   "אתר מלא, שבנוי כדי שימצאו אתכם בגוגל וב-AI",
 ];
 
-const monthly = [
-  "תוכן חדש",
-  "קמפיינים בגוגל, בפייסבוק ובאינסטגרם",
-  "דרכים חדשות להביא אליכם אנשים",
-  "כמה עלתה כל פנייה, וכמה היא הייתה שווה",
+const people = [
+  { title: "פרסום בגוגל", text: "לאנשים שמחפשים עכשיו." },
+  { title: "שיווק במטא", text: "פייסבוק ואינסטגרם, כדי שיכירו אתכם ויסמכו עליכם." },
+  { title: "עריכת וידאו", text: "אתם מצלמים את עצמכם. אנחנו חותכים את זה לרילז." },
+  { title: "תוכן", text: "עמודים חדשים, על מה שאנשים מחפשים." },
+  {
+    title: "דברים שאתרים אחרים מקשרים אליהם",
+    text: "משחקים, כלים ומחקרים שאתרים אחרים רוצים לשתף.",
+    link: { href: ACORN_GAME, text: "משחק שבנינו ל-Acorn (באנגלית)" },
+  },
+  { title: "מעקב", text: "כמה עלתה כל פנייה, וכמה היא הייתה שווה." },
 ];
 
 const steps = [
@@ -39,7 +48,9 @@ const steps = [
     text: "מה אתם עושים, מי הלקוחות הכי טובים שלכם, וכמה פניות אתם מקבלים היום.",
   },
   { title: "אני עושה את המחקר.", text: "מי המתחרים שלכם, מה הם עושים, ומה אנשים מחפשים." },
-  { title: "בונים.", text: "את האתר, סביב הלקוחות שאתם רוצים." },
+  { title: "בונים את הפרסונות.", text: "איך הלקוחות שלכם חושבים, ומה גורם להם ליצור קשר." },
+  { title: "בונים את האתר.", text: "סביב הלקוחות שאתם רוצים." },
+  { title: "מביאים אליו אנשים.", text: "פרסום, סרטונים ותוכן, במקומות שהלקוחות שלכם נמצאים בהם." },
   { title: "עוקבים.", text: "אחרי כל פנייה: מאיפה היא הגיעה, ואם יצא ממנה לקוח." },
   { title: "וממשיכים לשפר.", text: "זאת שותפות." },
 ];
@@ -63,23 +74,16 @@ const faqs = [
   { question: "ומה אם ארצה להפסיק?", answer: "תמיד אפשר להפסיק. רק תודיעו לי 30 יום מראש." },
 ];
 
-function Included({ items }: { items: string[] }) {
-  return (
-    <ul className="included">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  );
-}
-
 export default function HebrewServicesPage() {
   return (
     <div className="site">
       <SchemaOrg data={getFAQPageSchema(faqs)} />
       {getServiceSchema([
         { title: "האתר", description: `${website.join(". ")}.` },
-        { title: "אחרי זה, כל חודש", description: `${monthly.join(". ")}.` },
+        {
+          title: "ואז מביאים אליו אנשים",
+          description: people.map((item) => `${item.title}: ${item.text}`).join(" "),
+        },
       ]).map((schema) => (
         <SchemaOrg key={schema.name} data={schema} />
       ))}
@@ -97,25 +101,34 @@ export default function HebrewServicesPage() {
           </div>
           <div className="step">
             <h2 className="display">האתר</h2>
-            <Included items={website} />
+            <ul className="included">
+              {website.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
           <div className="step">
-            <h2 className="display">אחרי זה, כל חודש</h2>
-            <Included items={monthly} />
+            <h2 className="display">ואז מביאים אליו אנשים</h2>
+            <ul className="included">
+              {people.map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                  {item.link && (
+                    <a href={item.link.href} target="_blank" rel="noopener">
+                      {item.link.text}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </Stage>
       </section>
 
       <section id="how" className="band band-mint">
         <h2 className="display">איך זה עובד</h2>
-        <div className="how">
-          {steps.map((step) => (
-            <div key={step.title}>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-          ))}
-        </div>
+        <Steps steps={steps} />
       </section>
 
       <section className="band band-white">
