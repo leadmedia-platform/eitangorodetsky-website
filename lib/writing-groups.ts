@@ -4,7 +4,15 @@ import type { Essay } from "./types";
 const GROUPS: { heading: string; slugs: string[] }[] = [
   {
     heading: "For business owners",
-    slugs: ["one-number-to-ask-your-agency", "ai-copy-of-myself", "website-sensing-loop", "what-ai-actually-cites"],
+    slugs: [
+      "website-nobody-calls",
+      "write-about-yourself",
+      "leave-your-agency",
+      "one-number-to-ask-your-agency",
+      "ai-copy-of-myself",
+      "website-sensing-loop",
+      "what-ai-actually-cites",
+    ],
   },
   {
     heading: "What didn’t work",

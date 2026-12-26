@@ -13,12 +13,15 @@ import {
   glass,
   gum,
   hands,
+  key,
   loop,
   mic,
   note,
+  phone,
   pin,
   screen,
   skyline,
+  talk,
   tree,
   truck,
   two,
@@ -61,6 +64,9 @@ const pictures = {
   websites: () => stamp(6400, websites),
   checks: () => stamp(6400, checks),
   calendar: () => stamp(6400, calendar),
+  phone: () => stamp(6400, phone),
+  talk: () => stamp(6400, talk),
+  key: () => stamp(6400, key),
 } satisfies Record<string, () => Dot[]>;
 
 export type SceneName = keyof typeof scenes;

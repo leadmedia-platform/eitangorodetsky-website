@@ -806,3 +806,77 @@ export const calendar: Drawing = (c) => {
   }
   c.globalAlpha = 1;
 };
+
+/** A phone that isn't ringing, with one small light on it. */
+export const phone: Drawing = (c) => {
+  c.lineWidth = 34;
+  c.beginPath();
+  c.roundRect(430, 260, 660, 1230, 100);
+  c.stroke();
+  c.globalAlpha = 0.3;
+  c.beginPath();
+  c.roundRect(490, 320, 540, 1110, 56);
+  c.fill();
+  c.globalAlpha = 1;
+  c.globalCompositeOperation = "destination-out";
+  c.beginPath();
+  c.roundRect(640, 350, 240, 64, 32);
+  c.fill();
+  c.beginPath();
+  c.arc(912, 520, 84, 0, 7);
+  c.fill();
+  c.globalCompositeOperation = "source-over";
+  c.beginPath();
+  c.roundRect(630, 1364, 260, 22, 11);
+  c.fill();
+  c.fillStyle = AM;
+  c.beginPath();
+  c.arc(912, 520, 52, 0, 7);
+  c.fill();
+};
+
+/** Two people talking. One of them is saying something. */
+export const talk: Drawing = (c) => {
+  for (const x of [430, 1090]) {
+    c.globalAlpha = x === 430 ? 0.95 : 0.55;
+    c.beginPath();
+    c.arc(x, 930, 130, 0, 7);
+    c.fill();
+    c.beginPath();
+    c.moveTo(x - 250, 1520);
+    c.bezierCurveTo(x - 250, 1230, x - 150, 1110, x, 1110);
+    c.bezierCurveTo(x + 150, 1110, x + 250, 1230, x + 250, 1520);
+    c.fill();
+  }
+  c.globalAlpha = 1;
+  c.fillStyle = AM;
+  c.beginPath();
+  c.roundRect(480, 290, 640, 370, 110);
+  c.fill();
+  c.beginPath();
+  c.moveTo(580, 620);
+  c.lineTo(530, 790);
+  c.lineTo(760, 640);
+  c.fill();
+};
+
+/** A closed door, and the key to it. */
+export const key: Drawing = (c) => {
+  c.lineWidth = 30;
+  c.strokeRect(190, 330, 620, 1150);
+  c.globalAlpha = 0.35;
+  c.fillRect(236, 376, 528, 1058);
+  c.globalAlpha = 1;
+  c.beginPath();
+  c.arc(690, 930, 34, 0, 7);
+  c.fill();
+  c.fillStyle = AM;
+  c.strokeStyle = AM;
+  c.lineWidth = 58;
+  c.beginPath();
+  c.arc(1130, 620, 130, 0, 7);
+  c.stroke();
+  c.fillRect(1100, 770, 60, 560);
+  c.fillRect(1150, 1100, 130, 56);
+  c.fillRect(1150, 1240, 170, 56);
+};
