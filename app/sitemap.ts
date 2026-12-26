@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getListedEssays } from "@/lib/essays";
 import { SITE_URL } from "@/lib/constants";
+import { TRANSLATED_PATHS, languageUrls } from "@/lib/i18n";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // No lastModified on static pages: stamping them with the build time told Google
@@ -47,5 +48,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...essayPages];
+  // Pages in both languages point at each other. Hebrew ones take the English page's settings.
+  const pathOf = (url: string) => url.slice(SITE_URL.length) || "/";
+  const translated = staticPages.filter((page) => TRANSLATED_PATHS.includes(pathOf(page.url)));
+  for (const page of translated) page.alternates = { languages: languageUrls(SITE_URL, pathOf(page.url)) };
+  const hebrewPages = translated.map((page) => ({ ...page, url: languageUrls(SITE_URL, pathOf(page.url)).he }));
+
+  return [...staticPages, ...hebrewPages, ...essayPages];
 }

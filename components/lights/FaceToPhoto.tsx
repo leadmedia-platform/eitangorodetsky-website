@@ -9,7 +9,11 @@ const PHOTO_W = 604;
 const PHOTO_H = 770;
 
 /** Eitan's face in lights, turning into the real photo as it scrolls into view. */
-export default function FaceToPhoto() {
+export default function FaceToPhoto({
+  label = "Eitan’s face in small lights, turning into a photo of Eitan smiling",
+}: {
+  label?: string;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -76,7 +80,7 @@ export default function FaceToPhoto() {
         width={BOARD_W}
         height={BOARD_H}
         role="img"
-        aria-label="Eitan’s face in small lights, turning into a photo of Eitan smiling"
+        aria-label={label}
       />
     </div>
   );

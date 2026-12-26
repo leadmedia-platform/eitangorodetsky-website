@@ -11,8 +11,8 @@ import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from "@/lib/constants";
 
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
 import { getPersonSchema, getOrganizationSchema, getWebsiteSchema } from "@/lib/structured-data";
-import "./globals.css";
-import "./site.css";
+import "../globals.css";
+import "../site.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap", preload: false });
