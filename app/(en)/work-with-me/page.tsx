@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
+import Steps from "@/components/site/Steps";
 import WhatsAppButton from "@/components/site/WhatsAppButton";
+import { ACORN_GAME } from "@/lib/clients";
 import { getFAQPageSchema, getServiceSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -15,15 +17,22 @@ export const metadata: Metadata = {
 
 const website = [
   "Full research of your niche and your competitors",
+  "Personas: who your clients are, and why they come to you",
   "Your brand, your tone and your voice",
   "A full website, made to be found on Google and by AI",
 ];
 
-const monthly = [
-  "New content",
-  "Google and Meta ads",
-  "New ways to bring you traffic",
-  "What each lead cost, and what it was worth",
+const people = [
+  { title: "Google ads", text: "For people who are searching right now." },
+  { title: "Meta marketing", text: "Facebook and Instagram, so people know you and trust you." },
+  { title: "Video editing", text: "You film yourself. We cut it into reels." },
+  { title: "Content", text: "New pages, for what people search for." },
+  {
+    title: "Things people link to",
+    text: "Games, tools and research that other websites want to share.",
+    link: { href: ACORN_GAME, text: "See one we built for Acorn" },
+  },
+  { title: "Tracking", text: "What each lead cost, and what it was worth." },
 ];
 
 const steps = [
@@ -35,7 +44,9 @@ const steps = [
     title: "I do the research.",
     text: "Who your competitors are, what they do, and what people search for.",
   },
-  { title: "We build it.", text: "The website, around the clients you want." },
+  { title: "We build the personas.", text: "How your clients think, and what makes them get in touch." },
+  { title: "We build the website.", text: "Around the clients you want." },
+  { title: "We bring people to it.", text: "Ads, videos and content, in the places your clients are." },
   { title: "We track it.", text: "Every lead: where it came from, and if it became a client." },
   { title: "We keep improving it.", text: "This is a partnership." },
 ];
@@ -62,23 +73,16 @@ const faqs = [
   { question: "What if I want to stop?", answer: "You can always stop. Just give me 30 days’ notice." },
 ];
 
-function Included({ items }: { items: string[] }) {
-  return (
-    <ul className="included">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  );
-}
-
 export default function ServicesPage() {
   return (
     <div className="site">
       <SchemaOrg data={getFAQPageSchema(faqs)} />
       {getServiceSchema([
         { title: "The website", description: `${website.join(". ")}.` },
-        { title: "Every month after that", description: `${monthly.join(". ")}.` },
+        {
+          title: "Then we bring people to it",
+          description: people.map((item) => `${item.title}: ${item.text}`).join(" "),
+        },
       ]).map((schema) => (
         <SchemaOrg key={schema.name} data={schema} />
       ))}
@@ -96,25 +100,34 @@ export default function ServicesPage() {
           </div>
           <div className="step">
             <h2 className="display">The website</h2>
-            <Included items={website} />
+            <ul className="included">
+              {website.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
           <div className="step">
-            <h2 className="display">Every month after that</h2>
-            <Included items={monthly} />
+            <h2 className="display">Then we bring people to it</h2>
+            <ul className="included">
+              {people.map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                  {item.link && (
+                    <a href={item.link.href} target="_blank" rel="noopener">
+                      {item.link.text}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </Stage>
       </section>
 
       <section id="how" className="band band-mint">
         <h2 className="display">How it goes</h2>
-        <div className="how">
-          {steps.map((step) => (
-            <div key={step.title}>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </div>
-          ))}
-        </div>
+        <Steps steps={steps} />
       </section>
 
       <section className="band band-white">

@@ -49,8 +49,8 @@ export default function WorkPage() {
         <WebsiteCards websites={URGENT_WEBSITES} small />
       </section>
       <section className="band band-mint band-slim">
-        <Link href="/writing" className="big-link">
-          What I’m building with AI
+        <Link href="/ai" className="big-link">
+          What I build with AI
         </Link>
       </section>
       <Ending />
