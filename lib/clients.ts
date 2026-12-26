@@ -112,3 +112,6 @@ export const URGENT_WEBSITES: WebsiteCard[] = [
     short: "Call any time, day or night.",
   },
 ];
+
+/** The game built for Acorn: type in a street, see how steep it is. */
+export const ACORN_GAME = "https://acornfurnitureremovals.com.au/how-steep-is-your-street/";

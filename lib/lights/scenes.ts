@@ -1,7 +1,24 @@
 import { stamp, type Dot } from "./core";
 import { face } from "./face";
 import { arriving, crowd, globe, ripples, site, sky, team, wave } from "./shapes";
-import { book, diver, door, flake, flame, gum, hands, mic, pin, skyline, tree, truck, two } from "./drawings";
+import {
+  book,
+  cards,
+  diver,
+  door,
+  flake,
+  flame,
+  gum,
+  hands,
+  loop,
+  mic,
+  pin,
+  screen,
+  skyline,
+  tree,
+  truck,
+  two,
+} from "./drawings";
 
 /** The pictures for each page, one per step, in the order the steps appear. */
 const scenes = {
@@ -21,6 +38,11 @@ const scenes = {
     stamp(6400, skyline),
   ],
   services: () => [crowd(6400), site(6400), arriving(6400)],
+  ai: () => {
+    const first = face();
+    return [first, stamp(first.length, loop), stamp(first.length, screen)];
+  },
+  pitBoss: () => [stamp(6400, cards)],
   about: () => [globe(8200), stamp(8200, pin), team(8200), stamp(8200, two)],
   writing: () => [stamp(6400, book)],
   innerWorld: () => [wave(7000), stamp(7000, diver), ripples(7000), stamp(7000, tree), stamp(7000, hands)],

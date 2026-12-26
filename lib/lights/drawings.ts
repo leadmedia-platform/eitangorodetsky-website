@@ -547,3 +547,115 @@ export const hands: Drawing = (c) => {
     c.stroke();
   }
 };
+
+/** A loop that closes on itself, with one lead travelling around it. */
+export const loop: Drawing = (c) => {
+  c.lineWidth = 64;
+  for (const at of [0, Math.PI]) {
+    c.beginPath();
+    c.arc(760, 940, 470, at + 0.24, at + Math.PI - 0.24);
+    c.stroke();
+    // The arrowhead at the end of each half.
+    const end = at + Math.PI - 0.2;
+    c.save();
+    c.translate(760 + 470 * Math.cos(end), 940 + 470 * Math.sin(end));
+    c.rotate(end);
+    c.beginPath();
+    c.moveTo(-130, -30);
+    c.lineTo(130, -30);
+    c.lineTo(0, 150);
+    c.fill();
+    c.restore();
+  }
+  c.globalAlpha = 0.3;
+  c.lineWidth = 12;
+  c.beginPath();
+  c.arc(760, 940, 290, 0, 7);
+  c.stroke();
+  c.globalAlpha = 1;
+  c.fillStyle = AM;
+  c.beginPath();
+  c.arc(760, 860, 72, 0, 7);
+  c.fill();
+  c.beginPath();
+  c.roundRect(630, 955, 260, 150, [120, 120, 20, 20]);
+  c.fill();
+};
+
+/** One screen with three jobs on it, the first waiting for a yes. */
+export const screen: Drawing = (c) => {
+  c.lineWidth = 26;
+  c.beginPath();
+  c.roundRect(170, 440, 1180, 840, 44);
+  c.stroke();
+  c.fillRect(690, 1280, 140, 170);
+  c.fillRect(530, 1440, 460, 34);
+  [580, 800, 1020].forEach((y, i) => {
+    c.globalAlpha = i ? 0.5 : 1;
+    c.lineWidth = 14;
+    c.beginPath();
+    c.roundRect(270, y, 980, 160, 24);
+    c.stroke();
+    c.fillRect(320, y + 48, 380 - i * 60, 24);
+    c.globalAlpha = 0.45;
+    c.fillRect(320, y + 94, 260 + i * 50, 18);
+  });
+  c.globalAlpha = 1;
+  c.fillStyle = AM;
+  c.beginPath();
+  c.roundRect(960, 616, 240, 88, 44);
+  c.fill();
+};
+
+/** Two playing cards and a chip. */
+export const cards: Drawing = (c) => {
+  const card = (x: number, y: number, turn: number, suit: () => void) => {
+    c.save();
+    c.translate(x, y);
+    c.rotate(turn);
+    c.globalCompositeOperation = "destination-out";
+    c.beginPath();
+    c.roundRect(-270, -390, 540, 780, 50);
+    c.fill();
+    c.globalCompositeOperation = "source-over";
+    c.lineWidth = 26;
+    c.stroke();
+    suit();
+    c.restore();
+  };
+  card(570, 860, -0.2, () => {
+    c.beginPath();
+    c.moveTo(0, -170);
+    c.lineTo(125, 0);
+    c.lineTo(0, 170);
+    c.lineTo(-125, 0);
+    c.fill();
+  });
+  card(920, 880, 0.14, () => {
+    c.beginPath();
+    c.moveTo(0, 170);
+    c.bezierCurveTo(-240, 10, -170, -170, -70, -150);
+    c.quadraticCurveTo(-20, -140, 0, -80);
+    c.quadraticCurveTo(20, -140, 70, -150);
+    c.bezierCurveTo(170, -170, 240, 10, 0, 170);
+    c.fill();
+  });
+  c.globalCompositeOperation = "destination-out";
+  c.beginPath();
+  c.arc(700, 1340, 235, 0, 7);
+  c.fill();
+  c.globalCompositeOperation = "source-over";
+  c.strokeStyle = c.fillStyle = AM;
+  c.lineWidth = 24;
+  for (const r of [205, 120]) {
+    c.beginPath();
+    c.arc(700, 1340, r, 0, 7);
+    c.stroke();
+  }
+  c.lineWidth = 62;
+  for (let i = 0; i < 6; i++) {
+    c.beginPath();
+    c.arc(700, 1340, 168, (i * Math.PI) / 3, (i * Math.PI) / 3 + 0.42);
+    c.stroke();
+  }
+};

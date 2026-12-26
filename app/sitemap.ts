@@ -19,6 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Building (capability showcase)
     { url: `${SITE_URL}/building`,                    changeFrequency: "monthly", priority: 0.8 },
 
+    // What I build with AI
+    { url: `${SITE_URL}/ai`,                          changeFrequency: "monthly", priority: 0.8 },
+
     // Thinking section
     { url: `${SITE_URL}/thinking`,                    changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/thinking/oia`,                changeFrequency: "monthly", priority: 0.7 },

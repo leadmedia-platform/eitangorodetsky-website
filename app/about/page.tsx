@@ -91,6 +91,9 @@ export default function AboutPage() {
           />
         </div>
         <div className="rows">
+          <Link href="/ai">
+            <h3>What I build with AI</h3>
+          </Link>
           <Link href="/career">
             <h3>Where I’ve worked</h3>
           </Link>
