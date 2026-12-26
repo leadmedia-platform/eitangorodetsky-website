@@ -1,7 +1,7 @@
 import { stamp, type Dot } from "./core";
 import { face } from "./face";
 import { arriving, crowd, globe, ripples, site, sky, team, wave } from "./shapes";
-import { book, diver, door, flake, flame, gum, hands, mic, pin, tree, truck, two } from "./drawings";
+import { book, diver, door, flake, flame, gum, hands, mic, pin, skyline, tree, truck, two } from "./drawings";
 
 /** The pictures for each page, one per step, in the order the steps appear. */
 const scenes = {
@@ -18,6 +18,7 @@ const scenes = {
     stamp(6400, flake),
     stamp(6400, gum),
     stamp(6400, mic),
+    stamp(6400, skyline),
   ],
   services: () => [crowd(6400), site(6400), arriving(6400)],
   about: () => [globe(8200), stamp(8200, pin), team(8200), stamp(8200, two)],

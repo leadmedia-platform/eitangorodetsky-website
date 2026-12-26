@@ -334,6 +334,20 @@ body:has(.site) .site-head {
   font-size: 18px;
   opacity: 0.78;
 }
+.works-small {
+  margin-top: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 64px clamp(20px, 2.6vw, 40px);
+}
+.works-small .work:nth-child(even) {
+  margin-top: 0;
+}
+.site .works-small h3 {
+  font-size: 26px;
+}
+.works-more {
+  margin-top: clamp(56px, 6vw, 88px);
+}
 .partner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -604,6 +618,7 @@ body:has(.site) .site-head {
     margin-top: 22px;
   }
   .works,
+  .works-small,
   .partner,
   .two,
   .how > div,

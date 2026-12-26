@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Stage from "@/components/lights/Stage";
 import FaceToPhoto from "@/components/lights/FaceToPhoto";
+import WebsiteCards from "@/components/site/WebsiteCards";
 import WhatsAppButton from "@/components/site/WhatsAppButton";
 import { WEBSITES } from "@/lib/clients";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/constants";
@@ -49,18 +49,12 @@ export default function Home() {
 
       <section className="band band-mint">
         <h2 className="display">Some websites I’ve built</h2>
-        <div className="works">
-          {WEBSITES.map((site) => (
-            <article key={site.name} className="work">
-              <a href={site.href} target="_blank" rel="noopener" className="work-shot">
-                <Image {...site.image} alt={site.alt} sizes="(max-width: 820px) 92vw, 44vw" />
-              </a>
-              <h3>{site.name}</h3>
-              <p className="work-kind">{site.kind}</p>
-              <p>{site.short}</p>
-            </article>
-          ))}
-        </div>
+        <WebsiteCards websites={WEBSITES.slice(0, 4)} />
+        <p className="works-more">
+          <Link href="/building" className="big-link">
+            See all the websites
+          </Link>
+        </p>
       </section>
 
       <section className="partner on-dark">

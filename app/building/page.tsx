@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
-import { WEBSITES } from "@/lib/clients";
+import WebsiteCards from "@/components/site/WebsiteCards";
+import { URGENT_WEBSITES, WEBSITES } from "@/lib/clients";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Some websites I’ve built. Different people, different markets. So every website is different.",
+  description: "Some websites I’ve built. Different people, different markets.",
   alternates: { canonical: "/building" },
   openGraph: { title: "Some websites I’ve built", url: "/building", type: "website" },
 };
@@ -18,11 +19,11 @@ export default function WorkPage() {
       <section className="on-dark">
         <Stage
           scene="work"
-          label="Small lights that form a website, then an open door, a removals truck, a candle, a snowflake, a gum tree and a microphone"
+          label="Small lights that form a website, then an open door, a removals truck, a candle, a snowflake, a gum tree, a microphone and the New York skyline"
         >
           <div className="step">
             <h1 className="display display-1">Some websites I’ve built</h1>
-            <p>Different people, different markets. So every website is different.</p>
+            <p>Different people, different markets.</p>
           </div>
           {WEBSITES.map((site) => (
             <div key={site.name} className="step">
@@ -34,7 +35,18 @@ export default function WorkPage() {
               </a>
             </div>
           ))}
+          <div className="step">
+            <p className="step-label">Urgent home services, American cities</p>
+            <h2 className="display">When it’s urgent, people call.</h2>
+            <p>
+              Pests, mold, a flooded house. You say what happened and where you are, and you get help. In English or in
+              Spanish.
+            </p>
+          </div>
         </Stage>
+      </section>
+      <section className="band band-white">
+        <WebsiteCards websites={URGENT_WEBSITES} small />
       </section>
       <section className="band band-mint band-slim">
         <Link href="/writing" className="big-link">

@@ -1,18 +1,21 @@
-/** The websites shown on Home (short) and Work (full). */
-export interface Website {
+/** A website as a small card. */
+export interface WebsiteCard {
   name: string;
   href: string;
   image: { src: string; width: number; height: number };
   alt: string;
-  /** Home. */
   kind: string;
   short: string;
-  /** Work. */
+}
+
+/** A website with its own step and its own lights on Work. */
+export interface Website extends WebsiteCard {
   label: string;
   heading: string;
   text: string;
 }
 
+/** In the order they appear on Work. Home shows the first four. */
 export const WEBSITES: Website[] = [
   {
     name: "Aviad Tendler",
@@ -79,5 +82,33 @@ export const WEBSITES: Website[] = [
     label: "Nick Kenny, school speaker, Australia",
     heading: "Schools know who they’re booking.",
     text: "Two programs, words from school leaders, and Nick’s own number right there.",
+  },
+];
+
+/** Urgent home services. They share one design, so Work shows them as a group. */
+export const URGENT_WEBSITES: WebsiteCard[] = [
+  {
+    name: "Expert Exterminating",
+    href: "https://expertexterminating.com",
+    image: { src: "/images/site/work-expert-exterminating.webp", width: 1250, height: 780 },
+    alt: "Expert Exterminating homepage",
+    kind: "Pest control, New York City",
+    short: "Pick your problem, get a quote.",
+  },
+  {
+    name: "MoldAct",
+    href: "https://moldact.com",
+    image: { src: "/images/site/work-moldact.webp", width: 1250, height: 780 },
+    alt: "MoldAct homepage",
+    kind: "Mold removal, Washington DC to South Florida",
+    short: "Book a free inspection, by form or phone.",
+  },
+  {
+    name: "Flood Damage Experts",
+    href: "https://flooddamageexperts.com",
+    image: { src: "/images/site/work-flood-damage-experts.webp", width: 1250, height: 780 },
+    alt: "Flood Damage Experts homepage",
+    kind: "Water damage repair, Baltimore, New Jersey and Miami",
+    short: "Call any time, day or night.",
   },
 ];
