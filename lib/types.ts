@@ -1,3 +1,5 @@
+import type { PictureName } from "./lights/scenes";
+
 export interface EssaySource {
   name: string;
   url?: string;
@@ -13,6 +15,8 @@ export interface EssayFrontmatter {
   /** Left out of every list and the sitemap. The page still opens at its own address. */
   hidden?: boolean;
   readTime: string;
+  /** The picture made of lights at the top of the essay. A book if left out. */
+  picture?: PictureName;
   excerpt: string;
   author?: string;
   pillar?: string;

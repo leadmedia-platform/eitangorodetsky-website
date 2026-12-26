@@ -2,10 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { AMBER, BOARD_H, BOARD_W, MINT, clamp, ease, pen, type Dot } from "@/lib/lights/core";
-import type { SceneName } from "@/lib/lights/scenes";
+import type { PictureName, SceneName } from "@/lib/lights/scenes";
 
 interface StageProps {
-  scene: SceneName;
+  scene: SceneName | PictureName[];
   /** What the lights show, for people who can't see them. */
   label: string;
   className?: string;
@@ -25,6 +25,9 @@ export default function Stage({ scene, label, className = "", children }: StageP
   const stageRef = useRef<HTMLDivElement>(null);
   const stepsRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  // A list is a new object on every render, so the effect below compares its names instead.
+  const key = typeof scene === "string" ? scene : scene.join();
 
   useEffect(() => {
     const stage = stageRef.current!;
@@ -144,7 +147,8 @@ export default function Stage({ scene, label, className = "", children }: StageP
       stage.removeEventListener("pointermove", onMove);
       stage.removeEventListener("pointerleave", onLeave);
     };
-  }, [scene]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
   return (
     <div ref={stageRef} className={`stage ${className}`}>

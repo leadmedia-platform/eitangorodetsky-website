@@ -659,3 +659,118 @@ export const cards: Drawing = (c) => {
     c.stroke();
   }
 };
+
+/** A sticky note that only says yes. */
+export const note: Drawing = (c) => {
+  c.save();
+  c.translate(760, 900);
+  c.rotate(-0.07);
+  c.globalAlpha = 0.34;
+  c.beginPath();
+  c.moveTo(-470, -470);
+  c.lineTo(470, -470);
+  c.lineTo(470, 290);
+  c.lineTo(290, 470);
+  c.lineTo(-470, 470);
+  c.fill();
+  c.globalAlpha = 1;
+  c.beginPath();
+  c.moveTo(470, 290);
+  c.lineTo(290, 470);
+  c.lineTo(290, 290);
+  c.fill();
+  c.fillRect(-470, -470, 940, 60);
+  c.globalCompositeOperation = "destination-out";
+  c.lineWidth = 130;
+  yes(c);
+  c.globalCompositeOperation = "source-over";
+  c.strokeStyle = AM;
+  c.lineWidth = 62;
+  yes(c);
+  c.restore();
+};
+
+/** The word "yes", drawn by hand. */
+function yes(c: CanvasRenderingContext2D) {
+  c.beginPath();
+  c.moveTo(-330, -150);
+  c.lineTo(-225, 40);
+  c.moveTo(-120, -150);
+  c.lineTo(-300, 190);
+  c.moveTo(-60, -10);
+  c.lineTo(115, -10);
+  c.arc(27, -10, 100, 0, 0.95, true);
+  c.moveTo(330, -105);
+  c.bezierCurveTo(290, -165, 185, -145, 190, -80);
+  c.bezierCurveTo(195, -10, 340, -30, 335, 45);
+  c.bezierCurveTo(330, 110, 215, 115, 180, 50);
+  c.stroke();
+}
+
+/** A magnifying glass over a page, with one line found. */
+export const glass: Drawing = (c) => {
+  c.lineWidth = 22;
+  c.beginPath();
+  c.roundRect(250, 330, 840, 1150, 36);
+  c.stroke();
+  c.globalAlpha = 0.5;
+  for (let i = 0; i < 9; i++) c.fillRect(350, 460 + i * 108, i % 3 === 2 ? 420 : 640, 26);
+  c.globalAlpha = 1;
+  c.globalCompositeOperation = "destination-out";
+  c.beginPath();
+  c.arc(860, 890, 330, 0, 7);
+  c.fill();
+  c.globalCompositeOperation = "source-over";
+  c.lineWidth = 48;
+  c.beginPath();
+  c.arc(860, 890, 290, 0, 7);
+  c.stroke();
+  c.lineWidth = 92;
+  c.beginPath();
+  c.moveTo(1090, 1120);
+  c.lineTo(1320, 1350);
+  c.stroke();
+  c.fillRect(690, 770, 340, 36);
+  c.fillRect(690, 974, 240, 36);
+  c.fillStyle = AM;
+  c.fillRect(670, 862, 380, 56);
+};
+
+/** Forty-six small websites. */
+export const websites: Drawing = (c) => {
+  for (let i = 0; i < 46; i++) {
+    const row = Math.floor(i / 6);
+    const x = 100 + (i % 6) * 226 + (row === 7 ? 226 : 0);
+    const y = 300 + row * 164;
+    c.globalAlpha = 0.95;
+    c.lineWidth = 12;
+    c.beginPath();
+    c.roundRect(x, y, 186, 122, 12);
+    c.stroke();
+    c.globalAlpha = 0.45;
+    c.fillRect(x + 24, y + 34, 138, 12);
+    c.fillRect(x + 24, y + 62, 84, 36);
+  }
+  c.globalAlpha = 1;
+};
+
+/** Twelve jobs. The lessons made a difference in two of them. */
+export const checks: Drawing = (c) => {
+  for (let i = 0; i < 12; i++) {
+    const x = 190 + (i % 3) * 400;
+    const y = 250 + Math.floor(i / 3) * 340;
+    const helped = i === 4 || i === 9;
+    c.globalAlpha = helped ? 1 : 0.5;
+    c.strokeStyle = helped ? AM : "#fff";
+    c.lineWidth = helped ? 30 : 18;
+    c.beginPath();
+    c.roundRect(x, y, 260, 260, 40);
+    c.stroke();
+    c.lineWidth = helped ? 44 : 24;
+    c.beginPath();
+    c.moveTo(x + 66, y + 136);
+    c.lineTo(x + 114, y + 186);
+    c.lineTo(x + 200, y + 80);
+    c.stroke();
+  }
+};

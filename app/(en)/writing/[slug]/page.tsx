@@ -4,12 +4,13 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import Link from "next/link";
 import { getEssayBySlug, getEssaySlugs, getListedEssays } from "@/lib/essays";
 import { mdxComponents } from "@/components/mdx/MDXComponents";
+import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import ScrollDepthTracker from "@/components/global/ScrollDepthTracker";
 import { getEssayArticleSchema, getBreadcrumbSchema, getFAQPageSchema } from "@/lib/structured-data";
+import { splitEssay } from "@/lib/essay-parts";
 import { SITE_URL } from "@/lib/constants";
-import type { EssayFrontmatter } from "@/lib/types";
 
 interface EssayPageProps {
   params: Promise<{ slug: string }>;
@@ -53,20 +54,16 @@ export default async function EssayPage({ params }: EssayPageProps) {
   const essay = getEssayBySlug(slug);
   if (!essay) notFound();
 
-  const { content } = await compileMDX<EssayFrontmatter>({
-    source: essay.content,
-    components: mdxComponents,
-  });
+  const parts = await Promise.all(
+    splitEssay(essay.content).map(async (part) => ({
+      ...part,
+      content: (await compileMDX({ source: part.source, components: mdxComponents })).content,
+    }))
+  );
 
   const fm = essay.frontmatter;
   const wordCount = essay.content.trim().split(/\s+/).filter(Boolean).length;
   const allEssays = getListedEssays();
-  const currentIndex = allEssays.findIndex((e) => e.slug === slug);
-  const prevEssay =
-    currentIndex >= 0 && currentIndex < allEssays.length - 1 ? allEssays[currentIndex + 1] : null;
-  const nextEssay = currentIndex > 0 ? allEssays[currentIndex - 1] : null;
-  const eyebrow = [fm.pillar, fm.framework].filter(Boolean).join("  ·  ");
-
   // Always three: the hand-picked ones first, then same pillar, then newest.
   const picked = allEssays.filter((e) => fm.related?.includes(e.slug));
   const others = allEssays.filter((e) => e.slug !== slug && !picked.includes(e));
@@ -76,8 +73,12 @@ export default async function EssayPage({ params }: EssayPageProps) {
     ...others.filter((e) => e.frontmatter.pillar !== fm.pillar),
   ].slice(0, Math.max(3, picked.length));
 
+  // The words sit on white and mint in turn. Pictures get a dark band of their own.
+  let turn = 0;
+  const band = () => (turn++ % 2 ? "band band-mint" : "band band-white");
+
   return (
-    <div className="pt-32">
+    <div className="site">
       <ScrollDepthTracker slug={slug} />
       <SchemaOrg data={getEssayArticleSchema(slug, fm, wordCount)} />
       <SchemaOrg
@@ -91,74 +92,47 @@ export default async function EssayPage({ params }: EssayPageProps) {
         <SchemaOrg data={getFAQPageSchema(fm.faqs)} />
       )}
 
-      <article className="mx-auto max-w-[680px] px-6 pb-24">
-        <header className="mb-12">
-          {eyebrow && (
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-blue">
-              {eyebrow}
-            </p>
-          )}
-          <h1 className="mt-3 font-serif text-3xl font-bold leading-tight text-brand-dark md:text-4xl">
-            {fm.title}
-          </h1>
-          {fm.dek && (
-            <p className="mt-4 text-lg text-brand-gray">{fm.dek}</p>
-          )}
-          <p className="mt-5 text-sm text-brand-gray">
-            {formatDate(fm.date)}
-            {fm.readTime ? `  ·  ${fm.readTime} read` : ""}
-          </p>
+      <article>
+        <header className="on-dark">
+          <Stage scene={[fm.picture ?? "book"]} label="A picture made of small lights">
+            <div className="step">
+              <h1 className="display essay-title">{fm.title}</h1>
+              {fm.dek && <p>{fm.dek}</p>}
+            </div>
+          </Stage>
         </header>
-
-        <div className="prose-stories prose prose-lg max-w-none">{content}</div>
-
-        {/* Related reading — topical cluster links */}
-        {relatedEssays.length > 0 && (
-          <div className="mt-12 border-t border-brand-dark/8 pt-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-gray">
-              Related reading
-            </p>
-            <ul className="mt-4 space-y-2">
-              {relatedEssays.map((e) => (
-                <li key={e.slug}>
-                  <Link
-                    href={`/writing/${e.slug}`}
-                    className="font-medium text-brand-blue hover:underline underline-offset-4"
-                  >
-                    {e.frontmatter.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {/* Prev / next */}
-        {(prevEssay || nextEssay) && (
-          <nav className="mt-12 flex justify-between gap-6 border-t border-brand-dark/8 pt-8 text-sm">
-            <div className="max-w-[45%]">
-              {prevEssay && (
-                <Link href={`/writing/${prevEssay.slug}`} className="group">
-                  <span className="text-brand-gray">← Previous</span>
-                  <span className="mt-1 block font-medium text-brand-dark group-hover:text-brand-blue">
-                    {prevEssay.frontmatter.title}
-                  </span>
-                </Link>
-              )}
+        {parts.map((part, i) =>
+          part.picture ? (
+            <div key={i} className="band on-dark">
+              {part.content}
             </div>
-            <div className="max-w-[45%] text-right">
-              {nextEssay && (
-                <Link href={`/writing/${nextEssay.slug}`} className="group">
-                  <span className="text-brand-gray">Next →</span>
-                  <span className="mt-1 block font-medium text-brand-dark group-hover:text-brand-blue">
-                    {nextEssay.frontmatter.title}
-                  </span>
-                </Link>
+          ) : (
+            <section key={i} className={`${band()} essay-part`}>
+              {part.heading ? (
+                <h2 className="display">{part.heading}</h2>
+              ) : (
+                <p className="essay-date">
+                  {i === 0 && formatDate(fm.date)}
+                  {i === 0 && fm.readTime ? <span>{fm.readTime} read</span> : null}
+                </p>
               )}
-            </div>
-          </nav>
+              <div className="essay-words">{part.content}</div>
+            </section>
+          )
         )}
       </article>
+      <nav className={band()} aria-labelledby="more-articles">
+        <h2 id="more-articles" className="display">
+          More articles
+        </h2>
+        <div className="rows">
+          {relatedEssays.map((e) => (
+            <Link key={e.slug} href={`/writing/${e.slug}`}>
+              <h3>{e.frontmatter.title}</h3>
+            </Link>
+          ))}
+        </div>
+      </nav>
       <Ending />
     </div>
   );

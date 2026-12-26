@@ -131,11 +131,11 @@ export function getEssayArticleSchema(
           },
         }
       : {}),
-    // Speakable: opening summary paragraph (".prose-stories p strong" captures the
+    // Speakable: opening summary paragraph (".essay-words p" captures the
     // "The short version:" bold lead that opens most essays).
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: [".prose-stories > p:first-of-type"],
+      cssSelector: [".essay-words > p:first-of-type"],
     },
     ...(frontmatter.sources?.length
       ? {

@@ -1,4 +1,4 @@
-/** Pictures inside essays, in the site's own look. */
+/** Pictures and notes inside essays, in the site's own look. */
 
 const ASKED = 38;
 const RIGHT = 34;
@@ -7,7 +7,7 @@ const RIGHT = 34;
 export function SameScore() {
   return (
     <div
-      className="essay-pic essay-score"
+      className="essay-score"
       role="img"
       aria-label={`My AI copy was right ${RIGHT} times out of ${ASKED}. A sticky note that says yes is also right ${RIGHT} times out of ${ASKED}.`}
     >
@@ -31,14 +31,14 @@ export function SameScore() {
 /** Check, choose, fix, check again. */
 export function CheckLoop() {
   return (
-    <div className="essay-pic" role="img" aria-label="Four steps in a circle: check, choose, fix, check again">
-      <svg viewBox="0 0 640 330" fill="none">
-        <ellipse cx="320" cy="165" rx="225" ry="112" stroke="currentColor" strokeWidth="3" strokeDasharray="0.1 9" strokeLinecap="round" />
+    <div className="essay-loop" role="img" aria-label="Four steps in a circle: check, choose, fix, check again">
+      <svg viewBox="0 0 520 420" fill="none">
+        <ellipse cx="260" cy="210" rx="165" ry="160" stroke="currentColor" strokeWidth="3" strokeDasharray="0.1 9" strokeLinecap="round" />
         {[
-          { x: 320, y: 53, text: "Check" },
-          { x: 545, y: 165, text: "Choose" },
-          { x: 320, y: 277, text: "Fix" },
-          { x: 95, y: 165, text: "Check again" },
+          { x: 260, y: 50, text: "Check" },
+          { x: 425, y: 210, text: "Choose" },
+          { x: 260, y: 370, text: "Fix" },
+          { x: 95, y: 210, text: "Check again" },
         ].map(({ x, y, text }, i) => (
           <g key={text}>
             <rect x={x - 88} y={y - 32} width="176" height="64" rx="32" className={i === 3 ? "essay-loop-last" : "essay-loop-step"} />
@@ -56,7 +56,7 @@ export function CheckLoop() {
 export function BuiltAndBack() {
   return (
     <div
-      className="essay-pic essay-built"
+      className="essay-built"
       role="img"
       aria-label="46 websites, 5,325 pages, 661 clicks"
     >
@@ -71,4 +71,9 @@ export function BuiltAndBack() {
       ))}
     </div>
   );
+}
+
+/** A small remark at the end of an essay. */
+export function Note({ children }: { children: React.ReactNode }) {
+  return <div className="essay-note">{children}</div>;
 }
