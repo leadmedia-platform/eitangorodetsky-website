@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function FreedivingPage() {
   return (
     <div className="pt-20">
-      <section className="py-24 md:py-32" style={{ background: "linear-gradient(135deg, #0a1a2a 0%, #1B5E8C 100%)" }}>
+      <section className="py-24 md:py-32" style={{ background: "linear-gradient(135deg, #04262e 0%, #0a4a55 100%)" }}>
         <div className="mx-auto max-w-[1280px] px-6">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-white/60">Inner World</p>
           <h1 className="font-serif text-4xl font-bold text-white md:text-5xl">Freediving</h1>

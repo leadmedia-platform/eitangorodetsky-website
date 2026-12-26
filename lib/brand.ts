@@ -1,11 +1,6 @@
 /**
- * Brand token source of truth — eitangorodetsky.com
- *
- * Canonical palette, per-persona modes, typography and the dark palette.
- * `app/globals.css` @theme MIRRORS the anchor values here for Tailwind utilities;
- * this file is the source for JS consumers (the brand book, OG image, inline needs).
- * Direction (18/06/2026): evolve the existing identity, editorial type, 3 persona modes.
- * Spec: ventures/eitan-gorodetsky/02-strategy/brand-identity-spec.md
+ * The look the site had before December 2026. Only the internal /brand page still uses it.
+ * The current colours and type are in app/globals.css (@theme) and app/site.css.
  */
 
 export type Scale = {

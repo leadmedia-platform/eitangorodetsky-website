@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_NAME, SITE_URL } from "@/lib/constants";
+import { SITE_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -22,14 +22,15 @@ export default function PrivacyPage() {
           to operate the newsletter.
         </p>
         <p>
-          When you use the contact form, I receive your name, email address, reason and message by
+          When you use the contact form, I receive your name, your email address or phone number, your website and your message by
           email through Resend. Messages are checked automatically for spam. A message that looks
           like spam may be stored on Supabase instead of emailed, so I can check for mistakes.
         </p>
 
         <h2>How I use it</h2>
         <p>
-          Your email is used solely to send the newsletter and occasional updates about new
+          If you send me a message, I use your details to write back to you. If you join the
+          newsletter, your email is used solely to send the newsletter and occasional updates about new
           stories or consulting availability. You can unsubscribe at any time using the link
           at the bottom of any email.
         </p>
@@ -51,7 +52,7 @@ export default function PrivacyPage() {
         <h2>Contact</h2>
         <p>
           Questions about privacy? Email{" "}
-          <a href="mailto:eitan@eitangorodetsky.com" className="text-brand-amber hover:underline">
+          <a href="mailto:eitan@eitangorodetsky.com" className="text-brand-blue hover:underline">
             eitan@eitangorodetsky.com
           </a>
           .

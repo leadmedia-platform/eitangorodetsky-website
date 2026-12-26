@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ConfirmedPage() {
   return (
-    <div className="flex min-h-[70vh] items-center justify-center px-6 pt-24 pb-16">
+    <div className="flex min-h-[70vh] items-center justify-center px-6 pt-32 pb-16">
       <div className="max-w-md text-center">
         <p className="font-serif text-3xl font-bold text-brand-dark">You&apos;re in. ✓</p>
         <p className="mt-4 text-brand-gray">

@@ -1,0 +1,549 @@
+import { AMBER as AM, type Drawing } from "./core";
+
+/** Pictures drawn by hand, then turned into lights by stamp(). */
+
+/** An open door. */
+export const door: Drawing = (c) => {
+  c.lineWidth = 26;
+  c.strokeRect(430, 420, 620, 1110);
+  c.fillStyle = AM;
+  c.beginPath();
+  c.moveTo(456, 446);
+  c.lineTo(1024, 446);
+  c.lineTo(1024, 1504);
+  c.lineTo(456, 1504);
+  c.fill();
+  c.globalAlpha = 0.45;
+  c.beginPath();
+  c.moveTo(440, 1548);
+  c.lineTo(1040, 1548);
+  c.lineTo(1330, 1690);
+  c.lineTo(150, 1690);
+  c.fill();
+  c.globalAlpha = 1;
+  c.globalCompositeOperation = "destination-out";
+  c.beginPath();
+  c.moveTo(1050, 400);
+  c.lineTo(840, 520);
+  c.lineTo(840, 1640);
+  c.lineTo(1050, 1530);
+  c.fill();
+  c.globalCompositeOperation = "source-over";
+  c.fillStyle = "#fff";
+  c.globalAlpha = 0.62;
+  c.beginPath();
+  c.moveTo(1050, 418);
+  c.lineTo(850, 520);
+  c.lineTo(850, 1650);
+  c.lineTo(1050, 1532);
+  c.fill();
+  c.globalAlpha = 1;
+  c.beginPath();
+  c.arc(890, 1080, 20, 0, 7);
+  c.fill();
+};
+
+/** A removals truck. */
+export const truck: Drawing = (c) => {
+  c.globalAlpha = 0.75;
+  c.fillRect(110, 640, 860, 560);
+  c.globalAlpha = 1;
+  c.lineWidth = 22;
+  c.strokeRect(110, 640, 860, 560);
+  c.beginPath();
+  c.moveTo(1000, 800);
+  c.lineTo(1210, 800);
+  c.lineTo(1390, 1000);
+  c.lineTo(1410, 1200);
+  c.lineTo(1000, 1200);
+  c.closePath();
+  c.fill();
+  c.globalCompositeOperation = "destination-out";
+  c.beginPath();
+  c.moveTo(1050, 850);
+  c.lineTo(1190, 850);
+  c.lineTo(1310, 990);
+  c.lineTo(1050, 990);
+  c.fill();
+  for (const x of [340, 1200]) {
+    c.beginPath();
+    c.arc(x, 1220, 128, 0, 7);
+    c.fill();
+  }
+  c.globalCompositeOperation = "source-over";
+  for (const x of [340, 1200]) {
+    c.beginPath();
+    c.arc(x, 1220, 98, 0, 7);
+    c.fill();
+    c.globalCompositeOperation = "destination-out";
+    c.beginPath();
+    c.arc(x, 1220, 38, 0, 7);
+    c.fill();
+    c.globalCompositeOperation = "source-over";
+  }
+  c.globalCompositeOperation = "destination-out";
+  c.fillRect(395, 760, 300, 310);
+  c.globalCompositeOperation = "source-over";
+  c.fillStyle = AM;
+  c.beginPath();
+  c.moveTo(545, 780);
+  c.lineTo(690, 900);
+  c.lineTo(655, 900);
+  c.lineTo(655, 1050);
+  c.lineTo(435, 1050);
+  c.lineTo(435, 900);
+  c.lineTo(400, 900);
+  c.fill();
+  c.globalAlpha = 0.35;
+  c.fillStyle = "#fff";
+  c.fillRect(60, 1334, 1400, 10);
+};
+
+/** A gum tree on a hill. */
+export const gum: Drawing = (c) => {
+  c.lineWidth = 46;
+  c.beginPath();
+  c.moveTo(730, 1420);
+  c.bezierCurveTo(780, 1200, 700, 1080, 770, 860);
+  c.stroke();
+  c.lineWidth = 26;
+  for (const [x, y, ex, ey] of [
+    [742, 1080, 430, 800],
+    [758, 960, 1080, 720],
+    [770, 870, 700, 560],
+    [770, 870, 900, 540],
+  ]) {
+    c.beginPath();
+    c.moveTo(x, y);
+    c.quadraticCurveTo((x + ex) / 2, ey + (y - ey) * 0.35, ex, ey);
+    c.stroke();
+  }
+  // Loose clumps of leaves with sky between them, the way gum trees grow.
+  for (const [x, y, w, h] of [
+    [420, 780, 150, 120],
+    [560, 610, 165, 140],
+    [720, 430, 185, 150],
+    [905, 520, 150, 135],
+    [1080, 690, 165, 135],
+    [880, 740, 95, 75],
+    [600, 850, 90, 70],
+  ]) {
+    c.globalAlpha = 0.55;
+    c.beginPath();
+    c.ellipse(x, y, w, h, -0.08, 0, 7);
+    c.fill();
+    c.globalAlpha = 1;
+    c.beginPath();
+    c.ellipse(x - w * 0.12, y - h * 0.3, w * 0.7, h * 0.5, -0.08, 0, 7);
+    c.fill();
+  }
+  c.globalAlpha = 0.45;
+  c.beginPath();
+  c.moveTo(60, 1500);
+  c.quadraticCurveTo(760, 1330, 1460, 1500);
+  c.lineTo(1460, 1530);
+  c.quadraticCurveTo(760, 1400, 60, 1530);
+  c.fill();
+  // Someone lying in the shade.
+  c.globalAlpha = 1;
+  c.fillStyle = c.strokeStyle = AM;
+  c.beginPath();
+  c.arc(960, 1362, 40, 0, 7);
+  c.fill();
+  c.lineWidth = 46;
+  c.beginPath();
+  c.moveTo(1036, 1384);
+  c.lineTo(1190, 1404);
+  c.lineTo(1262, 1326);
+  c.lineTo(1330, 1424);
+  c.stroke();
+};
+
+/** A microphone on a stage, switched on. */
+export const mic: Drawing = (c) => {
+  const head = () => {
+    c.beginPath();
+    c.roundRect(590, 380, 340, 580, 170);
+  };
+  c.globalAlpha = 0.5;
+  head();
+  c.fill();
+  c.globalAlpha = 1;
+  c.save();
+  head();
+  c.clip();
+  c.lineWidth = 15;
+  for (let k = -700; k < 700; k += 74)
+    for (const d of [1, -1]) {
+      c.beginPath();
+      c.moveTo(760 + k - 400 * d, 270);
+      c.lineTo(760 + k + 400 * d, 1070);
+      c.stroke();
+    }
+  c.restore();
+  c.lineWidth = 22;
+  head();
+  c.stroke();
+  c.fillStyle = AM;
+  c.fillRect(580, 690, 360, 52);
+  c.fillStyle = "#fff";
+  c.lineWidth = 34;
+  c.beginPath();
+  c.moveTo(470, 760);
+  c.lineTo(470, 800);
+  c.arc(760, 800, 290, Math.PI, 0, true);
+  c.lineTo(1050, 760);
+  c.stroke();
+  c.lineWidth = 40;
+  c.beginPath();
+  c.moveTo(760, 1100);
+  c.lineTo(760, 1440);
+  c.stroke();
+  c.beginPath();
+  c.ellipse(760, 1460, 270, 44, 0, 0, 7);
+  c.fill();
+  // The sound going out to the room.
+  c.lineWidth = 18;
+  for (const [r, a] of [
+    [440, 0.6],
+    [560, 0.35],
+    [680, 0.2],
+  ])
+    for (const at of [0, Math.PI]) {
+      c.globalAlpha = a;
+      c.beginPath();
+      c.arc(760, 670, r, at - 0.5, at + 0.5);
+      c.stroke();
+    }
+};
+
+/** New York at night, with one window lit. */
+export const skyline: Drawing = (c) => {
+  const towers = [
+    [70, 1010, 150],
+    [235, 860, 130],
+    [380, 1080, 120],
+    [515, 760, 150],
+    [905, 900, 140],
+    [1060, 700, 130],
+    [1205, 980, 120],
+    [1340, 830, 120],
+  ];
+  c.globalAlpha = 0.6;
+  for (const [x, y, w] of towers) c.fillRect(x, y, w, 1440 - y);
+  // The Empire State Building.
+  c.globalAlpha = 0.95;
+  c.fillRect(690, 800, 190, 640);
+  c.fillRect(712, 640, 146, 160);
+  c.fillRect(738, 540, 94, 100);
+  c.fillRect(764, 470, 42, 70);
+  c.fillRect(779, 330, 12, 140);
+  c.globalCompositeOperation = "destination-out";
+  c.globalAlpha = 1;
+  for (const [x, y, w] of [...towers, [690, 800, 190]])
+    for (let v = y + 48; v < 1400; v += 72) for (let u = x + 24; u < x + w - 30; u += 48) c.fillRect(u, v, 24, 36);
+  c.fillRect(546, 1024, 96, 108);
+  c.globalCompositeOperation = "source-over";
+  c.fillStyle = AM;
+  c.fillRect(558, 1036, 72, 84);
+  c.globalAlpha = 0.35;
+  c.fillStyle = "#fff";
+  c.fillRect(40, 1464, 1440, 10);
+};
+
+/** A candle. */
+export const flame: Drawing = (c) => {
+  const drop = (w: number, top: number, base: number) => {
+    c.beginPath();
+    c.moveTo(760, top);
+    c.bezierCurveTo(760 + w * 0.5, top + (base - top) * 0.42, 760 + w, base - w * 0.75, 760, base);
+    c.bezierCurveTo(760 - w, base - w * 0.75, 760 - w * 0.35, top + (base - top) * 0.5, 760, top);
+    c.fill();
+  };
+  c.globalAlpha = 0.16;
+  c.beginPath();
+  c.arc(760, 760, 470, 0, 7);
+  c.fill();
+  c.globalAlpha = 1;
+  c.fillStyle = AM;
+  drop(290, 400, 1010);
+  c.fillStyle = "#fff";
+  drop(130, 720, 1000);
+  c.fillRect(752, 1000, 18, 80);
+  c.globalAlpha = 0.8;
+  c.fillRect(590, 1080, 340, 560);
+};
+
+/** A snowflake. */
+export const flake: Drawing = (c) => {
+  c.translate(760, 930);
+  c.lineWidth = 26;
+  for (let i = 0; i < 6; i++) {
+    c.rotate(Math.PI / 3);
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(0, -600);
+    for (const [y, l] of [
+      [-230, 130],
+      [-370, 160],
+      [-500, 100],
+    ]) {
+      c.moveTo(-l, y - l * 0.62);
+      c.lineTo(0, y);
+      c.lineTo(l, y - l * 0.62);
+    }
+    c.stroke();
+  }
+  c.fillStyle = AM;
+  c.beginPath();
+  c.arc(0, 0, 62, 0, 7);
+  c.fill();
+};
+
+/** A map pin. */
+export const pin: Drawing = (c) => {
+  c.globalAlpha = 0.3;
+  c.lineWidth = 14;
+  for (const r of [230, 420, 610]) {
+    c.beginPath();
+    c.ellipse(760, 1470, r, r * 0.3, 0, 0, 7);
+    c.stroke();
+  }
+  c.globalAlpha = 1;
+  c.beginPath();
+  c.arc(760, 760, 330, Math.PI * 0.86, Math.PI * 0.14);
+  c.quadraticCurveTo(960, 1190, 760, 1450);
+  c.quadraticCurveTo(560, 1190, 446, 900);
+  c.fill();
+  c.globalCompositeOperation = "destination-out";
+  c.beginPath();
+  c.arc(760, 760, 150, 0, 7);
+  c.fill();
+  c.globalCompositeOperation = "source-over";
+  c.fillStyle = AM;
+  c.beginPath();
+  c.arc(760, 760, 96, 0, 7);
+  c.fill();
+};
+
+export const book: Drawing = (c) => {
+  c.lineWidth = 20;
+  for (const s of [-1, 1]) {
+    c.beginPath();
+    c.moveTo(760, 640);
+    c.quadraticCurveTo(760 + s * 300, 520, 760 + s * 640, 620);
+    c.lineTo(760 + s * 640, 1330);
+    c.quadraticCurveTo(760 + s * 300, 1230, 760, 1350);
+    c.closePath();
+    c.globalAlpha = 0.14;
+    c.fill();
+    c.globalAlpha = 1;
+    c.stroke();
+    for (let i = 0; i < 6; i++) {
+      const y = 740 + i * 88,
+        e = i === 5 ? 330 : 560;
+      c.globalAlpha = 0.85;
+      c.strokeStyle = s === 1 && i === 2 ? AM : "#fff";
+      c.beginPath();
+      c.moveTo(760 + s * 90, y);
+      c.quadraticCurveTo(760 + s * 300, y - 78, 760 + s * e, y - (i === 5 ? 60 : 26));
+      c.stroke();
+      c.strokeStyle = "#fff";
+    }
+  }
+};
+
+/** Two people side by side: Eitan and you. */
+export const two: Drawing = (c) => {
+  for (const [x, col] of [
+    [470, "#fff"],
+    [1050, AM],
+  ] as const) {
+    c.fillStyle = col;
+    c.beginPath();
+    c.arc(x, 720, 150, 0, 7);
+    c.fill();
+    c.beginPath();
+    c.moveTo(x - 270, 1500);
+    c.bezierCurveTo(x - 270, 1080, x - 170, 930, x, 930);
+    c.bezierCurveTo(x + 170, 930, x + 270, 1080, x + 270, 1500);
+    c.fill();
+  }
+};
+
+/** A diver going down a line. */
+export const diver: Drawing = (c) => {
+  c.globalAlpha = 0.55;
+  c.lineWidth = 12;
+  c.beginPath();
+  c.moveTo(1120, 60);
+  c.lineTo(1120, 1690);
+  c.stroke();
+  c.globalAlpha = 1;
+  c.translate(700, 900);
+  c.rotate(0.16);
+  c.beginPath();
+  c.moveTo(-46, -170);
+  c.lineTo(46, -170);
+  c.quadraticCurveTo(50, 20, 92, 170);
+  c.quadraticCurveTo(60, 226, 0, 226);
+  c.quadraticCurveTo(-60, 226, -92, 170);
+  c.quadraticCurveTo(-50, 20, -46, -170);
+  c.fill();
+  c.beginPath();
+  c.ellipse(0, 306, 50, 62, 0, 0, 7);
+  c.fill();
+  c.lineWidth = 36;
+  c.beginPath();
+  c.moveTo(-78, 180);
+  c.lineTo(-84, 330);
+  c.lineTo(-12, 600);
+  c.moveTo(78, 180);
+  c.lineTo(84, 330);
+  c.lineTo(12, 600);
+  c.stroke();
+  c.lineWidth = 54;
+  c.beginPath();
+  c.moveTo(-26, -150);
+  c.lineTo(-40, -480);
+  c.moveTo(26, -150);
+  c.lineTo(66, -470);
+  c.stroke();
+  c.fillStyle = AM;
+  for (const [x, t] of [
+    [-40, -0.08],
+    [66, 0.12],
+  ]) {
+    c.save();
+    c.translate(x, -480);
+    c.rotate(t);
+    c.beginPath();
+    c.moveTo(-24, 0);
+    c.lineTo(24, 0);
+    c.lineTo(70, -290);
+    c.lineTo(-70, -290);
+    c.fill();
+    c.restore();
+  }
+  c.fillStyle = "#fff";
+  c.globalAlpha = 0.7;
+  for (const [x, y, r] of [
+    [-190, 180, 20],
+    [-230, 40, 28],
+    [-200, -120, 18],
+    [-260, -270, 34],
+  ]) {
+    c.beginPath();
+    c.arc(x, y, r, 0, 7);
+    c.fill();
+  }
+};
+
+/** The ten points and twenty-two paths of the Tree of Life. */
+export const tree: Drawing = (c) => {
+  const P: [number, number][] = [
+    [760, 330],
+    [1040, 510],
+    [480, 510],
+    [1040, 790],
+    [480, 790],
+    [760, 930],
+    [1040, 1110],
+    [480, 1110],
+    [760, 1250],
+    [760, 1540],
+  ];
+  c.lineWidth = 13;
+  c.globalAlpha = 0.6;
+  c.beginPath();
+  for (const [a, b] of [
+    [0, 1],
+    [0, 2],
+    [0, 5],
+    [1, 2],
+    [1, 3],
+    [1, 5],
+    [2, 4],
+    [2, 5],
+    [3, 4],
+    [3, 5],
+    [3, 6],
+    [4, 5],
+    [4, 7],
+    [5, 6],
+    [5, 7],
+    [5, 8],
+    [6, 7],
+    [6, 8],
+    [6, 9],
+    [7, 8],
+    [7, 9],
+    [8, 9],
+  ]) {
+    c.moveTo(...P[a]);
+    c.lineTo(...P[b]);
+  }
+  c.stroke();
+  c.globalAlpha = 1;
+  P.forEach(([x, y], i) => {
+    c.globalCompositeOperation = "destination-out";
+    c.beginPath();
+    c.arc(x, y, 92, 0, 7);
+    c.fill();
+    c.globalCompositeOperation = "source-over";
+    c.fillStyle = i === 5 ? AM : "#fff";
+    c.beginPath();
+    c.arc(x, y, 70, 0, 7);
+    c.fill();
+  });
+};
+
+export const hands: Drawing = (c) => {
+  c.globalAlpha = 0.5;
+  c.beginPath();
+  c.moveTo(40, 1330);
+  c.bezierCurveTo(360, 1130, 560, 1200, 760, 1250);
+  c.bezierCurveTo(1010, 1310, 1180, 1130, 1480, 1190);
+  c.lineTo(1480, 1480);
+  c.lineTo(40, 1480);
+  c.fill();
+  c.globalAlpha = 1;
+  for (const s of [-1, 1]) {
+    c.save();
+    c.translate(760, 0);
+    c.scale(s, 1);
+    c.lineWidth = 60;
+    c.beginPath();
+    c.moveTo(560, 420);
+    c.quadraticCurveTo(420, 700, 250, 880);
+    c.lineWidth = 130;
+    c.stroke();
+    c.beginPath();
+    c.ellipse(190, 960, 130, 96, -0.5, 0, 7);
+    c.fill();
+    c.lineWidth = 46;
+    for (const [x, y, u, v] of [
+      [110, 1000, 30, 1130],
+      [160, 1030, 100, 1170],
+      [220, 1040, 180, 1185],
+      [280, 1020, 262, 1160],
+    ]) {
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(u, v);
+      c.stroke();
+    }
+    c.beginPath();
+    c.moveTo(120, 920);
+    c.lineTo(36, 960);
+    c.stroke();
+    c.restore();
+  }
+  c.strokeStyle = AM;
+  c.lineWidth = 16;
+  for (const r of [70, 130]) {
+    c.beginPath();
+    c.ellipse(760, 1235, r, r * 0.34, 0, 0, 7);
+    c.stroke();
+  }
+};

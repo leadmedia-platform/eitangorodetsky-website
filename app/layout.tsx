@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Playfair_Display, Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Navigation from "@/components/global/Navigation";
 import Footer from "@/components/global/Footer";
 import SkipLink from "@/components/global/SkipLink";
@@ -12,27 +12,12 @@ import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from "@/lib/constants";
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
 import { getPersonSchema, getOrganizationSchema, getWebsiteSchema } from "@/lib/structured-data";
 import "./globals.css";
+import "./site.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "700"],
-});
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap", preload: false });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "700"],
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400"],
-});
+export const viewport: Viewport = { themeColor: "#04262e" };
 
 export const metadata: Metadata = {
   title: {
@@ -45,7 +30,7 @@ export const metadata: Metadata = {
     google: "ixcUWOS4mgQdgw0e7-qg5RXSXZ5Xu9_CWmrZTvBF_eU",
     other: { "msvalidate.01": "B7A3559EBC311B1058CC5EB4C7E8A45C" },
   },
-  keywords: ["Eitan Gorodetsky", "AI-native marketing", "AI-native operations", "operational intelligence", "AI governance", "marketing operations", "margin recovery", "independent operator", "iGaming", "Australia"],
+  keywords: ["Eitan Gorodetsky", "websites for small business", "small business marketing", "Google Ads", "Meta ads", "Central Coast", "Australia"],
   authors: [{ name: "Eitan Gorodetsky", url: SITE_URL }],
   robots: {
     index: true,
@@ -63,7 +48,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: "Eitan Gorodetsky",
-    locale: "en_US",
+    locale: "en_AU",
     type: "website",
   },
   twitter: {
@@ -83,16 +68,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${playfair.variable} ${inter.variable} ${jetbrains.variable}`}
-    >
+    <html lang="en-AU" className={`${geist.variable} ${geistMono.variable}`}>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();`,
-          }}
-        />
         <Script
           src="https://agentready.site/api/snippet/cmmfvwpu30001l204eedrvi0l/ar.js"
           strategy="afterInteractive"

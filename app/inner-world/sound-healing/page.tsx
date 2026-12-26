@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function SoundHealingPage() {
   return (
     <div className="pt-20">
-      <section className="py-24 md:py-32" style={{ background: "linear-gradient(135deg, #1a3a2e 0%, #2D8B6F 100%)" }}>
+      <section className="py-24 md:py-32" style={{ background: "linear-gradient(135deg, #04262e 0%, #0b5a66 100%)" }}>
         <div className="mx-auto max-w-[1280px] px-6">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-white/60">Inner World</p>
           <h1 className="font-serif text-4xl font-bold text-white md:text-5xl">Sound Healing</h1>

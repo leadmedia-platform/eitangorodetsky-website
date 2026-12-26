@@ -57,7 +57,7 @@ export default function SpeakingPage() {
       {/* Hero */}
       <section
         className="py-24 md:py-32"
-        style={{ background: "linear-gradient(135deg, #0d2b3e 0%, #1B5E8C 100%)" }}
+        style={{ background: "linear-gradient(135deg, #04262e 0%, #0a4a55 100%)" }}
       >
         <div className="mx-auto max-w-[1280px] px-6">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-white/60">
