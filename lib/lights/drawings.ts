@@ -159,6 +159,64 @@ export const gum: Drawing = (c) => {
   c.stroke();
 };
 
+/** A microphone on a stage, switched on. */
+export const mic: Drawing = (c) => {
+  const head = () => {
+    c.beginPath();
+    c.roundRect(590, 380, 340, 580, 170);
+  };
+  c.globalAlpha = 0.5;
+  head();
+  c.fill();
+  c.globalAlpha = 1;
+  c.save();
+  head();
+  c.clip();
+  c.lineWidth = 15;
+  for (let k = -700; k < 700; k += 74)
+    for (const d of [1, -1]) {
+      c.beginPath();
+      c.moveTo(760 + k - 400 * d, 270);
+      c.lineTo(760 + k + 400 * d, 1070);
+      c.stroke();
+    }
+  c.restore();
+  c.lineWidth = 22;
+  head();
+  c.stroke();
+  c.fillStyle = AM;
+  c.fillRect(580, 690, 360, 52);
+  c.fillStyle = "#fff";
+  c.lineWidth = 34;
+  c.beginPath();
+  c.moveTo(470, 760);
+  c.lineTo(470, 800);
+  c.arc(760, 800, 290, Math.PI, 0, true);
+  c.lineTo(1050, 760);
+  c.stroke();
+  c.lineWidth = 40;
+  c.beginPath();
+  c.moveTo(760, 1100);
+  c.lineTo(760, 1440);
+  c.stroke();
+  c.beginPath();
+  c.ellipse(760, 1460, 270, 44, 0, 0, 7);
+  c.fill();
+  // The sound going out to the room.
+  c.lineWidth = 18;
+  for (const [r, a] of [
+    [440, 0.6],
+    [560, 0.35],
+    [680, 0.2],
+  ])
+    for (const at of [0, Math.PI]) {
+      c.globalAlpha = a;
+      c.beginPath();
+      c.arc(760, 670, r, at - 0.5, at + 0.5);
+      c.stroke();
+    }
+};
+
 /** New York at night, with one window lit. */
 export const skyline: Drawing = (c) => {
   const towers = [
@@ -183,8 +241,7 @@ export const skyline: Drawing = (c) => {
   c.globalCompositeOperation = "destination-out";
   c.globalAlpha = 1;
   for (const [x, y, w] of [...towers, [690, 800, 190]])
-    for (let v = y + 48; v < 1400; v += 72)
-      for (let u = x + 24; u < x + w - 30; u += 48) c.fillRect(u, v, 24, 36);
+    for (let v = y + 48; v < 1400; v += 72) for (let u = x + 24; u < x + w - 30; u += 48) c.fillRect(u, v, 24, 36);
   c.fillRect(546, 1024, 96, 108);
   c.globalCompositeOperation = "source-over";
   c.fillStyle = AM;

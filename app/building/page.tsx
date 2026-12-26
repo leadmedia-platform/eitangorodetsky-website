@@ -18,7 +18,7 @@ export default function WorkPage() {
       <section className="on-dark">
         <Stage
           scene="work"
-          label="Small lights that form a website, then an open door, a removals truck, a candle, a snowflake and a gum tree"
+          label="Small lights that form a website, then an open door, a removals truck, a candle, a snowflake, a gum tree and a microphone"
         >
           <div className="step">
             <h1 className="display display-1">Some websites I’ve built</h1>

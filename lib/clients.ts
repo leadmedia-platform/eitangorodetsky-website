@@ -69,4 +69,15 @@ export const WEBSITES: Website[] = [
     heading: "You can feel the place.",
     text: "77 acres of bushland, opening in 2027. People can register their interest now.",
   },
+  {
+    name: "Nick Kenny",
+    href: "https://nickdkenny.com",
+    image: { src: "/images/site/work-nick-kenny.webp", width: 1250, height: 780 },
+    alt: "Nick Kenny’s homepage: Nick in front of a full school hall",
+    kind: "School speaker",
+    short: "Two programs, and Nick’s own number right there.",
+    label: "Nick Kenny, school speaker, Australia",
+    heading: "Schools know who they’re booking.",
+    text: "Two programs, words from school leaders, and Nick’s own number right there.",
+  },
 ];
