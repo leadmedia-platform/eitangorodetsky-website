@@ -774,3 +774,35 @@ export const checks: Drawing = (c) => {
     c.stroke();
   }
 };
+
+/** A month on a calendar page, with one day marked. */
+export const calendar: Drawing = (c) => {
+  c.lineWidth = 24;
+  c.beginPath();
+  c.roundRect(170, 380, 1180, 1070, 60);
+  c.stroke();
+  c.beginPath();
+  c.roundRect(170, 380, 1180, 210, [60, 60, 0, 0]);
+  c.fill();
+  for (const x of [450, 1070]) {
+    c.globalCompositeOperation = "destination-out";
+    c.beginPath();
+    c.roundRect(x - 52, 270, 104, 230, 52);
+    c.fill();
+    c.globalCompositeOperation = "source-over";
+    c.beginPath();
+    c.roundRect(x - 26, 290, 52, 180, 26);
+    c.fill();
+  }
+  for (let i = 0; i < 20; i++) {
+    const marked = i === 12;
+    const x = 258 + (i % 5) * 208;
+    const y = 672 + Math.floor(i / 5) * 184;
+    c.globalAlpha = marked ? 1 : 0.4;
+    c.fillStyle = marked ? AM : "#fff";
+    c.beginPath();
+    c.roundRect(x, y, 172, 140, 22);
+    c.fill();
+  }
+  c.globalAlpha = 1;
+};
