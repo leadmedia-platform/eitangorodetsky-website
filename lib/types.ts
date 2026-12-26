@@ -10,6 +10,8 @@ export interface EssayFrontmatter {
   date: string;
   /** Separate last-modified date; falls back to `date` in structured data if omitted. */
   dateModified?: string;
+  /** Left out of every list and the sitemap. The page still opens at its own address. */
+  hidden?: boolean;
   readTime: string;
   excerpt: string;
   author?: string;

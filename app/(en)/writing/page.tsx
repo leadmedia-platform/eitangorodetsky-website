@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
-import { getAllEssays } from "@/lib/essays";
+import { getListedEssays } from "@/lib/essays";
 import { groupEssays } from "@/lib/writing-groups";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default function WritingPage() {
           </div>
         </Stage>
       </section>
-      {groupEssays(getAllEssays()).map((group, i) => (
+      {groupEssays(getListedEssays()).map((group, i) => (
         <section key={group.heading} className={`band ${i % 2 ? "band-white" : "band-mint"}`}>
           <h2 className="display">{group.heading}</h2>
           <div className="rows">
