@@ -4,6 +4,7 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import Link from "next/link";
 import { getEssayBySlug, getEssaySlugs, getListedEssays } from "@/lib/essays";
 import { mdxComponents } from "@/components/mdx/MDXComponents";
+import Ending from "@/components/site/Ending";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import ScrollDepthTracker from "@/components/global/ScrollDepthTracker";
 import { getEssayArticleSchema, getBreadcrumbSchema, getFAQPageSchema } from "@/lib/structured-data";
@@ -76,7 +77,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
   ].slice(0, Math.max(3, picked.length));
 
   return (
-    <div className="pt-32 pb-16">
+    <div className="pt-32">
       <ScrollDepthTracker slug={slug} />
       <SchemaOrg data={getEssayArticleSchema(slug, fm, wordCount)} />
       <SchemaOrg
@@ -90,7 +91,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
         <SchemaOrg data={getFAQPageSchema(fm.faqs)} />
       )}
 
-      <article className="mx-auto max-w-[680px] px-6">
+      <article className="mx-auto max-w-[680px] px-6 pb-24">
         <header className="mb-12">
           {eyebrow && (
             <p className="text-xs font-bold uppercase tracking-wider text-brand-blue">
@@ -110,32 +111,6 @@ export default async function EssayPage({ params }: EssayPageProps) {
         </header>
 
         <div className="prose-stories prose prose-lg max-w-none">{content}</div>
-
-        {/* Author box */}
-        <div className="mt-16 rounded-xl bg-brand-card p-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-gray">
-            Written by
-          </p>
-          <p className="mt-2 font-serif text-lg font-bold text-brand-dark">
-            Eitan Gorodetsky
-          </p>
-          <p className="mt-1 text-sm text-brand-gray">
-            I build websites and the AI systems that run them, and
-            write about how, with the real numbers.{" "}
-            <Link
-              href="/about"
-              className="text-brand-blue hover:underline underline-offset-4"
-            >
-              Full story →
-            </Link>{" "}
-            <Link
-              href="/building"
-              className="text-brand-blue hover:underline underline-offset-4"
-            >
-              Some websites I’ve built →
-            </Link>
-          </p>
-        </div>
 
         {/* Related reading — topical cluster links */}
         {relatedEssays.length > 0 && (
@@ -184,6 +159,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
           </nav>
         )}
       </article>
+      <Ending />
     </div>
   );
 }

@@ -579,6 +579,79 @@ body:has(.site) .site-head {
   opacity: 0.8;
 }
 
+/* ---------- Pictures in essays ---------- */
+.essay-pic {
+  margin-top: 36px;
+  padding: clamp(24px, 5vw, 40px);
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--mint);
+}
+.essay-pic p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.essay-pic strong {
+  color: var(--amber);
+  font-weight: 500;
+}
+.essay-pic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.essay-pic text {
+  fill: var(--mint);
+  font-size: 25px;
+}
+.essay-loop-step {
+  fill: var(--ink);
+  stroke: var(--mint);
+  stroke-width: 2;
+}
+.essay-loop-last {
+  fill: var(--amber);
+}
+.essay-pic .essay-loop-last-text {
+  fill: var(--ink);
+}
+.essay-score {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 36px 48px;
+}
+.essay-dots {
+  margin: 18px 0;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 7px;
+}
+.essay-dots span {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(201 245 228 / 0.18);
+}
+.essay-dots .lit {
+  background: var(--mint);
+}
+.essay-score strong,
+.essay-built strong {
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.essay-built {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px 32px;
+}
+.essay-built strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
 /* ---------- Contact ---------- */
 .talk {
   display: grid;

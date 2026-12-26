@@ -1,217 +1,45 @@
 ---
-title: "My Websites Send Me 167 Notes Every Morning. Reading Them Was the Easy Part."
-dek: "I look after 132 websites. A small program reads their numbers every night and tells me what changed. Here are the seven stages of the loop behind it, with the real numbers, including the ones that don't flatter me."
+title: "I look after 132 websites. This is how I know what to fix."
+dek: "A small program checks them every night. Finding problems is the easy part."
 date: "2026-12-16"
-readTime: "10 min"
-excerpt: "A seven-stage loop that reads 132 websites every night, picks what to fix, ships the fix and checks whether it worked. Real numbers from one morning and the last 28 days: 167 notes, 17 fixes shipped, 3 clear wins. The first stage is open source as site-sense."
+dateModified: "2026-12-27"
+readTime: "2 min"
+excerpt: "How I check 132 websites every night, choose what to fix, and see if the fix worked. With the real numbers, also the ones that don't look good."
 author: "Eitan Gorodetsky"
-pillar: "Build-in-public"
-framework: "The sensing loop"
-keywords:
-  - "website monitoring for marketers"
-  - "GA4 Search Console automation"
-  - "SEO automation loop"
-  - "AI agents for websites"
-related:
-  - "self-improving-agent-skills"
-  - "ai-lessons-off-test"
-  - "open-build-memory"
-sources:
-  - name: "site-sense: the open-source first stage of the loop described here. Reads GA4, Search Console and your sitemap, and prints a morning list of what changed. Runs on bundled sample data with no logins."
-    url: "https://github.com/eitangorodetsky/site-sense"
-    date: "2026-12"
-  - name: "Original data: the author's own loop. The morning list is the run generated on 15/12/2026 at 22:21 UTC. The 28-day figures are from the loop's scoreboard dated 15/12/2026."
-    date: "2026-12"
-faqs:
-  - question: "What does a website sensing loop do?"
-    answer: "It reads a site's numbers on a schedule (visits, Google searches, visits from AI assistants, the sitemap and whether the home page loads), compares them with the previous period and writes a short list of what changed. Later stages rank the list, prepare a fix, ship it and check whether it worked."
-  - question: "Can I run this on my own website?"
-    answer: "The first stage is open source as site-sense. It runs on bundled sample data with no logins, and it can read your own Google Analytics 4 and Search Console with read-only access. The later stages (rank, prepare, gate, ship, judge, learn) are described in the repository but are not included as code."
-  - question: "Does the loop make money?"
-    answer: "Not yet. In the last 28 days it shipped 17 changes. Of 40 changes old enough to judge, 3 were clear wins. On the author's own commission sites, 34 people clicked through to a recommended company in 28 days and no sale has been recorded. That figure covers those sites only, not client websites."
 ---
 
-> **Short version.** Every night a small program reads the numbers for 132 websites and writes me a list of what changed. This morning it had 167 notes. I thought reading the numbers would be the hard part. It was the easy part. The hard parts are picking what to act on, getting a fix live, and finding out if the fix did anything. In the last 28 days the loop shipped 17 fixes. Of 40 changes old enough to judge, 3 were clear wins. Near the end I follow one note on my own site from start to finish. The reading part is now open source: [site-sense](https://github.com/eitangorodetsky/site-sense).
 
-I look after 132 websites as part of an operation I run. Some are mine, some belong to clients. On client sites the loop only reads and reports. It changes nothing there unless a person says yes.
+Nobody can open 132 dashboards before breakfast. So I built a program that reads them for me.
 
-Nobody can open 132 dashboards before breakfast. So I stopped trying. A loop does it for me, in seven stages. Here is the whole thing in one picture. Then I'll go through each stage with its real numbers.
+Every night it checks who came, what people searched for on Google, who came from ChatGPT and other AI, and if the website loads. In the morning I get a list of what changed.
 
-<figure className="mt-10">
-  <img src="/essays/website-sensing-loop/loop.svg" alt="The seven stages of the loop: sense, rank, prepare, gate, ship, judge, learn, with the count each one produced." className="w-full rounded-xl border border-brand-charcoal/10" />
-  <figcaption className="mt-3 text-sm text-text-secondary">The loop, with what each stage produced. The 167 is one morning. The other counts are the 28 days to 15 December 2026.</figcaption>
-</figure>
+<CheckLoop />
 
-Think of a car dashboard. You don't want every reading from the engine. You want the one light that says "check this." That's the idea.
+One morning in December the list had 167 things on it.
 
-## Stage 1: Sense
+## You can't fix 167 things
 
-Every night the loop does four separate reads for each site:
+I can work on maybe three a day. So the program puts the list in order, and I start at the top.
 
-- **Visits.** Who came, to which page, from where.
-- **Google searches.** What people typed, which page showed up, and how high.
-- **Visits from AI assistants.** People who arrived from ChatGPT, Perplexity, Claude and the like.
-- **The site itself.** Does the home page load? What does the sitemap list?
+On my own websites, the AI can prepare a fix and it can go live after a check. On a client's website it only reads and reports. Nothing changes there until a person says yes.
 
-The four reads don't depend on each other. If one fails, the other three still run, and the failure is recorded. I learned that one the slow way.
+## Did the fix work?
 
-Then it compares this week with last week and writes a note for each thing that changed. This morning's list had 167 notes across 93 of the 132 sites. The main groups:
+This is the question most people skip. We go back after 7, 14 and 28 days and look at the numbers again.
 
-<table className="mt-8 w-full border-collapse text-lg text-brand-charcoal">
-  <thead>
-    <tr className="border-b-2 border-brand-charcoal/20">
-      <th className="py-3 pr-6 text-left font-bold">What the note says</th>
-      <th className="py-3 text-left font-bold">Notes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr className="border-b border-brand-charcoal/10">
-      <td className="py-3 pr-6">Something may be broken</td>
-      <td className="py-3"><strong>72</strong></td>
-    </tr>
-    <tr className="border-b border-brand-charcoal/10">
-      <td className="py-3 pr-6">A page doesn't fully answer what people searched for</td>
-      <td className="py-3"><strong>28</strong></td>
-    </tr>
-    <tr className="border-b border-brand-charcoal/10">
-      <td className="py-3 pr-6">A page gets visits and earns nothing</td>
-      <td className="py-3"><strong>18</strong></td>
-    </tr>
-    <tr className="border-b border-brand-charcoal/10">
-      <td className="py-3 pr-6">A search term is sitting just below the top of page one</td>
-      <td className="py-3"><strong>15</strong></td>
-    </tr>
-    <tr className="border-b border-brand-charcoal/10">
-      <td className="py-3 pr-6">Going up / going down</td>
-      <td className="py-3"><strong>8 / 5</strong></td>
-    </tr>
-    <tr className="border-b border-brand-charcoal/10">
-      <td className="py-3 pr-6">AI assistants started or stopped sending visitors</td>
-      <td className="py-3"><strong>6</strong></td>
-    </tr>
-  </tbody>
-</table>
+In 28 days, 17 fixes went live. 40 fixes were old enough to check, and 3 were clear wins.
 
-The other 15 notes are about outreach and lead tracking.
+That's not a lot. A lot of the fixes were on pages that nobody visits, and fixing a page nobody visits doesn't bring you clients. So now I want fewer fixes, bigger ones, on pages that already have visitors.
 
-The biggest group needs a closer look, because "something may be broken" is vague.
+## Check your numbers too
 
-Most of those 72 are one problem, on 53 different sites: Google is missing most of the site's pages. This isn't a guess from traffic. For each site the loop takes up to 50 pages and asks Google about each one, using Google's own page check. Across the 53 sites that was 2,411 pages. Google had 427 of them. About 18%.
+When I tried the program on my own website, it told me I had 118 visits in a week. The real number was 90. It counted some people more than once. I only found it because I checked it against another count.
 
-I didn't take that on trust. Today I picked four of the 53 sites and checked 32 pages myself. Google had 6 of them. That's 19%, the same picture. And the check doesn't just say "no" to everything: on my own site it found 25 of 33 pages, as you'll see below.
+So if someone sends you a report every month, ask them two things:
 
-Most of those 53 are small local-service sites and comparison sites, with many pages Google hasn't decided to keep. So this isn't 53 emergencies. It's one job, repeated 53 times: make the pages worth keeping.
+1. What did you change?
+2. Did it bring me more clients?
 
-## Stage 2: Rank
+If they can't answer, the report doesn't help you.
 
-167 notes is far too many. I can act on maybe three a day.
-
-So every note gets a score: a rough guess at how many visits a month are at stake. This morning the scores ran from 4 to about 325, with the middle one at 45. The list is sorted, and the top five go to the front.
-
-Here's the honest bit. So far the score has not been good at predicting which fixes work. Some of the changes that won had a score near zero. A guess at "visits at stake" is a way to order a list. It is not a forecast.
-
-## Stage 3: Prepare
-
-For the notes at the top, an AI agent opens the site's code, works out what's wrong, and prepares a fix on a separate copy. Nothing is live yet.
-
-This is where most of the work dies.
-
-<figure className="mt-10">
-  <img src="/essays/website-sensing-loop/funnel.svg" alt="Of 283 fixes handed to AI agents in 28 days, 190 were worked on, 31 came back ready to ship and 17 went live. Of 40 changes old enough to judge, 3 were clear wins." className="w-full rounded-xl border border-brand-charcoal/10" />
-  <figcaption className="mt-3 text-sm text-text-secondary">Where the work went in 28 days. Each bar is a count of fixes.</figcaption>
-</figure>
-
-In the last 28 days:
-
-- 283 items came out of the list.
-- 190 were worked on.
-- 31 came back as a fix that was ready to ship.
-
-In the last seven days, about 65% of finished attempts ended with the agent handing the job back to me. A good share of those were the agent saying "I looked, and nothing is wrong here", which is a fair answer to a false alarm. Leave those out and it's still about 45%.
-
-## Stage 4: Gate
-
-Not everything is allowed to ship on its own. The rule is simple: my own sites can ship without asking. Anything on a client's site waits for a person.
-
-This morning that split was 119 notes the loop may act on, and 48 it must ask about.
-
-## Stage 5: Ship
-
-Shipping is done by a plain script, not by an AI. It builds the fix, puts it on a test address, and checks that the page actually shows the new text. Only then does it go live. Then it checks the live page again. If that check fails, it rolls back.
-
-In the last 28 days: 17 changes shipped, and 52 attempts failed. That 52 counts retries, so it's attempts, not 52 different fixes. Either way, getting a prepared fix live is much harder than preparing it.
-
-## Stage 6: Judge
-
-A fix that shipped is not a fix that worked. So 7, 14 and 28 days later the loop looks at the page's Google numbers again and compares them with the rest of the same site. If the whole site went up, the page doesn't get the credit.
-
-So far, 40 changes are old enough to judge. 3 were clear wins. That's 7%. With a looser standard, it's 4.
-
-There's one more number, and I want to be exact about what it covers.
-
-Some of my own sites earn a commission. A visitor reads a comparison, clicks through to a company I recommend, and if they buy, I get paid. In the last 28 days, 34 real people clicked through. No sale has been recorded yet, from those clicks or any earlier ones.
-
-That is about my own commission sites only. It says nothing about client websites. Those are judged on enquiries and calls, and the loop doesn't change them on its own.
-
-The number that explains the zero is the 34. That is far too few people for sales to happen. A loop that makes many small fixes to pages nobody visits doesn't earn anything, however well each fix is made. The sensing works. What it's pointed at needs to change: fewer, bigger bets, on pages that already have visitors.
-
-## Stage 7: Learn
-
-Each kind of note keeps a track record. If "search term nearly at the top" fixes keep winning, that kind of note gets pushed up the list. If a kind keeps losing, it sinks.
-
-One in ten items skips this and keeps its raw score. That's there so I can check whether the learning is helping or just agreeing with itself.
-
-It has very little to learn from yet. Three wins is not a pattern.
-
-## One note, followed to the end
-
-Numbers are easier with one example. So here is one note, on my own site, from start to finish.
-
-**The note.** I pointed the free tool at eitangorodetsky.com. It said: most pages not in Google. The sitemap lists 33 pages, and only 5 showed up in any Google search in two weeks.
-
-**The check.** That's a count. It isn't proof. A page can be in Google and simply never be shown to anyone. So I asked Google about all 33 pages, one at a time, with its own page check.
-
-<figure className="mt-10">
-  <img src="/essays/website-sensing-loop/example.svg" alt="The note said only 5 of 33 pages showed up in search. A page by page check found 25 of 33 pages are in Google, 2 were read and not kept, 2 were found but not read yet, and 4 are unknown to Google." className="w-full rounded-xl border border-brand-charcoal/10" />
-  <figcaption className="mt-3 text-sm text-text-secondary">Each square is one page of my site. Checked on 16 December 2026.</figcaption>
-</figure>
-
-- **25 are in Google.**
-- **2 Google read and chose not to keep.** Both are essays from June.
-- **2 Google has found but not read yet.** One is an essay I published three days ago, so that's normal.
-- **4 Google doesn't know exist**, even though the sitemap lists them. One is an essay from June.
-
-**What it means.** The note made it sound like 28 pages were missing. The real number is 8. The note was wrong about the size and right that something was off.
-
-It also turned up a second problem I wasn't looking for. 20 of my pages are in Google and weren't shown in a single search in two weeks. Being in Google isn't the same as being found.
-
-**The fix.** Three things. I reworded the note in the tool, because "not in Google" claimed more than a count can know. It now says "not seen in Google searches". For the 8 missing pages, I looked at each one. One wasn't a page at all: the sitemap listed an address that just forwards to another page, so I took it out. That leaves 7 real pages. They all load, and nothing tells Google to stay away. So I added more links to them from the rest of the site, and gave each one a tag that tells Google which address is the real one. For the 20 that nobody finds: that's a writing job. They need to answer something people actually search for.
-
-**The result.** None yet. I ran this check today. I'll look again in 7, 14 and 28 days and put the numbers here, whichever way they go.
-
-That's the loop in small. A note, a check, a fix, a wait.
-
-## What I'd build first
-
-If I were starting again, with one site and not 132:
-
-1. **Sense first.** One short list every morning beats five dashboards you don't open.
-2. **Alert on silence.** A check that returns nothing is not the same as a check that passed. I've [written before](/writing/self-improving-agent-skills) about a loop that stopped for four months without telling me.
-3. **Judge before you scale.** The loop was preparing hundreds of fixes while only a few dozen were old enough to judge. That's the wrong way round. Ship a few, wait, see what works, then do more of that.
-
-## You can run the first stage
-
-I've put the sensing stage on GitHub as [site-sense](https://github.com/eitangorodetsky/site-sense). It's small and it's free.
-
-- It runs in a few minutes on made-up sample data, with no logins, so you can see what the morning list looks like.
-- Point it at your own Google Analytics and Search Console (read-only) and it writes the list for your site.
-- It includes the silence alert.
-
-Running it on my own site also caught two things about the tool itself:
-
-- It flagged that the AI-assistant read came back empty. I checked. It was a true zero: nobody arrived from an AI assistant in those two weeks.
-- The first run counted 118 visits for a week where the real number was 90. It was counting a visit once for every page the person viewed. I found that only because I compared it with a separate count. It's fixed now.
-
-That last one is the whole lesson in small. The tool ran, printed a confident number, and was wrong. Check your checker against something you already know.
-
-The other six stages are described in the repo but not included as code. They're tied closely to how my own sites are set up, and I'd rather share one part that works than seven that don't.
+*The part that reads the numbers is free, and you can use it: [site-sense](https://github.com/eitangorodetsky/site-sense).*

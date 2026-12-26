@@ -1,6 +1,10 @@
 import type { MDXComponents } from "mdx/types";
+import { BuiltAndBack, CheckLoop, SameScore } from "./EssayPictures";
 
 export const mdxComponents: MDXComponents = {
+  BuiltAndBack,
+  CheckLoop,
+  SameScore,
   h1: (props) => (
     <h1
       className="font-serif text-4xl font-bold leading-tight text-brand-charcoal md:text-5xl"
