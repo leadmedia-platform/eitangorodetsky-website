@@ -76,7 +76,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
   ].slice(0, Math.max(3, picked.length));
 
   return (
-    <div className="pt-24 pb-16">
+    <div className="pt-32 pb-16">
       <ScrollDepthTracker slug={slug} />
       <SchemaOrg data={getEssayArticleSchema(slug, fm, wordCount)} />
       <SchemaOrg
@@ -132,7 +132,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
               href="/building"
               className="text-brand-blue hover:underline underline-offset-4"
             >
-              How I build →
+              Some websites I’ve built →
             </Link>
           </p>
         </div>

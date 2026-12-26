@@ -19,15 +19,15 @@ export function getPersonSchema() {
     "@type": "Person",
     "@id": PERSON_ID,
     name: SITE_NAME,
-    jobTitle: "AI-native marketing operator",
+    jobTitle: "Website builder and marketer",
     description:
-      "AI-native marketing operator. Fifteen years from SEO specialist to C-level operator across iGaming, tech and digital — Head of SEO at Catena Media, Director of Acquisition & Digital Performance at Betsson Group, Chief Product Officer at Speed Media Group, Director of Performance Marketing at TonyBet — leading €100M+ budgets across 20+ regulated markets. Now builds and runs an AI-native operation and writes about what it takes.",
+      "Builds websites and runs marketing for small businesses, with AI handling the execution. 15 years of marketing: local businesses, then online gaming (Head of SEO at Catena Media, Director of Acquisition at Betsson Group with a team of 120, Chief Product Officer at Speed Media Group, Director of Performance Marketing at TonyBet), now small businesses again.",
     url: SITE_URL,
     mainEntityOfPage: SITE_URL,
     hasOccupation: [
       {
         "@type": "Occupation",
-        name: "AI-native marketing operator",
+        name: "Website builder and marketer",
         occupationLocation: { "@type": "Country", name: "Australia" },
       },
       { "@type": "Occupation", name: "Chief Product Officer" },
@@ -44,6 +44,11 @@ export function getPersonSchema() {
     ],
     worksFor: { "@id": ORG_ID },
     knowsAbout: [
+      "Website design",
+      "Small business marketing",
+      "Local search",
+      "Google Ads",
+      "Meta ads",
       "AI-native operations",
       "Marketing operations",
       "Operational intelligence",
@@ -77,7 +82,7 @@ export function getOrganizationSchema() {
     name: SITE_NAME,
     url: SITE_URL,
     description:
-      "AI-native marketing operator — building businesses that run on AI, and writing about what it takes.",
+      "Websites and marketing for small businesses, built and run by Eitan Gorodetsky.",
     founder: { "@id": PERSON_ID },
     sameAs: PERSON_SAME_AS,
   };

@@ -1,90 +1,36 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* NON-inline @theme so utilities reference the vars (var-referencing) and the
-   dark overrides below cascade. Anchors mirror lib/brand.ts (source of truth). */
+/* Colours for the pages built with Tailwind (essays, thinking, legal). They match
+   the look in site.css, which styles the main pages. */
 @theme {
-  /* Core palette */
-  --color-brand-blue: #1B5E8C;
-  --color-brand-teal: #2D8B6F;
-  --color-brand-gold: #D4A853;
-  --color-brand-slate: #0D2B3E;  /* authority depth (was inline #0d2b3e) */
-  --color-brand-signal: #4A8FB8; /* builder signal accent */
-  --color-brand-dark: #1A1A1A;
-  --color-brand-gray: #6B7280;
-  --color-brand-bg: #FAFAF8;
-  --color-brand-card: #F5F3EF;
-  --color-brand-white: #FFFFFF;
+  --color-brand-blue: #0b5a66;   /* links and buttons on light */
+  --color-brand-teal: #04262e;
+  --color-brand-gold: #8a5c10;   /* amber, dark enough to read on light */
+  --color-brand-slate: #04262e;
+  --color-brand-signal: #2b7f8c;
+  --color-brand-dark: #04262e;
+  --color-brand-gray: #44606a;
+  --color-brand-bg: #f7faf8;
+  --color-brand-card: #e3f4ee;
+  --color-brand-white: #ffffff;
 
-  /* Legacy aliases — mapped to core; migrate components then remove */
-  --color-brand-cream: #FAFAF8;
-  --color-brand-charcoal: #1A1A1A;
-  --color-brand-amber: #D4A853;
-  --color-brand-terracotta: #1B5E8C;
-  --color-brand-sage: #2D8B6F;
-  --color-brand-navy: #1B5E8C;
+  /* Older names some components still use */
+  --color-brand-cream: #f7faf8;
+  --color-brand-charcoal: #04262e;
+  --color-brand-amber: #ffd98a;
+  --color-brand-terracotta: #0b5a66;
+  --color-brand-sage: #0b5a66;
+  --color-brand-navy: #0b5a66;
 
-  /* Text */
-  --color-text-primary: #1A1A1A;
-  --color-text-secondary: #6B7280;
+  --color-text-primary: #04262e;
+  --color-text-secondary: #44606a;
+  --color-bg-primary: #f7faf8;
+  --color-bg-secondary: #e3f4ee;
 
-  /* Background */
-  --color-bg-primary: #FAFAF8;
-  --color-bg-secondary: #F5F3EF;
-
-  /* Font Families */
-  --font-serif: var(--font-playfair), serif;
-  --font-sans: var(--font-inter), sans-serif;
-  --font-mono: var(--font-jetbrains), monospace;
-}
-
-/* Dark palette — overrides EVERY token (real dark mode, not just <body>).
-   Values mirror lib/brand.ts `dark`. Applied to manual (.dark) + system (.dark-auto). */
-@layer base {
-  html.dark {
-    --color-brand-blue: #5BA3D0;
-    --color-brand-teal: #5FB89A;
-    --color-brand-gold: #E0BC6E;
-    --color-brand-slate: #0A1922;
-    --color-brand-signal: #5BA3D0;
-    --color-brand-dark: #E8E5E0;
-    --color-brand-gray: #9CA3AF;
-    --color-brand-bg: #111110;
-    --color-brand-card: #1C1C1A;
-    --color-brand-cream: #111110;
-    --color-brand-charcoal: #E8E5E0;
-    --color-brand-amber: #E0BC6E;
-    --color-brand-terracotta: #5BA3D0;
-    --color-brand-sage: #5FB89A;
-    --color-brand-navy: #5BA3D0;
-    --color-text-primary: #E8E5E0;
-    --color-text-secondary: #9CA3AF;
-    --color-bg-primary: #111110;
-    --color-bg-secondary: #1C1C1A;
-  }
-  @media (prefers-color-scheme: dark) {
-    html.dark-auto {
-      --color-brand-blue: #5BA3D0;
-      --color-brand-teal: #5FB89A;
-      --color-brand-gold: #E0BC6E;
-      --color-brand-slate: #0A1922;
-      --color-brand-signal: #5BA3D0;
-      --color-brand-dark: #E8E5E0;
-      --color-brand-gray: #9CA3AF;
-      --color-brand-bg: #111110;
-      --color-brand-card: #1C1C1A;
-      --color-brand-cream: #111110;
-      --color-brand-charcoal: #E8E5E0;
-      --color-brand-amber: #E0BC6E;
-      --color-brand-terracotta: #5BA3D0;
-      --color-brand-sage: #5FB89A;
-      --color-brand-navy: #5BA3D0;
-      --color-text-primary: #E8E5E0;
-      --color-text-secondary: #9CA3AF;
-      --color-bg-primary: #111110;
-      --color-bg-secondary: #1C1C1A;
-    }
-  }
+  --font-serif: var(--font-geist), system-ui, sans-serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
 /* Base */
@@ -95,21 +41,21 @@ html {
 body {
   background-color: var(--color-brand-bg);
   color: var(--color-brand-dark);
+  -webkit-text-size-adjust: 100%;
   font-family: var(--font-sans);
 }
 
-/* (dark mode now handled by the token overrides above — body uses the vars) */
-
 /* Selection */
 ::selection {
-  background-color: var(--color-brand-gold);
-  color: #1A1A1A;
+  background-color: var(--color-brand-amber);
+  color: var(--color-brand-dark);
 }
 
 /* Focus Ring */
 *:focus-visible {
-  outline: 2px solid var(--color-brand-gold);
-  outline-offset: 2px;
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 /* Skip Link */
@@ -192,3 +138,10 @@ body {
 .voice-wit         { background-color: #2D8B6F; color: #FFFFFF; }
 .voice-confessional{ background-color: #1B5E8C; color: #FFFFFF; }
 .voice-witness     { background-color: #6B7280; color: #FFFFFF; }
+
+/* Headings on the Tailwind pages: the same light weight as the main pages. */
+h1.font-serif,
+h2.font-serif {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}

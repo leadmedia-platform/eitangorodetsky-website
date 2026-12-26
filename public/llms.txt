@@ -1,16 +1,17 @@
 # Eitan Gorodetsky
 
-> AI-native marketing operator. Builds and runs a multi-pillar marketing operation — agency work, owned ventures, and products — largely solo, on the AI layer, and writes about what it actually takes. 15+ years across iGaming, tech, and digital (€100M+ budgets, 20+ regulated markets, teams to 120).
+> Builds websites and runs marketing for small businesses, with AI handling the execution. 15 years of marketing: local businesses, then online gaming (20+ markets, over €100 million a year in budgets, a team of 120), now small businesses again. Based on the Central Coast, Australia, and works with people anywhere.
 
 ## Core pages
-- [Home](https://eitangorodetsky.com/): What an AI-native marketing operation is, and how Eitan runs one.
-- [About](https://eitangorodetsky.com/about): Background — Israel → Malta → Australia; 15 years across iGaming, tech, and digital; now building in the open.
-- [Services / Work With Me](https://eitangorodetsky.com/work-with-me): independent operator working for himself; takes on a small number of margin audits, advisory engagements, and speaking.
+- [Home](https://eitangorodetsky.com/): Which clients do you actually want? The website and the marketing are built around the answer, and every lead is tracked.
+- [Work](https://eitangorodetsky.com/building): Some websites Eitan has built: Aviad Tendler, Acorn, Temple of the Soul and Dry Ice Blasters.
+- [Services](https://eitangorodetsky.com/work-with-me): The website, then content, Google and Meta ads every month after that. How it goes, and common questions.
+- [About](https://eitangorodetsky.com/about): From local businesses to leading 120 people, and back to small businesses.
 - [Career](https://eitangorodetsky.com/career): Full professional history (888 Holdings, Catena Media, Betsson Group, Speed Media Group, TonyBet).
-- [Contact](https://eitangorodetsky.com/contact): Get in touch.
+- [Contact](https://eitangorodetsky.com/contact): Tell Eitan what you do.
 
 ## Writing (essays)
-- [Writing index](https://eitangorodetsky.com/writing): Essays on building and operating an AI-native marketing business.
+- [Writing index](https://eitangorodetsky.com/writing): What Eitan is building, and what didn’t work. Real projects, real numbers.
 - [What an AI-native marketing operation actually looks like](https://eitangorodetsky.com/writing/ai-native-marketing-operation): The difference between *using* AI and *running on* it; the four architectural layers (memory, integration, codified workflows, gated autonomy) and the AI-native maturity ladder.
 - [Where Gen-AI actually moves marketing ROI — and where it's theatre](https://eitangorodetsky.com/writing/where-ai-moves-roi): The compounding test for separating AI leverage from AI theatre.
 - [AI governance that speeds you up — govern the blast radius, not the intelligence](https://eitangorodetsky.com/writing/ai-governance-blast-radius): Governance as an accelerator; control what AI can touch, not what it can think.

@@ -39,7 +39,7 @@ export const mdxComponents: MDXComponents = {
   ),
   a: (props) => (
     <a
-      className="text-brand-amber underline underline-offset-2 transition-colors hover:text-brand-terracotta"
+      className="text-brand-blue underline underline-offset-2 transition-colors hover:text-brand-terracotta"
       {...props}
     />
   ),

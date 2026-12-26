@@ -44,7 +44,7 @@ export default function TermsPage() {
         <h2>Contact</h2>
         <p>
           Questions?{" "}
-          <a href="mailto:eitan@eitangorodetsky.com" className="text-brand-amber hover:underline">
+          <a href="mailto:eitan@eitangorodetsky.com" className="text-brand-blue hover:underline">
             eitan@eitangorodetsky.com
           </a>
           .

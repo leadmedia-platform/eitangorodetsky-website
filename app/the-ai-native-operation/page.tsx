@@ -57,7 +57,7 @@ const QUESTIONS = [
 
 export default function TeardownPage() {
   return (
-    <div className="pt-24 pb-16">
+    <div className="pt-32 pb-16">
       <article className="mx-auto max-w-[680px] px-6">
         <header className="mb-10">
           <p className="text-xs font-bold uppercase tracking-wider text-brand-blue">

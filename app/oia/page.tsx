@@ -123,7 +123,7 @@ export default function OIAPage() {
         <div className="grid gap-8 md:grid-cols-3">
           {scuSteps.map((item, i) => (
             <div key={item.step} className="text-center">
-              <span className="font-mono text-sm text-brand-amber">
+              <span className="font-mono text-sm text-brand-gold">
                 Step {i + 1}
               </span>
               <h3 className="mt-2 font-serif text-2xl font-bold text-brand-charcoal">
@@ -147,7 +147,7 @@ export default function OIAPage() {
             {auditWeeks.map((week) => (
               <div key={week.week} className="relative mb-12 last:mb-0">
                 <div className="absolute -left-[calc(2rem+5px)] top-1 h-3 w-3 rounded-full bg-brand-amber" />
-                <span className="font-mono text-sm font-medium text-brand-amber">
+                <span className="font-mono text-sm font-medium text-brand-gold">
                   {week.week}
                 </span>
                 <h3 className="mt-1 font-serif text-xl font-bold text-brand-charcoal">
@@ -156,7 +156,7 @@ export default function OIAPage() {
                 <p className="mt-2 text-base leading-relaxed text-text-secondary">
                   {week.description}
                 </p>
-                <p className="mt-2 font-mono text-xs text-brand-amber">
+                <p className="mt-2 font-mono text-xs text-brand-gold">
                   Deliverable: {week.deliverable}
                 </p>
               </div>
