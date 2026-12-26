@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { trackCTAClick, trackContactSubmit } from "@/lib/analytics";
 import { AMBER, MINT, pen, type Dot } from "@/lib/lights/core";
+import type { Lang } from "@/lib/i18n";
 import { whatsappHref } from "@/lib/whatsapp";
 
 const WATER_W = 1520;
@@ -76,7 +77,53 @@ function useWater() {
 
 const EMPTY = { name: "", reach: "", message: "", website: "", company_website: "" };
 
-export default function ContactForm() {
+const WORDS = {
+  en: {
+    water: "Ripples on dark water, made of small lights. Every letter you type sends out a new one",
+    heading: "Tell me what you do.",
+    lead: "And which clients you want more of.",
+    sent: "Thank you. I’ll write back to you.",
+    name: "Your name",
+    reach: "Email or phone",
+    message: "What do you do?",
+    website: "Your website, if you have one",
+    whatsapp: "Send it on WhatsApp",
+    email: "Send it as an email",
+    sending: "Sending…",
+    needMessage: "Tell me a little about what you do first.",
+    needReach: "Add an email or phone number, so I can write back.",
+    failed: "Something went wrong. Please try again.",
+    offline: "Network error. Please check your connection and try again.",
+    hi: "Hi Eitan.",
+    hiName: (name: string) => `Hi Eitan, I’m ${name}.`,
+    myWebsite: "My website:",
+    reachMe: "You can reach me on",
+  },
+  he: {
+    water: "אדוות על מים כהים, עשויות מאורות קטנים. כל אות שמקלידים שולחת עוד אחת",
+    heading: "ספרו לי מה אתם עושים.",
+    lead: "ומאיזה לקוחות אתם רוצים עוד.",
+    sent: "תודה. אחזור אליכם.",
+    name: "השם שלכם",
+    reach: "מייל או טלפון",
+    message: "מה אתם עושים?",
+    website: "האתר שלכם, אם יש",
+    whatsapp: "לשלוח בוואטסאפ",
+    email: "לשלוח במייל",
+    sending: "שולח…",
+    needMessage: "קודם ספרו לי קצת מה אתם עושים.",
+    needReach: "צריך מייל או טלפון, כדי שאוכל לחזור אליכם.",
+    failed: "משהו השתבש. נסו שוב.",
+    offline: "אין חיבור. בדקו את האינטרנט ונסו שוב.",
+    hi: "היי איתן.",
+    hiName: (name: string) => `היי איתן, השם שלי ${name}.`,
+    myWebsite: "האתר שלי:",
+    reachMe: "אפשר לחזור אליי:",
+  },
+};
+
+export default function ContactForm({ lang = "en" }: { lang?: Lang }) {
+  const words = WORDS[lang];
   const { canvasRef, drop } = useWater();
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -92,18 +139,18 @@ export default function ContactForm() {
   });
 
   const whatsappText = [
-    form.name.trim() ? `Hi Eitan, I’m ${form.name.trim()}.` : "Hi Eitan.",
+    form.name.trim() ? words.hiName(form.name.trim()) : words.hi,
     form.message.trim(),
-    form.website.trim() && `My website: ${form.website.trim()}`,
-    form.reach.trim() && `You can reach me on ${form.reach.trim()}`,
+    form.website.trim() && `${words.myWebsite} ${form.website.trim()}`,
+    form.reach.trim() && `${words.reachMe} ${form.reach.trim()}`,
   ]
     .filter(Boolean)
     .join("\n");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.message.trim()) return setHint("Tell me a little about what you do first.");
-    if (!form.reach.trim()) return setHint("Add an email or phone number, so I can write back.");
+    if (!form.message.trim()) return setHint(words.needMessage);
+    if (!form.reach.trim()) return setHint(words.needReach);
     setStatus("loading");
     setHint("");
     try {
@@ -114,7 +161,10 @@ export default function ContactForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setHint(data.error ?? "Something went wrong. Please try again.");
+        // The API answers in English. In Hebrew, a 400 that gets past the checks above
+        // means the email or phone number isn't valid.
+        if (lang === "he") setHint(res.status === 400 ? "בדקו את המייל או את הטלפון." : words.failed);
+        else setHint(data.error ?? words.failed);
         setStatus("error");
         return;
       }
@@ -122,7 +172,7 @@ export default function ContactForm() {
       if (data.counted !== false) trackContactSubmit("website");
       setStatus("success");
     } catch {
-      setHint("Network error. Please check your connection and try again.");
+      setHint(words.offline);
       setStatus("error");
     }
   };
@@ -135,20 +185,20 @@ export default function ContactForm() {
           width={WATER_W}
           height={WATER_H}
           role="img"
-          aria-label="Ripples on dark water, made of small lights. Every letter you type sends out a new one"
+          aria-label={words.water}
         />
       </div>
       <div className="talk-form">
-        <h1 className="display display-1">Tell me what you do.</h1>
-        <p className="lead">And which clients you want more of.</p>
+        <h1 className="display display-1">{words.heading}</h1>
+        <p className="lead">{words.lead}</p>
         {status === "success" ? (
           <p className="talk-sent" role="status">
-            Thank you. I’ll write back to you.
+            {words.sent}
           </p>
         ) : (
           <form onSubmit={handleSubmit} noValidate>
             {/* Spam trap: off-screen and skipped by keyboard, screen readers and autofill. */}
-            <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
               <label htmlFor="company_website">Leave this empty</label>
               <input
                 id="company_website"
@@ -164,23 +214,24 @@ export default function ContactForm() {
             </div>
             <div className="talk-pair">
               <div>
-                <label htmlFor="name">Your name</label>
+                <label htmlFor="name">{words.name}</label>
                 <input id="name" name="name" autoComplete="name" maxLength={120} {...field("name")} />
               </div>
               <div>
-                <label htmlFor="reach">Email or phone</label>
-                <input id="reach" name="reach" maxLength={254} {...field("reach")} />
+                <label htmlFor="reach">{words.reach}</label>
+                <input id="reach" name="reach" maxLength={254} dir="auto" {...field("reach")} />
               </div>
             </div>
-            <label htmlFor="message">What do you do?</label>
+            <label htmlFor="message">{words.message}</label>
             <textarea id="message" name="message" rows={4} maxLength={9000} {...field("message")} />
-            <label htmlFor="website">Your website, if you have one</label>
+            <label htmlFor="website">{words.website}</label>
             <input
               id="website"
               name="website"
               inputMode="url"
               autoComplete="url"
               maxLength={300}
+              dir="auto"
               {...field("website")}
             />
             <div className="actions">
@@ -189,12 +240,12 @@ export default function ContactForm() {
                 href={whatsappHref(whatsappText)}
                 target="_blank"
                 rel="noopener"
-                onClick={() => trackCTAClick("whatsapp", "/contact", "whatsapp")}
+                onClick={() => trackCTAClick("whatsapp", lang === "he" ? "/he/contact" : "/contact", "whatsapp")}
               >
-                Send it on WhatsApp
+                {words.whatsapp}
               </a>
               <button type="submit" className="plain" disabled={status === "loading"}>
-                {status === "loading" ? "Sending…" : "Send it as an email"}
+                {status === "loading" ? words.sending : words.email}
               </button>
             </div>
             <p className="talk-hint" role="status">

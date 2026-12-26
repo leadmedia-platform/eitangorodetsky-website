@@ -1,16 +1,32 @@
 import Link from "next/link";
 import SocialLink from "@/components/global/SocialLink";
+import type { Lang } from "@/lib/i18n";
 
-export default function Footer() {
+const WORDS = {
+  en: {
+    line: "Eitan Gorodetsky. Central Coast, Australia. Working with people anywhere.",
+    label: "Footer",
+    writing: "Writing",
+    privacy: "Privacy",
+  },
+  he: {
+    line: "איתן גורודצקי. סנטרל קוסט, אוסטרליה. אפשר לעבוד איתי מכל מקום.",
+    label: "תחתית העמוד",
+    privacy: "פרטיות (באנגלית)",
+  },
+};
+
+export default function Footer({ lang = "en" }: { lang?: Lang }) {
+  const words = WORDS[lang];
   return (
     <footer className="site-foot on-dark">
-      <span>Eitan Gorodetsky. Central Coast, Australia. Working with people anywhere.</span>
-      <nav aria-label="Footer">
-        <Link href="/writing">Writing</Link>
+      <span>{words.line}</span>
+      <nav aria-label={words.label}>
+        {"writing" in words && <Link href="/writing">{words.writing}</Link>}
         <SocialLink href="https://linkedin.com/in/socialeitan" platform="LinkedIn">
           LinkedIn
         </SocialLink>
-        <Link href="/privacy">Privacy</Link>
+        <Link href="/privacy">{words.privacy}</Link>
       </nav>
     </footer>
   );
