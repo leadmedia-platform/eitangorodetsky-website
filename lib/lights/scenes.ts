@@ -2,6 +2,7 @@ import { stamp, type Dot } from "./core";
 import { face } from "./face";
 import { arriving, crowd, globe, ripples, site, sky, team, wave } from "./shapes";
 import {
+  belt,
   book,
   calendar,
   cards,
@@ -67,6 +68,7 @@ const pictures = {
   phone: () => stamp(6400, phone),
   talk: () => stamp(6400, talk),
   key: () => stamp(6400, key),
+  belt: () => stamp(6400, belt),
 } satisfies Record<string, () => Dot[]>;
 
 export type SceneName = keyof typeof scenes;

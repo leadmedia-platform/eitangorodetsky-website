@@ -14,6 +14,7 @@
 ## Writing (essays)
 - [Writing index](https://eitangorodetsky.com/writing): What Eitan is building, and what didn’t work. Real projects, real numbers.
 - [What AI actually cites — a 3,050-answer audit](https://eitangorodetsky.com/writing/what-ai-actually-cites): Original analysis of 3,050 AI answers — two thirds cite a source, the engines (ChatGPT, Claude, Google AI Overviews) disagree on which, and citable surfaces invert by category.
+- [My AI skills have to earn their belts](https://eitangorodetsky.com/writing/ai-skills-earn-belts): A belt system that grades AI skills on live results after 28 days. First grading: 76 pieces of work, no confirmed wins.
 - [I tested whether my AI's lessons actually help. Mostly they don't.](https://eitangorodetsky.com/writing/ai-lessons-off-test): A lessons-off test on two daily Claude Code skills: 12 fixed scenarios, 72 blind-graded runs, 54/54 with lessons vs 46/54 without. Only lessons written as steps mattered; warnings for older models were dead weight.
 
 ## Thinking

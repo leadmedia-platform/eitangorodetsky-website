@@ -16,7 +16,7 @@ const GROUPS: { heading: string; slugs: string[] }[] = [
   },
   {
     heading: "What didn’t work",
-    slugs: ["built-before-paid", "ai-lessons-off-test"],
+    slugs: ["ai-skills-earn-belts", "built-before-paid", "ai-lessons-off-test"],
   },
 ];
 const FALLBACK = "For business owners";
