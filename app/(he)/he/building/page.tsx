@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
 import WebsiteCards from "@/components/site/WebsiteCards";
@@ -52,11 +51,6 @@ export default function HebrewWorkPage() {
       </section>
       <section className="band band-white">
         <WebsiteCards websites={URGENT_WEBSITES_HE} small />
-      </section>
-      <section className="band band-mint band-slim">
-        <Link href="/he/ai" className="big-link">
-          מה אני בונה עם AI
-        </Link>
       </section>
       <Ending lang="he" />
     </div>

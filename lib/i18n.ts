@@ -5,7 +5,6 @@ export const TRANSLATED_PATHS = [
   "/",
   "/building",
   "/work-with-me",
-  "/ai",
   "/about",
   "/contact",
   "/career",
