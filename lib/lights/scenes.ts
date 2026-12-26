@@ -9,11 +9,13 @@ import {
   checks,
   diver,
   door,
+  drop,
   flake,
   flame,
   glass,
   gum,
   hands,
+  house,
   key,
   loop,
   mic,
@@ -56,7 +58,7 @@ const scenes = {
   innerWorld: () => [wave(7000), stamp(7000, diver), ripples(7000), stamp(7000, tree), stamp(7000, hands)],
 } satisfies Record<string, () => Dot[][]>;
 
-/** One picture for each essay. Its name goes in the essay's front matter. */
+/** Single pictures, used by name: in an essay's front matter, a case study, or the 90 days. */
 const pictures = {
   book: () => stamp(6400, book),
   note: () => stamp(6400, note),
@@ -69,12 +71,25 @@ const pictures = {
   talk: () => stamp(6400, talk),
   key: () => stamp(6400, key),
   belt: () => stamp(6400, belt),
+  crowd: () => crowd(6400),
+  site: () => site(6400),
+  arriving: () => arriving(6400),
+  loop: () => stamp(6400, loop),
+  door: () => stamp(6400, door),
+  truck: () => stamp(6400, truck),
+  flame: () => stamp(6400, flame),
+  flake: () => stamp(6400, flake),
+  gum: () => stamp(6400, gum),
+  mic: () => stamp(6400, mic),
+  skyline: () => stamp(6400, skyline),
+  house: () => stamp(6400, house),
+  drop: () => stamp(6400, drop),
 } satisfies Record<string, () => Dot[]>;
 
 export type SceneName = keyof typeof scenes;
 export type PictureName = keyof typeof pictures;
 
-/** A page's scene by its name, or one put together from essay pictures. */
+/** A page's scene by its name, or one put together from single pictures. */
 export function buildScene(scene: SceneName | PictureName[]): Dot[][] {
   return typeof scene === "string" ? scenes[scene]() : scene.map((name) => pictures[name]());
 }

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
 import Steps from "@/components/site/Steps";
 import WhatsAppButton from "@/components/site/WhatsAppButton";
 import { ACORN_GAME } from "@/lib/clients";
+import { PROCESS } from "@/lib/process";
 import { getFAQPageSchema, getServiceSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -33,22 +35,6 @@ const people = [
     link: { href: ACORN_GAME, text: "See one we built for Acorn" },
   },
   { title: "Tracking", text: "What each lead cost, and what it was worth." },
-];
-
-const steps = [
-  {
-    title: "You talk. I listen.",
-    text: "What you do, who your best clients are, and how many leads you get today.",
-  },
-  {
-    title: "I do the research.",
-    text: "Who your competitors are, what they do, and what people search for.",
-  },
-  { title: "We build the personas.", text: "How your clients think, and what makes them get in touch." },
-  { title: "We build the website.", text: "Around the clients you want." },
-  { title: "We bring people to it.", text: "Ads, videos and content, in the places your clients are." },
-  { title: "We track it.", text: "Every lead: where it came from, and if it became a client." },
-  { title: "We keep improving it.", text: "This is a partnership." },
 ];
 
 const faqs = [
@@ -127,7 +113,12 @@ export default function ServicesPage() {
 
       <section id="how" className="band band-mint">
         <h2 className="display">How it goes</h2>
-        <Steps steps={steps} />
+        <Steps steps={Object.values(PROCESS)} />
+        <p className="after-rows">
+          <Link href="/90-days" className="big-link">
+            See it week by week
+          </Link>
+        </p>
       </section>
 
       <section className="band band-white">

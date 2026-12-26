@@ -1,6 +1,8 @@
 /** A website as a small card. */
 export interface WebsiteCard {
   name: string;
+  /** The address of its case study, under /building. */
+  slug: string;
   href: string;
   image: { src: string; width: number; height: number };
   alt: string;
@@ -19,6 +21,7 @@ export interface Website extends WebsiteCard {
 export const WEBSITES: Website[] = [
   {
     name: "Aviad Tendler",
+    slug: "aviad-tendler",
     href: "https://aviadtendler.com",
     image: { src: "/images/site/work-aviad-tendler.webp", width: 1250, height: 780 },
     alt: "Aviad Tendler’s homepage: a black and white portrait beside a large Hebrew headline",
@@ -30,6 +33,7 @@ export const WEBSITES: Website[] = [
   },
   {
     name: "Acorn",
+    slug: "acorn",
     href: "https://acornfurnitureremovals.com.au",
     image: { src: "/images/site/work-acorn.webp", width: 1250, height: 764 },
     alt: "Acorn Furniture Removals homepage",
@@ -41,6 +45,7 @@ export const WEBSITES: Website[] = [
   },
   {
     name: "Temple of the Soul",
+    slug: "temple-of-the-soul",
     href: "https://www.templeofthesoul.org",
     image: { src: "/images/site/work-temple-of-the-soul.webp", width: 1250, height: 718 },
     alt: "Temple of the Soul homepage",
@@ -52,6 +57,7 @@ export const WEBSITES: Website[] = [
   },
   {
     name: "Dry Ice Blasters",
+    slug: "dry-ice-blasters",
     href: "https://dryiceblasters.com.au",
     image: { src: "/images/site/work-dry-ice-blasters.webp", width: 1250, height: 655 },
     alt: "Dry Ice Blasters homepage",
@@ -63,6 +69,7 @@ export const WEBSITES: Website[] = [
   },
   {
     name: "Rainbow Retreat",
+    slug: "rainbow-retreat",
     href: "https://rainbowretreat.com.au",
     image: { src: "/images/site/work-rainbow-retreat.webp", width: 1250, height: 779 },
     alt: "Rainbow Retreat homepage: gum trees around a green lawn",
@@ -74,6 +81,7 @@ export const WEBSITES: Website[] = [
   },
   {
     name: "Nick Kenny",
+    slug: "nick-kenny",
     href: "https://nickdkenny.com",
     image: { src: "/images/site/work-nick-kenny.webp", width: 1250, height: 780 },
     alt: "Nick Kenny’s homepage: Nick in front of a full school hall",
@@ -89,6 +97,7 @@ export const WEBSITES: Website[] = [
 export const URGENT_WEBSITES: WebsiteCard[] = [
   {
     name: "Expert Exterminating",
+    slug: "expert-exterminating",
     href: "https://expertexterminating.com",
     image: { src: "/images/site/work-expert-exterminating.webp", width: 1250, height: 780 },
     alt: "Expert Exterminating homepage",
@@ -97,6 +106,7 @@ export const URGENT_WEBSITES: WebsiteCard[] = [
   },
   {
     name: "MoldAct",
+    slug: "moldact",
     href: "https://moldact.com",
     image: { src: "/images/site/work-moldact.webp", width: 1250, height: 780 },
     alt: "MoldAct homepage",
@@ -105,6 +115,7 @@ export const URGENT_WEBSITES: WebsiteCard[] = [
   },
   {
     name: "Flood Damage Experts",
+    slug: "flood-damage-experts",
     href: "https://flooddamageexperts.com",
     image: { src: "/images/site/work-flood-damage-experts.webp", width: 1250, height: 780 },
     alt: "Flood Damage Experts homepage",
