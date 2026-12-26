@@ -880,3 +880,33 @@ export const key: Drawing = (c) => {
   c.fillRect(1150, 1100, 130, 56);
   c.fillRect(1150, 1240, 170, 56);
 };
+
+/** A martial arts belt, tied. The bar at one end is the light. */
+export const belt: Drawing = (c) => {
+  const strip = (points: [number, number][]) => {
+    c.beginPath();
+    points.forEach(([x, y]) => c.lineTo(x, y));
+    c.closePath();
+    c.fill();
+  };
+  // Around the waist
+  c.globalAlpha = 0.6;
+  c.lineWidth = 210;
+  c.lineCap = "butt";
+  c.beginPath();
+  c.moveTo(60, 560);
+  c.quadraticCurveTo(760, 760, 1460, 560);
+  c.stroke();
+  // The two ends
+  strip([[640, 700], [820, 760], [500, 1500], [300, 1420]]);
+  c.globalAlpha = 0.85;
+  strip([[700, 760], [880, 700], [1220, 1420], [1020, 1500]]);
+  c.globalAlpha = 1;
+  // Clear a gap around the knot, then tie it
+  c.globalCompositeOperation = "destination-out";
+  strip([[570, 490], [940, 470], [970, 860], [560, 880]]);
+  c.globalCompositeOperation = "source-over";
+  strip([[606, 526], [906, 508], [934, 826], [594, 844]]);
+  c.fillStyle = AM;
+  strip([[905, 1206], [1099, 1137], [1165, 1277], [965, 1356]]);
+};
