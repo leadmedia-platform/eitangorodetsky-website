@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import Link from "next/link";
-import { getEssayBySlug, getEssaySlugs, getAllEssays } from "@/lib/essays";
+import { getEssayBySlug, getEssaySlugs, getListedEssays } from "@/lib/essays";
 import { mdxComponents } from "@/components/mdx/MDXComponents";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import ScrollDepthTracker from "@/components/global/ScrollDepthTracker";
@@ -59,10 +59,10 @@ export default async function EssayPage({ params }: EssayPageProps) {
 
   const fm = essay.frontmatter;
   const wordCount = essay.content.trim().split(/\s+/).filter(Boolean).length;
-  const allEssays = getAllEssays();
+  const allEssays = getListedEssays();
   const currentIndex = allEssays.findIndex((e) => e.slug === slug);
   const prevEssay =
-    currentIndex < allEssays.length - 1 ? allEssays[currentIndex + 1] : null;
+    currentIndex >= 0 && currentIndex < allEssays.length - 1 ? allEssays[currentIndex + 1] : null;
   const nextEssay = currentIndex > 0 ? allEssays[currentIndex - 1] : null;
   const eyebrow = [fm.pillar, fm.framework].filter(Boolean).join("  ·  ");
 

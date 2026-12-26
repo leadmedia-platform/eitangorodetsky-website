@@ -32,6 +32,11 @@ export function getAllEssays(): Essay[] {
   );
 }
 
+/** Essays shown in lists. Hidden ones still open at their own address. */
+export function getListedEssays(): Essay[] {
+  return getAllEssays().filter((essay) => !essay.frontmatter.hidden);
+}
+
 export function getEssayBySlug(slug: string): EssayWithContent | null {
   const filePath = path.join(ESSAYS_DIR, `${slug}.mdx`);
   if (!fs.existsSync(filePath)) return null;
