@@ -1399,7 +1399,7 @@ body:has(.site) .site-head {
 .leave-tabs + .leave-tabs {
   margin-top: 12px;
 }
-.coast-tables {
+.leave-tables.coast-tables {
   display: block;
   columns: 2;
   column-gap: clamp(28px, 6vw, 96px);
@@ -1921,7 +1921,7 @@ body:has(.flood.is-playing) .site-head {
 }
 
 @media (max-width: 820px) {
-  .coast-tables {
+  .leave-tables.coast-tables {
     columns: 1;
   }
   .coast-tables table {
