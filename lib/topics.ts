@@ -59,9 +59,9 @@ const TOPICS: Topic[] = [
   {
     id: "found-on-google-and-ai",
     name: "Found on Google and by AI",
-    line: "Why Google doesn’t show you, and where AI gets its answers.",
+    line: "Why Google doesn’t show you, how to get reviews, and who ChatGPT recommends.",
     picture: "glass",
-    slugs: ["not-showing-on-google", "what-ai-actually-cites", "website-sensing-loop"],
+    slugs: ["not-showing-on-google", "more-google-reviews", "chatgpt-recommend-your-business", "what-ai-actually-cites", "website-sensing-loop"],
   },
   {
     id: "ai-in-your-business",
