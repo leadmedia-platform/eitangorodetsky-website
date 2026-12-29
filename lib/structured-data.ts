@@ -337,3 +337,41 @@ export function getFrameworkSchema(opts: {
     },
   ];
 }
+
+/** A free tool that runs in the browser. */
+export function getFreeToolSchema(tool: { path: string; name: string; description: string }) {
+  const url = `${SITE_URL}${tool.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": url,
+    name: tool.name,
+    description: tool.description,
+    url,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    inLanguage: "en-AU",
+    author: { "@id": PERSON_ID },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "AUD" },
+  };
+}
+
+/** Numbers we counted ourselves, with a file anyone can download. */
+export function getDatasetSchema(data: { path: string; name: string; description: string; csv: string; datePublished: string }) {
+  const url = `${SITE_URL}${data.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": `${url}#data`,
+    name: data.name,
+    description: data.description,
+    url,
+    datePublished: data.datePublished,
+    creator: { "@id": PERSON_ID },
+    isAccessibleForFree: true,
+    license: "https://creativecommons.org/licenses/by/4.0/",
+    distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}${data.csv}` }],
+  };
+}

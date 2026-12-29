@@ -54,3 +54,8 @@ export function trackSocialClick(platform: string) {
 export function trackContactSubmit(reason: string) {
   gtag("event", "contact_submit", { reason: reason || "unspecified" });
 }
+
+/** Free tools: "start", "finish" or "share". Never what people typed. */
+export function trackTool(tool: string, step: "start" | "finish" | "share") {
+  gtag("event", `tool_${step}`, { tool });
+}

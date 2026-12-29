@@ -28,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // What I build with AI
     { url: `${SITE_URL}/ai`,                          changeFrequency: "monthly", priority: 0.8 },
 
+    // Free tools and the study behind them
+    { url: `${SITE_URL}/free-tools`,                  changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/free-tools/phone-is-ringing`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/free-tools/swap-test`,        changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/why-clients-leave`,           changeFrequency: "monthly", priority: 0.9 },
+
     // Thinking section
     { url: `${SITE_URL}/thinking`,                    changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/thinking/oia`,                changeFrequency: "monthly", priority: 0.7 },

@@ -7,6 +7,7 @@ const WORDS = {
     line: "Eitan Gorodetsky. Central Coast, Australia. Working with people anywhere.",
     label: "Footer",
     writing: "Writing",
+    tools: "Free tools",
     privacy: "Privacy",
   },
   he: {
@@ -23,6 +24,7 @@ export default function Footer({ lang = "en" }: { lang?: Lang }) {
       <span>{words.line}</span>
       <nav aria-label={words.label}>
         {"writing" in words && <Link href="/writing">{words.writing}</Link>}
+        {"tools" in words && <Link href="/free-tools">{words.tools}</Link>}
         <SocialLink href="https://linkedin.com/in/socialeitan" platform="LinkedIn">
           LinkedIn
         </SocialLink>

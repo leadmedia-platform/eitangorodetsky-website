@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Ending from "@/components/site/Ending";
+
+export const metadata: Metadata = {
+  title: "Free tools for small businesses",
+  description: "A game about your phone, a test for your website’s words, and what makes clients leave. Free, with nothing to sign up for.",
+  alternates: { canonical: "/free-tools" },
+  openGraph: { title: "Free tools for small businesses", url: "/free-tools", type: "website" },
+};
+
+const TOOLS = [
+  {
+    href: "/free-tools/phone-is-ringing",
+    title: "The phone is ringing",
+    line: "Five people call. Choose what you say, then hear what they were thinking. Three minutes.",
+  },
+  {
+    href: "/free-tools/swap-test",
+    title: "The swap test",
+    line: "Paste the words from your website, and see which ones could be on anyone’s. Two minutes.",
+  },
+  {
+    href: "/why-clients-leave",
+    title: "Why clients leave",
+    line: "Guess what people complain about most, then see what 256 of them said. Two minutes.",
+  },
+];
+
+export default function FreeToolsPage() {
+  return (
+    <div className="site">
+      <section className="opening on-dark">
+        <h1 className="display display-1">Try these first.</h1>
+        <p className="lead">They’re free, and you don’t need to leave your email.</p>
+      </section>
+      <section className="band band-white">
+        <div className="rows">
+          {TOOLS.map((tool) => (
+            <Link key={tool.href} href={tool.href}>
+              <h2 className="tools-name">{tool.title}</h2>
+              <small>{tool.line}</small>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <Ending />
+    </div>
+  );
+}
