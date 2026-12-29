@@ -73,6 +73,7 @@ const pictures = {
   calendar: () => stamp(6400, calendar),
   phone: () => stamp(6400, phone),
   talk: () => stamp(6400, talk),
+  pin: () => stamp(6400, pin),
   key: () => stamp(6400, key),
   belt: () => stamp(6400, belt),
   crowd: () => crowd(6400),

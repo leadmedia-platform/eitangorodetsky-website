@@ -30,6 +30,7 @@ const TOPICS: Topic[] = [
       "website-nobody-calls",
       "what-a-website-costs",
       "write-about-yourself",
+      "brand-book",
       "ashamed-to-call",
       "could-be-any-hotel",
     ],
@@ -51,16 +52,16 @@ const TOPICS: Topic[] = [
   {
     id: "your-agency",
     name: "You and your agency",
-    line: "What to ask them, and what to check before you leave.",
+    line: "How to choose one, what to ask, and what to check before you leave.",
     picture: "key",
-    slugs: ["one-number-to-ask-your-agency", "leave-your-agency"],
+    slugs: ["choose-an-agency", "one-number-to-ask-your-agency", "leave-your-agency"],
   },
   {
     id: "found-on-google-and-ai",
     name: "Found on Google and by AI",
-    line: "Where AI gets its answers, and how I know what to fix on a website.",
+    line: "Why Google doesn’t show you, and where AI gets its answers.",
     picture: "glass",
-    slugs: ["what-ai-actually-cites", "website-sensing-loop"],
+    slugs: ["not-showing-on-google", "what-ai-actually-cites", "website-sensing-loop"],
   },
   {
     id: "ai-in-your-business",

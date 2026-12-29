@@ -5,7 +5,7 @@ import Ending from "@/components/site/Ending";
 import { getTopics, topicPath } from "@/lib/topics";
 
 /** A topic shows this many articles here. The rest are on its own page. */
-const SHOWN = 5;
+const SHOWN = 6;
 
 export const metadata: Metadata = {
   title: "Writing",
