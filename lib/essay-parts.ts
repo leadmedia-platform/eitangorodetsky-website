@@ -5,6 +5,15 @@ export interface EssayPart {
   picture: boolean;
 }
 
+/** The address of a heading inside its page, such as #how-much-does-it-cost. */
+export function headingId(heading: string): string {
+  return heading
+    .toLowerCase()
+    .replace(/[’']/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 /** Splits an essay at its "## " headings and at pictures standing on their own line. */
 export function splitEssay(content: string): EssayPart[] {
   const parts: EssayPart[] = [];

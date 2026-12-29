@@ -7,13 +7,15 @@ export default function Questions({
   items,
   heading = "Good questions",
   className,
+  id,
 }: {
   items: Question[];
   heading?: string;
   className: string;
+  id?: string;
 }) {
   return (
-    <section className={className}>
+    <section id={id} className={className}>
       <SchemaOrg data={getFAQPageSchema(items)} />
       <h2 className="display">{heading}</h2>
       <div className="questions">

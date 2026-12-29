@@ -12,7 +12,7 @@ import Ending from "@/components/site/Ending";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import ScrollDepthTracker from "@/components/global/ScrollDepthTracker";
 import { getEssayArticleSchema, getBreadcrumbSchema } from "@/lib/structured-data";
-import { splitEssay } from "@/lib/essay-parts";
+import { headingId, splitEssay } from "@/lib/essay-parts";
 import { getTopics, topicPath } from "@/lib/topics";
 import { SITE_URL } from "@/lib/constants";
 
@@ -73,7 +73,8 @@ export default async function EssayPage({ params }: EssayPageProps) {
   const wordCount = essay.content.trim().split(/\s+/).filter(Boolean).length;
   const allEssays = getListedEssays();
   // Hidden essays have no topic.
-  const topic = getTopics().find((t) => t.essays.some((e) => e.slug === slug));
+  const topics = getTopics();
+  const topic = topics.find((t) => t.essays.some((e) => e.slug === slug));
   // Always three: the hand-picked ones first, then the same topic, then newest.
   const picked = allEssays.filter((e) => fm.related?.includes(e.slug));
   const others = allEssays.filter((e) => e.slug !== slug && !picked.includes(e));
@@ -82,6 +83,10 @@ export default async function EssayPage({ params }: EssayPageProps) {
     ...others.filter((e) => topic?.slugs.includes(e.slug)),
     ...others.filter((e) => !topic?.slugs.includes(e.slug)),
   ].slice(0, Math.max(3, picked.length));
+
+  const showQuestions = !fm.hidden && !!fm.faqs?.length;
+  const contents = parts.flatMap(({ heading }) => (heading ? [{ id: headingId(heading), name: heading }] : []));
+  if (showQuestions) contents.push({ id: "good-questions", name: "Good questions" });
 
   // The words sit on white and mint in turn. Pictures get a dark band of their own.
   let turn = 0;
@@ -120,7 +125,11 @@ export default async function EssayPage({ params }: EssayPageProps) {
               {part.content}
             </div>
           ) : (
-            <section key={i} className={`${band()} essay-part`}>
+            <section
+              key={i}
+              id={part.heading ? headingId(part.heading) : undefined}
+              className={`${band()} essay-part`}
+            >
               {part.heading ? (
                 <h2 className="display">{part.heading}</h2>
               ) : (
@@ -140,11 +149,25 @@ export default async function EssayPage({ params }: EssayPageProps) {
                   )}
                 </div>
               )}
-              <div className="essay-words">{part.content}</div>
+              <div className="essay-words">
+                {part.content}
+                {i === 0 && !fm.hidden && contents.length > 3 && (
+                  <nav className="essay-contents" aria-labelledby="contents">
+                    <h2 id="contents">In this article</h2>
+                    <ol>
+                      {contents.map(({ id, name }) => (
+                        <li key={id}>
+                          <a href={`#${id}`}>{name}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                )}
+              </div>
             </section>
           )
         )}
-        {!fm.hidden && fm.faqs && fm.faqs.length > 0 && <Questions items={fm.faqs} className={band()} />}
+        {showQuestions && <Questions id="good-questions" items={fm.faqs!} className={band()} />}
         {!fm.hidden && fm.sources && fm.sources.length > 0 && <Sources items={fm.sources} className={band()} />}
       </article>
       <nav className={band()} aria-labelledby="more-articles">
@@ -155,9 +178,13 @@ export default async function EssayPage({ params }: EssayPageProps) {
           {relatedEssays.map((e) => (
             <Link key={e.slug} href={`/writing/${e.slug}`}>
               <h3>{e.frontmatter.title}</h3>
+              <small>{topics.find((t) => t.slugs.includes(e.slug))?.name}</small>
             </Link>
           ))}
         </div>
+        <p className="after-rows">
+          <Link href="/writing">See all the articles by topic</Link>
+        </p>
       </nav>
       <Ending />
     </div>

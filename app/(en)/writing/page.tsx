@@ -5,7 +5,7 @@ import Ending from "@/components/site/Ending";
 import { getTopics, topicPath } from "@/lib/topics";
 
 /** A topic shows this many articles here. The rest are on its own page. */
-const SHOWN = 4;
+const SHOWN = 5;
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -26,9 +26,18 @@ export default function WritingPage() {
           <div className="step">
             <h1 className="display display-1">What I’m building, and what I learned.</h1>
             <p>Real projects, real numbers. Some of it didn’t work.</p>
+            <nav aria-label="Topics">
+              <ul className="step-list step-jump">
+                {topics.map((topic) => (
+                  <li key={topic.id}>
+                    <a href={`#${topic.id}`}>{topic.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
           {topics.map((topic) => (
-            <div key={topic.id} className="step">
+            <div key={topic.id} id={topic.id} className="step">
               <h2 className="display essay-title">
                 <Link href={topicPath(topic)}>{topic.name}</Link>
               </h2>

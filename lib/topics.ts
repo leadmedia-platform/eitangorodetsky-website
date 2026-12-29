@@ -26,7 +26,13 @@ const TOPICS: Topic[] = [
     name: "Your website and your words",
     line: "Why people look and don’t call, and what to say about yourself.",
     picture: "phone",
-    slugs: ["website-nobody-calls", "write-about-yourself", "ashamed-to-call", "could-be-any-hotel", "what-a-website-costs"],
+    slugs: [
+      "website-nobody-calls",
+      "what-a-website-costs",
+      "write-about-yourself",
+      "ashamed-to-call",
+      "could-be-any-hotel",
+    ],
   },
   {
     id: "clients-you-want",
@@ -37,17 +43,10 @@ const TOPICS: Topic[] = [
   },
   {
     id: "ads-and-leads",
-    name: "Ads and leads",
-    line: "What they cost, and when they’re worth it.",
-    picture: "tags",
-    slugs: ["cheap-leads"],
-  },
-  {
-    id: "what-a-client-costs",
-    name: "What a client costs",
-    line: "How to work out what you really pay for each one.",
+    name: "Ads, leads and what they cost",
+    line: "What a lead is worth, and what you really pay for each client.",
     picture: "coins",
-    slugs: ["what-a-client-costs"],
+    slugs: ["what-a-client-costs", "cheap-leads"],
   },
   {
     id: "your-agency",

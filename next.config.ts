@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
       { source: "/tools", destination: "/thinking/ai", permanent: true },
       { source: "/services", destination: "/work-with-me", permanent: true },
       { source: "/services/:path*", destination: "/work-with-me", permanent: true },
+      { source: "/writing/topic/what-a-client-costs", destination: "/writing/topic/ads-and-leads", permanent: true },
       // Short addresses for social posts: clean to read, tagged behind the scenes.
       // Temporary (307) so the tag can change later. One per post.
       { source: "/go/sensing", destination: "/writing/website-sensing-loop?utm_source=linkedin&utm_medium=social&utm_content=li-sensing", permanent: false },
