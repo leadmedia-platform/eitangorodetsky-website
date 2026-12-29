@@ -147,6 +147,16 @@ export default function ContactForm({ lang = "en" }: { lang?: Lang }) {
     .filter(Boolean)
     .join("\n");
 
+  // The typed words never go in the link itself: Clarity and Google Analytics read link addresses.
+  const openWhatsapp = (e: React.MouseEvent) => {
+    e.preventDefault();
+    trackCTAClick("whatsapp", lang === "he" ? "/he/contact" : "/contact", "whatsapp");
+    const url = whatsappHref(whatsappText);
+    const opened = window.open(url, "_blank");
+    if (opened) opened.opener = null;
+    else window.location.href = url; // In-app browsers can refuse a new tab.
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.message.trim()) return setHint(words.needMessage);
@@ -237,10 +247,10 @@ export default function ContactForm({ lang = "en" }: { lang?: Lang }) {
             <div className="actions">
               <a
                 className="btn"
-                href={whatsappHref(whatsappText)}
+                href={whatsappHref(words.hi)}
                 target="_blank"
                 rel="noopener"
-                onClick={() => trackCTAClick("whatsapp", lang === "he" ? "/he/contact" : "/contact", "whatsapp")}
+                onClick={openWhatsapp}
               >
                 {words.whatsapp}
               </a>
