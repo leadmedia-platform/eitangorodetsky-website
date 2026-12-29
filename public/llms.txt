@@ -13,9 +13,20 @@
 
 ## Writing (essays)
 - [Writing index](https://eitangorodetsky.com/writing): What Eitan is building, and what didn’t work. Real projects, real numbers.
-- [What AI actually cites — a 3,050-answer audit](https://eitangorodetsky.com/writing/what-ai-actually-cites): Original analysis of 3,050 AI answers — two thirds cite a source, the engines (ChatGPT, Claude, Google AI Overviews) disagree on which, and citable surfaces invert by category.
-- [My AI skills have to earn their belts](https://eitangorodetsky.com/writing/ai-skills-earn-belts): A belt system that grades AI skills on live results after 28 days. First grading: 76 pieces of work, no confirmed wins.
-- [I tested whether my AI's lessons actually help. Mostly they don't.](https://eitangorodetsky.com/writing/ai-lessons-off-test): A lessons-off test on two daily Claude Code skills: 12 fixed scenarios, 72 blind-graded runs, 54/54 with lessons vs 46/54 without. Only lessons written as steps mattered; warnings for older models were dead weight.
+- [You paid for a website and nobody calls. What now?](https://eitangorodetsky.com/writing/website-nobody-calls): No calls from your website? Nobody visits, the wrong people visit, it doesn’t say what you do, or nobody answers. How to find out which one it is.
+- [How to write about yourself without sounding fake](https://eitangorodetsky.com/writing/write-about-yourself): Record yourself answering seven questions out loud, then keep your own sentences. What to put on an About page, in what order, with before and after examples.
+- [Your clients are ashamed to call. What should your website say?](https://eitangorodetsky.com/writing/ashamed-to-call): People wait years before they ask for help. What to write on your website for addiction, therapy, debt or divorce, what to leave out, and the rules for ads.
+- [Your place is special. Your website could be any hotel.](https://eitangorodetsky.com/writing/could-be-any-hotel): How to write a website for a small hotel or retreat so people feel the place and book with you, not through a booking site that takes 12% to 25%.
+- [Cheap leads can cost you more](https://eitangorodetsky.com/writing/cheap-leads): What a lead costs in 2026 by industry, how to work out the most you can pay for one, and why a $60 lead can be cheaper than a $20 lead.
+- [What does each client really cost you?](https://eitangorodetsky.com/writing/what-a-client-costs): Divide what you spent on marketing by the new clients you won. The full sum on one page, what most people forget to count, and how much is too much.
+- [The one number to ask your agency for](https://eitangorodetsky.com/writing/one-number-to-ask-your-agency): Ask your agency how many booked appointments they brought you. What the report’s words mean, what to send them, and what Google says they must show.
+- [Want to leave your agency? Check what you own first](https://eitangorodetsky.com/writing/leave-your-agency): Check seven things before you leave your marketing agency: domain, website, Google profile, ads, Analytics, phone number and content. How to get each one.
+- [Where does AI get its answers? I checked 3,050 of them.](https://eitangorodetsky.com/writing/what-ai-actually-cites): I checked 3,050 answers from ChatGPT, Claude and Google. Which websites they use, how each one is different, and what a local business can do.
+- [I look after 132 websites. This is how I know what to fix.](https://eitangorodetsky.com/writing/website-sensing-loop): How I check 132 websites every night, choose what to fix and see if it worked. The real numbers, with 3 clear wins out of 40.
+- [I built an AI copy of myself. It only knew how to say yes.](https://eitangorodetsky.com/writing/ai-copy-of-myself): I built an AI that decides like me. It was right 34 times out of 38, and so is a note that says yes. How it works and how to test yours.
+- [I built 46 websites before I had a way to get paid](https://eitangorodetsky.com/writing/built-before-paid): 46 websites, 5,325 pages, 661 clicks and no income recorded. What it cost, the four mistakes, and the five questions I now ask before I build anything.
+- [I tested what my AI had learned. Most of it didn’t help.](https://eitangorodetsky.com/writing/ai-lessons-off-test): I switched off my AI’s saved lessons and gave it the same 12 jobs. What helped, what did nothing, and how to write better instructions for AI.
+- [My AI skills have to earn their belts](https://eitangorodetsky.com/writing/ai-skills-earn-belts): A belt system for AI skills: they move up only when a real number moves. The rules, the belts and the first grading of 76 pieces of work.
 
 ## Thinking
 - [Thinking](https://eitangorodetsky.com/thinking): Frameworks and methodology.

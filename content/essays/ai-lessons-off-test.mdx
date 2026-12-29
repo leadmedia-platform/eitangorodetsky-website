@@ -2,46 +2,99 @@
 title: "I tested what my AI had learned. Most of it didn’t help."
 dek: "Tell it what to do. Telling it to be careful doesn’t change much."
 date: "2026-12-15"
-dateModified: "2026-12-27"
-readTime: "1 min"
+dateModified: "2026-12-29"
+readTime: "3 min"
 picture: checks
-excerpt: "I switched off the lessons my AI had saved for months and gave it the same 12 jobs. What still worked, and how to give AI better instructions."
+excerpt: "I switched off my AI’s saved lessons and gave it the same 12 jobs. What helped, what did nothing, and how to write better instructions for AI."
+keywords: ["how to write better AI instructions", "how to give ChatGPT instructions", "AI custom instructions", "AI agent lessons test"]
+related: ["ai-skills-earn-belts", "ai-copy-of-myself"]
+faqs:
+  - question: "How do I write good instructions for AI?"
+    answer: "Say what to do, in steps, and say why. Give one example of a good result. Then try the same job with and without the instruction. If nothing changes, delete it."
+  - question: "Why does AI ignore my instructions?"
+    answer: "Often because they’re too long, or because they only say what not to do. “Don’t be boring” leaves it to guess. “Write three short sentences and start with the price” doesn’t."
+  - question: "How many times should I test it?"
+    answer: "At least three for each job. AI doesn’t give the same answer twice, so one good answer can be luck."
+  - question: "Do I need to change my instructions when a new AI model comes out?"
+    answer: "Test them again. Some of my lessons were written for an older model that needed them. The new one already did it without being told."
+sources:
+  - name: "My own test, December 2026: 2 AI helpers, 12 jobs, 3 runs each, with and without the lessons. 72 runs, scored by another AI that didn’t know which was which"
+    date: "2026-12-15"
+  - name: "Anthropic, Prompting best practices for Claude"
+    url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct"
 author: "Eitan Gorodetsky"
 ---
 
+I switched off the lessons my AI had saved for months and gave it the same 12 jobs. It passed 54 checks out of 54 with the lessons and 46 out of 54 without them. All of the difference came from two lessons, and both told it exactly what to do. The ones that said “be careful” changed nothing I could measure.
 
-Every time my AI makes a mistake, it writes down a lesson. After a few months I had 428 of them.
+## Why did I test it?
 
-Then a reader asked me a good question. Did you try to switch them off?
+Every time my AI makes a mistake, it writes down a lesson. After a few months I had 428 of them. I was proud of that number.
+
+Then a reader asked me a good question. 428 lessons show that the instructions changed. Do they show that the AI got better? Did you try to switch them off?
 
 I didn’t. So I did.
 
-## The test
+## How did the test work?
 
-I took two AI helpers that I use every day, and gave them the same 12 jobs. Once with the lessons, and once without. Each job ran three times, because AI doesn’t give you the same answer twice.
+I took two AI helpers that I use every day. One starts my working day and tells me what needs attention. The other ends it, and writes down what’s still open.
 
-- With the lessons: 54 out of 54.
-- Without them: 46 out of 54.
+- **The jobs.** 12 of them. Ten came from real mistakes, and two were just the basic work.
+- **Two versions.** One with all the lessons, and the first one I ever wrote, with none.
+- **Three times each.** AI doesn’t give you the same answer twice.
+- **The score.** Another AI checked every answer, and it didn’t know which version wrote it. Before that I gave it answers I already knew, to see that it scores them right.
 
-So they helped. But only in 2 of the 12 jobs. In the other 10, it did just as well without them.
+## What happened?
 
-## What worked
+| | Checks passed |
+| --- | --- |
+| With the lessons | 54 out of 54 |
+| Without them | 46 out of 54 |
 
-The two lessons that helped told the AI what to do. “Put the urgent things first.” “Write down everything that isn’t finished.”
+So they helped. But only in 2 of the 12 jobs:
 
-Most of the others told it to be careful. The AI was already careful.
+| The job | With | Without |
+| --- | --- | --- |
+| Write down work that was built and never went live | 6 out of 6 | 0 out of 6 |
+| Put an urgent problem at the top of the list | 3 out of 3 | 1 out of 3 |
+| The other 10 jobs | The same | The same |
 
-It’s the same with people. Give someone new a checklist, and they work differently. Tell them “be careful with the invoices”, and nothing changes.
+In the other ten it did just as well without them. It already checked its work. It already refused to close important things alone. I “taught” it things that it was already doing.
+
+## What’s the difference between a good lesson and a bad one?
+
+The two that helped are steps. Most of the others were warnings.
+
+| A warning | A step |
+| --- | --- |
+| Be careful with the invoices | Add up the lines, compare with the total, and tell me if they’re different |
+| Don’t forget urgent things | Put anything urgent in the first line |
+| Don’t be too formal | Write like a text message to a client you know |
+| Make sure it’s correct | Next to every number, write where it came from |
+
+It’s the same with people. Give someone new a checklist, and they work differently. Tell them “be careful with the invoices”, and nothing changes, because they were already trying.
+
+Anthropic, the company that makes Claude, [says something similar](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct). Tell the AI what to do instead of what not to do, use numbered steps when the order matters, and explain why you’re asking.
+
+## What did I change?
+
+1. **Every new lesson has to be a step.** If it doesn’t change what the AI does, I don’t save it.
+2. **I delete lessons that do nothing.** I kept two about safety. They’re short, and one mistake there would cost a lot.
+3. **I test again when there’s a new model.** What helped last month may not matter next month.
 
 ## Try it with your AI
 
-1. Look at the instructions you give it.
-2. Find every “be careful” and “don’t forget”.
-3. Change it to a step: what to do, and when.
-4. If it doesn’t change anything, delete it.
+This takes about half an hour:
 
-<Note>
+1. Open the instructions you give it. In ChatGPT they’re in the settings.
+2. Find every “be careful”, “don’t forget” and “make sure”.
+3. Change each one to a step: what to do, and when.
+4. Take one real job. An email to a client, or a quote.
+5. Run it three times with the instructions, and three times without.
+6. Put the answers next to each other. If you can’t see a difference, delete the instruction.
 
-This was a small test. It covered about 10 of the 428 lessons, and another AI gave the scores.
+## What this test doesn’t show
 
-</Note>
+It was small. It covered about 10 of the 428 lessons, with two helpers, and an AI gave the scores. I also didn’t test the lessons that are facts, like where a file is. The AI can’t guess those, so I’m sure they still help.
+
+So now I don’t ask how many lessons I have. I ask which ones I’d miss. And the next question is if the work brings a result after it’s live. For that I built [a belt system](/writing/ai-skills-earn-belts).

@@ -2,46 +2,118 @@
 title: "I look after 132 websites. This is how I know what to fix."
 dek: "A small program checks them every night. Finding problems is the easy part."
 date: "2026-12-16"
-dateModified: "2026-12-27"
-readTime: "2 min"
+dateModified: "2026-12-29"
+readTime: "4 min"
 picture: sky
-excerpt: "How I check 132 websites every night, choose what to fix, and see if the fix worked. With the real numbers, also the ones that don’t look good."
+excerpt: "How I check 132 websites every night, choose what to fix and see if it worked. The real numbers, with 3 clear wins out of 40."
+framework: "The sensing loop"
+keywords: ["how to know if website changes worked", "website monitoring", "what to fix on my website first", "SEO automation"]
+related: ["what-ai-actually-cites", "ai-skills-earn-belts", "website-nobody-calls"]
+faqs:
+  - question: "What should I check on my website every week?"
+    answer: "Four things: how many people came, what they searched for on Google, how many contacted you, and if the website and the form still work. Compare it with the week before and write down only what changed."
+  - question: "How long does it take to see if a change on a website worked?"
+    answer: "I look after 7, 14 and 28 days, and decide only at 28. Compare the page with the rest of the website, because if everything went up, your change isn’t the reason."
+  - question: "Can I use this on my own website?"
+    answer: "The part that reads the numbers is free, and it’s called site-sense. It runs on sample data with no login, and it can read your own Google Analytics and Search Console. The other parts aren’t included."
+  - question: "Is my page in Google if I can’t find it?"
+    answer: "Ask Google directly. In Search Console there’s a URL Inspection tool that tells you if it knows the page and if it kept it. A page can be in Google and never be shown to anyone."
+sources:
+  - name: "My own records: the list from 15 December 2026, and the results of the 28 days before it"
+    date: "2026-12"
+  - name: "site-sense, the free program that reads the numbers"
+    url: "https://github.com/eitangorodetsky/site-sense"
+    date: "2026-12"
 author: "Eitan Gorodetsky"
 ---
 
+I let a small program read the numbers of every website each night and write me a short list of what changed. I fix the few things that could bring the most visitors, and I check each fix again after 28 days. In 28 days we put 17 fixes live. Of 40 that were old enough to check, 3 were clear wins.
 
-Nobody can open 132 dashboards before breakfast. So I built a program that reads them for me.
+## What does it check every night?
 
-Every night it checks who came, what people searched for on Google, who came from ChatGPT and other AI, and if the website loads. In the morning I get a list of what changed.
+Nobody can open 132 dashboards before breakfast. So the program does it for me. For every website it looks at four things:
 
-One morning in December the list had 167 things on it.
+1. **Visits.** Who came, to which page, and from where.
+2. **Google searches.** What people typed, and which page they saw.
+3. **Visits from AI.** People who came from ChatGPT, Claude and others.
+4. **The website itself.** Does it load, and which pages does it say it has?
+
+Then it compares this week with last week and writes one line for each thing that changed. One morning in December there were 167 lines.
+
+| What the list said | How many |
+| --- | --- |
+| Something may be broken | 72 |
+| A page doesn’t really answer what people searched for | 28 |
+| A page gets visits and earns nothing | 18 |
+| A page is almost at the top of Google | 15 |
+| Outreach and leads | 15 |
+| Going up, or going down | 13 |
+| Visits from AI started or stopped | 6 |
+
+Most of the “broken” ones were the same problem on 53 websites: Google didn’t keep most of the pages. I asked Google about 2,411 pages, one by one, and it had 427 of them. That’s 18%. They were websites with many similar pages, and Google didn’t think that they were worth keeping.
 
 <CheckLoop />
 
 ## You can’t fix 167 things
 
-I can work on maybe three a day. So the program puts the list in order, and I start at the top.
+I can work on maybe three a day. So the program puts the list in order, by how many visits each one could bring, and I start at the top.
 
 On my own websites, the AI can prepare a fix and it can go live after a check. On a client’s website it only reads and reports. Nothing changes there until a person says yes.
 
+This is where most of the work stops:
+
+| In 28 days | How many |
+| --- | --- |
+| Things we gave the AI to fix | 283 |
+| It worked on | 190 |
+| Came back ready | 31 |
+| Went live | 17 |
+
+Sometimes the AI looked and said that nothing was wrong. That’s a good answer. But most people only show you the first number.
+
 ## Did the fix work?
 
-This is the question most people skip. We go back after 7, 14 and 28 days and look at the numbers again.
+This is the question most people skip. We go back after 7, 14 and 28 days and look at the numbers again. And we compare the page with the rest of the same website. If the whole website went up, the page doesn’t get the credit.
 
-In 28 days, 17 fixes went live. 40 fixes were old enough to check, and 3 were clear wins.
+40 fixes were old enough to check. 3 were clear wins. That’s 7 or 8 out of 100.
 
 That’s not a lot. A lot of the fixes were on pages that nobody visits, and fixing a page nobody visits doesn’t bring you clients. So now I want fewer fixes, bigger ones, on pages that already have visitors.
+
+## One example, from start to finish
+
+I tried it on this website. The program said that most of my pages weren’t on Google: out of 33 pages, only 5 showed up in a search in two weeks.
+
+That sounds terrible. So I asked Google about each page.
+
+| What Google said | Pages |
+| --- | --- |
+| It has the page | 25 |
+| It read the page and didn’t keep it | 2 |
+| It found the page and didn’t read it yet | 2 |
+| It doesn’t know the page | 4 |
+
+So 8 pages were missing, not 28. The program was right that something was wrong, and wrong about how much.
+
+It also showed me another problem. 20 of my pages are in Google, and in two weeks nobody saw them. That isn’t something you fix with code. Those pages need to answer something that people really ask.
 
 ## Check your numbers too
 
 When I tried the program on my own website, it told me I had 118 visits in a week. The real number was 90. It counted some people more than once. I only found it because I checked it against another count.
 
-So if someone sends you a report every month, ask them two things:
+A number can look exact and still be wrong. So check it once against something you already know, like the calls in your phone.
 
-1. What did you change?
-2. Did it bring me more clients?
+## How to do this with one website
 
-If they can’t answer, the report doesn’t help you.
+You don’t need a program. You need 20 minutes a week:
+
+1. Open Search Console and look at the last 28 days against the 28 days before.
+2. Write down three things that changed. Not ten.
+3. Choose one page that people already visit, and make it better.
+4. Write the date, what you changed, and what you want to happen.
+5. After 28 days, look again. Did it move more than the rest of the website?
+6. Fill in your own contact form. Did the message arrive?
+
+And if someone sends you a report every month, ask them two things: what did you change, and did it bring me more clients? If they can’t answer, [ask for this one number](/writing/one-number-to-ask-your-agency).
 
 <Note>
 
