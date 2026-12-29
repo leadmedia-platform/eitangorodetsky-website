@@ -60,6 +60,21 @@ const PAST_JOBS: { role: string; from: string; to: string; company: { name: stri
 /** Interviews and news about Eitan. Each one was opened and names Eitan with the right job. */
 const PRESS: { type: string; name: string; publisher: string; date?: string; url: string }[] = [
   {
+    type: "PodcastEpisode",
+    name: "The ugly truth about iGaming SEO, PPC and marketing",
+    publisher: "iGaming Daily",
+    date: "2024-06-05",
+    url: "https://igamingdaily.transistor.fm/episodes/ep-276-the-ugly-truth-about-igaming-seo-ppc-and-marketing",
+  },
+  {
+    // A panel on YouTube. Not a VideoObject: Google wants a thumbnail for those, and it isn't our video.
+    type: "CreativeWork",
+    name: "How to create a sustainable SEO strategy in the ever-changing iGaming environment",
+    publisher: "NEXT",
+    date: "2022-10-25",
+    url: "https://www.youtube.com/watch?v=dn0PIXaumX8",
+  },
+  {
     type: "NewsArticle",
     name: "Eitan Gorodetsky appointed chief product officer at Speed Media Group",
     publisher: "iGaming Capital",
@@ -86,6 +101,13 @@ const PRESS: { type: string; name: string; publisher: string; date?: string; url
     publisher: "iGaming Capital",
     date: "2021-07-16",
     url: "https://igamingcapital.mt/is-traditional-seo-marketing-becoming-redundant-experts-weigh-in/",
+  },
+  {
+    type: "NewsArticle",
+    name: '"Building a product is like building a house" – Why ‘old school’ SEO still has its place alongside influencer marketing',
+    publisher: "SBC News",
+    date: "2021-07-16",
+    url: "https://sbcnews.co.uk/europe/2021/07/16/building-a-house-old-school-seo-still-has-place-influencer-marketing/",
   },
   {
     type: "Article",
