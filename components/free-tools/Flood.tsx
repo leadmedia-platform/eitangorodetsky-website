@@ -154,7 +154,7 @@ export default function Flood() {
             {over === "won" ? `You got Dave in ${clock(t)}.` : "The water won."}
           </h2>
           <p className="lead">
-            {over === "won" ? `And you were standing in ${d.words.replace("over my", "over your").replace("to my", "to your")}. ` : "You looked for two minutes. How long would you stay in real life? "}
+            {over === "won" ? `And you were standing ${d.words === "a wet floor" ? "on" : "in"} ${d.words.replace("over my", "over your").replace("to my", "to your")}. ` : "You looked for two minutes. How long would you stay in real life? "}
             {over === "won" && beat ? (t < beat ? `Your friend needed ${say(beat - t)} more.` : t > beat ? `Your friend was ${say(t - beat)} faster.` : "Exactly like your friend.") : ""}
           </p>
           <div className="actions">
