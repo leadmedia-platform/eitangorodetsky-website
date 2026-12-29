@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
-import SchemaOrg from "@/components/global/SchemaOrg";
-import { getBreadcrumbSchema } from "@/lib/structured-data";
+import PageSchema from "@/components/global/PageSchema";
 import { getTopics, topicPath } from "@/lib/topics";
 import { SITE_URL } from "@/lib/constants";
 
@@ -41,12 +40,15 @@ export default async function TopicPage({ params }: TopicPageProps) {
 
   return (
     <div className="site">
-      <SchemaOrg
-        data={getBreadcrumbSchema([
-          { name: "Home", url: SITE_URL },
-          { name: "Writing", url: `${SITE_URL}/writing` },
-          { name: topic.name, url: `${SITE_URL}${topicPath(topic)}` },
-        ])}
+      <PageSchema
+        path={topicPath(topic)}
+        metadata={{ title: topic.name, description: topic.line }}
+        type="CollectionPage"
+        parents={[{ name: "Writing", path: "/writing" }]}
+        items={topic.essays.map(({ slug, frontmatter }) => ({
+          name: frontmatter.title,
+          url: `${SITE_URL}/writing/${slug}`,
+        }))}
       />
       <header className="on-dark">
         <Stage scene={[topic.picture]} label="A picture made of small lights">

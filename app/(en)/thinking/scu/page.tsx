@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import { getFrameworkSchema } from "@/lib/structured-data";
 
@@ -43,6 +44,7 @@ const steps = [
 export default function SCUPage() {
   return (
     <div className="pt-20">
+      <PageSchema path="/thinking/scu" parents={[{ name: "Thinking", path: "/thinking" }]} metadata={metadata} />
       {getFrameworkSchema({
         name: "The SCU Framework",
         description:

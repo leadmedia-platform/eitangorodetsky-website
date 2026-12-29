@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
+import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/thinking" },
@@ -35,6 +37,7 @@ const cards = [
 export default function ThinkingPage() {
   return (
     <div className="pt-20">
+      <PageSchema path="/thinking" type="CollectionPage" items={cards.map((card) => ({ name: card.title, url: `${SITE_URL}${card.href}` }))} metadata={metadata} />
       {/* Hero */}
       <section
         className="py-24 md:py-32"

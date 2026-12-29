@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageSchema from "@/components/global/PageSchema";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
@@ -77,14 +78,15 @@ const faqs = [
 export default function HebrewServicesPage() {
   return (
     <div className="site">
-      <SchemaOrg data={getFAQPageSchema(faqs)} />
+      <PageSchema path="/he/work-with-me" lang="he" metadata={metadata} />
+      <SchemaOrg data={getFAQPageSchema(faqs, "he")} />
       {getServiceSchema([
         { title: "האתר", description: `${website.join(". ")}.` },
         {
           title: "ואז מביאים אליו אנשים",
           description: people.map((item) => `${item.title}: ${item.text}`).join(" "),
         },
-      ]).map((schema) => (
+      ], { path: "/he/work-with-me", lang: "he" }).map((schema) => (
         <SchemaOrg key={schema.name} data={schema} />
       ))}
       <section className="on-dark">

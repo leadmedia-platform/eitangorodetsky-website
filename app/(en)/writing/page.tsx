@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
+import { SITE_URL } from "@/lib/constants";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
 import { getTopics, topicPath } from "@/lib/topics";
@@ -18,6 +20,7 @@ export default function WritingPage() {
   const topics = getTopics();
   return (
     <div className="site">
+      <PageSchema path="/writing" type="CollectionPage" items={topics.map((topic) => ({ name: topic.name, url: `${SITE_URL}${topicPath(topic)}` }))} metadata={metadata} />
       <section className="on-dark">
         <Stage
           scene={["book", ...topics.map((topic) => topic.picture)]}

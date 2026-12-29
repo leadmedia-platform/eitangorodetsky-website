@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import { getFrameworkSchema } from "@/lib/structured-data";
 
@@ -40,6 +41,7 @@ const tools = [
 export default function AIPage() {
   return (
     <div className="pt-20">
+      <PageSchema path="/thinking/ai" parents={[{ name: "Thinking", path: "/thinking" }]} metadata={metadata} />
       {getFrameworkSchema({
         name: "AI in Operations & Marketing",
         description:

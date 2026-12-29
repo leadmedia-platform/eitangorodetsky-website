@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
 import Stage from "@/components/lights/Stage";
 import { SHARE_IMAGE_HE } from "@/lib/constants";
 
@@ -27,6 +28,7 @@ const practices = [
 export default function HebrewInnerWorldPage() {
   return (
     <div className="site">
+      <PageSchema path="/he/inner-world" parents={[{ name: "עליי", path: "/he/about" }]} lang="he" metadata={metadata} />
       <section className="on-dark">
         <Stage
           scene="innerWorld"

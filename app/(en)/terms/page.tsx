@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageSchema from "@/components/global/PageSchema";
 import { SITE_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <section className="mx-auto max-w-[720px] px-6 py-24">
+      <PageSchema path="/terms" metadata={metadata} />
       <h1 className="font-serif text-4xl font-bold text-brand-charcoal">Terms of Service</h1>
       <p className="mt-2 text-sm text-text-secondary">Last updated: March 2026</p>
 

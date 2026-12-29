@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import PageSchema from "@/components/global/PageSchema";
+import { SITE_NAME } from "@/lib/constants";
+import { PERSON_ID } from "@/lib/structured-data";
 import Ending from "@/components/site/Ending";
 
 export const metadata: Metadata = {
@@ -70,6 +73,7 @@ const jobs = [
 export default function CareerPage() {
   return (
     <div className="site">
+      <PageSchema path="/career" type="ProfilePage" parents={[{ name: "About", path: "/about" }]} mainEntity={{ "@type": "Person", "@id": PERSON_ID, name: SITE_NAME }} metadata={metadata} />
       <section className="opening on-dark">
         <h1 className="display display-1">Where I’ve worked</h1>
         <p className="lead">15 years of marketing. Local businesses, then online gaming, now small businesses again.</p>

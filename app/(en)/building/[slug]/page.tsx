@@ -66,6 +66,7 @@ export default async function CaseStudyPage({ params }: Props) {
     <div className="site">
       <SchemaOrg
         data={getBreadcrumbSchema([
+          { name: "Home", url: SITE_URL },
           { name: "Work", url: `${SITE_URL}/building` },
           { name: website.name, url: `${SITE_URL}/building/${slug}` },
         ])}

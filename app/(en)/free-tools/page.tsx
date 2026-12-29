@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
+import { SITE_URL } from "@/lib/constants";
 import Ending from "@/components/site/Ending";
 
 export const metadata: Metadata = {
@@ -30,6 +32,7 @@ const TOOLS = [
 export default function FreeToolsPage() {
   return (
     <div className="site">
+      <PageSchema path="/free-tools" type="CollectionPage" items={TOOLS.map((tool) => ({ name: tool.title, url: `${SITE_URL}${tool.href}` }))} metadata={metadata} />
       <section className="opening on-dark">
         <h1 className="display display-1">Try these first.</h1>
         <p className="lead">They’re free, and you don’t need to leave your email.</p>

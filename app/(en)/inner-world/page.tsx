@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
 import Stage from "@/components/lights/Stage";
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ const practices = [
 export default function InnerWorldPage() {
   return (
     <div className="site">
+      <PageSchema path="/inner-world" parents={[{ name: "About", path: "/about" }]} metadata={metadata} />
       <section className="on-dark">
         <Stage
           scene="innerWorld"

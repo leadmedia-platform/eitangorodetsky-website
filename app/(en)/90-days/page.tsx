@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
@@ -7,7 +8,7 @@ import WhatsAppButton from "@/components/site/WhatsAppButton";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import type { PictureName } from "@/lib/lights/scenes";
 import { PROCESS, type ProcessStep } from "@/lib/process";
-import { getFAQPageSchema } from "@/lib/structured-data";
+import { getFAQPageSchema, getServiceSchema } from "@/lib/structured-data";
 
 const DESCRIPTION = "We work together for 90 days, and we rebuild how your business gets clients.";
 
@@ -116,7 +117,15 @@ const faqs = [
 export default function NinetyDaysPage() {
   return (
     <div className="site">
+      <PageSchema path="/90-days" parents={[{ name: "Services", path: "/work-with-me" }]} metadata={metadata} />
       <SchemaOrg data={getFAQPageSchema(faqs)} />
+      <SchemaOrg
+        data={
+          getServiceSchema([{ title: "The 90 days", description: `${DESCRIPTION} ${have.join(". ")}.` }], {
+            path: "/90-days",
+          })[0]
+        }
+      />
       <section className="on-dark">
         <Stage
           scene={["calendar", ...weeks.map((week) => week.picture)]}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
 import WhyClientsLeave from "@/components/free-tools/WhyClientsLeave";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import Ending from "@/components/site/Ending";
@@ -54,6 +55,7 @@ const METHOD = [
 export default function WhyClientsLeavePage() {
   return (
     <div className="site">
+      <PageSchema path={PATH} parents={[{ name: "Free tools", path: "/free-tools" }]} metadata={metadata} />
       <SchemaOrg
         data={getDatasetSchema({
           path: PATH,
@@ -61,6 +63,9 @@ export default function WhyClientsLeavePage() {
           description: DESCRIPTION,
           csv: CSV,
           datePublished: "2026-12-29",
+          period: "2019/2026",
+          measured: ["Main reason for the complaint", "Number of people", "Share of complaints"],
+          method: METHOD.join(" "),
         })}
       />
       <section className="opening on-dark">

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import SchemaOrg from "@/components/global/SchemaOrg";
+import PageSchema from "@/components/global/PageSchema";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
-import { getProfilePageSchema } from "@/lib/structured-data";
+import { getFullPersonSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "About",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="site">
-      <SchemaOrg data={getProfilePageSchema()} />
+      <PageSchema path="/about" type="ProfilePage" mainEntity={getFullPersonSchema()} metadata={metadata} />
       <section className="on-dark">
         <Stage
           scene="about"

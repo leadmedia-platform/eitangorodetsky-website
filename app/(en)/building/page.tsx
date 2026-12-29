@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
+import { SITE_URL } from "@/lib/constants";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
 import WebsiteCards from "@/components/site/WebsiteCards";
@@ -16,6 +18,7 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <div className="site">
+      <PageSchema path="/building" type="CollectionPage" items={[...WEBSITES, ...URGENT_WEBSITES].map((site) => ({ name: site.name, url: `${SITE_URL}/building/${site.slug}` }))} metadata={metadata} />
       <section className="on-dark">
         <Stage
           scene="work"

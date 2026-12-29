@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
 import WebsiteCards from "@/components/site/WebsiteCards";
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function HebrewWorkPage() {
   return (
     <div className="site">
+      <PageSchema path="/he/building" type="CollectionPage" items={[...WEBSITES_HE, ...URGENT_WEBSITES_HE].map((site) => ({ name: site.name, url: site.href }))} lang="he" metadata={metadata} />
       <section className="on-dark">
         <Stage
           scene="work"

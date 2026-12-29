@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import SchemaOrg from "@/components/global/SchemaOrg";
-import { getSpeakerPageSchema } from "@/lib/structured-data";
+import PageSchema from "@/components/global/PageSchema";
+import { getFullPersonSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Speaking",
@@ -52,8 +52,7 @@ const formats = [
 export default function SpeakingPage() {
   return (
     <div className="pt-20">
-      <SchemaOrg data={getSpeakerPageSchema()} />
-
+      <PageSchema path="/speaking" type="ProfilePage" mainEntity={getFullPersonSchema()} metadata={metadata} />
       {/* Hero */}
       <section
         className="py-24 md:py-32"

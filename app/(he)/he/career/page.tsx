@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import PageSchema from "@/components/global/PageSchema";
+import { SITE_NAME } from "@/lib/constants";
+import { PERSON_ID } from "@/lib/structured-data";
 import Ending from "@/components/site/Ending";
 import { SHARE_IMAGE_HE } from "@/lib/constants";
 
@@ -78,6 +81,7 @@ const jobs = [
 export default function HebrewCareerPage() {
   return (
     <div className="site">
+      <PageSchema path="/he/career" type="ProfilePage" parents={[{ name: "עליי", path: "/he/about" }]} mainEntity={{ "@type": "Person", "@id": PERSON_ID, name: SITE_NAME }} lang="he" metadata={metadata} />
       <section className="opening on-dark">
         <h1 className="display display-1">איפה עבדתי</h1>
         <p className="lead">15 שנה של שיווק. עסקים מקומיים, אחר כך גיימינג אונליין, ועכשיו שוב עסקים קטנים.</p>

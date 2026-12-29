@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/inner-world/sound-healing" },
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function SoundHealingPage() {
   return (
     <div className="pt-20">
+      <PageSchema path="/inner-world/sound-healing" parents={[{ name: "The other side of me", path: "/inner-world" }]} metadata={metadata} />
       <section className="py-24 md:py-32" style={{ background: "linear-gradient(135deg, #04262e 0%, #0b5a66 100%)" }}>
         <div className="mx-auto max-w-[1280px] px-6">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-white/60">Inner World</p>

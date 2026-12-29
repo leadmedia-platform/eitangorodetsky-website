@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
@@ -62,6 +63,7 @@ const faqs = [
 export default function ServicesPage() {
   return (
     <div className="site">
+      <PageSchema path="/work-with-me" metadata={metadata} />
       <SchemaOrg data={getFAQPageSchema(faqs)} />
       {getServiceSchema([
         { title: "The website", description: `${website.join(". ")}.` },
@@ -69,7 +71,7 @@ export default function ServicesPage() {
           title: "Then we bring people to it",
           description: people.map((item) => `${item.title}: ${item.text}`).join(" "),
         },
-      ]).map((schema) => (
+      ], { path: "/work-with-me" }).map((schema) => (
         <SchemaOrg key={schema.name} data={schema} />
       ))}
       <section className="on-dark">

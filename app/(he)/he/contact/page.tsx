@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import PageSchema from "@/components/global/PageSchema";
+import { ORG_ID } from "@/lib/structured-data";
 import ContactForm from "@/components/contact/ContactForm";
 import SocialLink from "@/components/global/SocialLink";
 import { SHARE_IMAGE_HE } from "@/lib/constants";
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
 export default function HebrewContactPage() {
   return (
     <div className="site">
+      <PageSchema path="/he/contact" type="ContactPage" mainEntity={{ "@id": ORG_ID }} lang="he" metadata={metadata} />
       <section className="on-dark">
         <ContactForm lang="he" />
       </section>

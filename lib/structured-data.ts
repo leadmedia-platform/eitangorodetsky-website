@@ -1,76 +1,164 @@
+import type { Metadata } from "next";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "./constants";
+import { TRANSLATED_PATHS, languageUrls, type Lang } from "./i18n";
 import type { EssayFrontmatter, EssaySource, Question } from "./types";
 
 /** Stable entity ids so schemas reference one canonical Person/Org (not duplicates). */
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const ORG_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
 
+const LANGUAGE = { en: "en-AU", he: "he" } as const;
+
+/** Eitan's name in Hebrew letters, as the Hebrew pages write it. */
+const NAME_HE = "איתן גורודצקי";
+
+/** The id with the name beside it, for readers that look at one block at a time. */
+const PERSON_REF = { "@type": "Person", "@id": PERSON_ID, name: SITE_NAME, url: `${SITE_URL}/about` };
+const ORG_REF = { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME, url: SITE_URL };
+
+/** Profiles that are Eitan's own, each one checked. Don't add one before it exists. */
 const PERSON_SAME_AS = [
-  "https://linkedin.com/in/socialeitan",
+  "https://www.linkedin.com/in/socialeitan",
   "https://x.com/ETHian82",
-  "https://instagram.com/eitangorodetsky",
-  "https://eitangorodetsky.substack.com",
+  "https://www.instagram.com/eitangorodetsky",
   "https://github.com/eitangorodetsky",
+  "https://www.crunchbase.com/person/eitan-gorodetsky",
 ];
 
+const ADDRESS = {
+  "@type": "PostalAddress",
+  addressLocality: "Central Coast",
+  addressRegion: "NSW",
+  addressCountry: "AU",
+};
+
+/** Where Eitan worked before, with the years on the Career page. */
+const PAST_JOBS: { role: string; from: string; to: string; company: { name: string; sameAs?: string } }[] = [
+  { role: "Director of Performance Marketing", from: "2023", to: "2024", company: { name: "TonyBet" } },
+  { role: "Chief Product Officer", from: "2022", to: "2023", company: { name: "Speed Media Group" } },
+  {
+    role: "Director of Acquisition",
+    from: "2018",
+    to: "2022",
+    company: { name: "Betsson Group", sameAs: "https://en.wikipedia.org/wiki/Betsson" },
+  },
+  {
+    role: "Head of SEO",
+    from: "2016",
+    to: "2018",
+    company: { name: "Catena Media", sameAs: "https://en.wikipedia.org/wiki/Catena_Media" },
+  },
+  {
+    role: "Senior SEO specialist",
+    from: "2014",
+    to: "2016",
+    company: { name: "888 Holdings", sameAs: "https://en.wikipedia.org/wiki/888_Holdings" },
+  },
+];
+
+/** Interviews and news about Eitan. Each one was opened and names Eitan with the right job. */
+const PRESS: { type: string; name: string; publisher: string; date?: string; url: string }[] = [
+  {
+    type: "NewsArticle",
+    name: "Eitan Gorodetsky appointed chief product officer at Speed Media Group",
+    publisher: "iGaming Capital",
+    date: "2022-03-02",
+    url: "https://igamingcapital.mt/eitan-gorodetsky-appointed-chief-product-officer-at-speed-media-group/",
+  },
+  {
+    type: "PodcastEpisode",
+    name: "Eitan Gorodetsky - How to set a winning Marketing strategy",
+    publisher: "NEXT.io Podcast",
+    date: "2021-09-30",
+    url: "https://podcasts.apple.com/us/podcast/eitan-gorodetsky-how-to-set-a-winning-marketing-strategy/id1515442333?i=1000537078516",
+  },
+  {
+    type: "Article",
+    name: "Is SEO becoming redundant?",
+    publisher: "SBC News",
+    date: "2021-09-02",
+    url: "https://sbcnews.co.uk/gambling-tv/2021/09/02/is-seo-becoming-redundant/",
+  },
+  {
+    type: "Article",
+    name: "Is traditional SEO marketing becoming redundant? Experts weigh in",
+    publisher: "iGaming Capital",
+    date: "2021-07-16",
+    url: "https://igamingcapital.mt/is-traditional-seo-marketing-becoming-redundant-experts-weigh-in/",
+  },
+  {
+    type: "Article",
+    name: "Three Question Podcast: Eitan Gorodetsky",
+    publisher: "Affiverse",
+    date: "2019-06-13",
+    url: "https://www.affiversemedia.com/three-question-podcast-eitan-gorodetsky/",
+  },
+  {
+    type: "Article",
+    name: "Eitan Gorodetsky shares SEO insights ahead of Digital Marketing Forum",
+    publisher: "Affiverse",
+    date: "2019-03-14",
+    url: "https://www.affiversemedia.com/digital-marketing-forum-eitan-gorodetsky/",
+  },
+  {
+    type: "Article",
+    name: "EXCLUSIVE INTERVIEW: Mr. Eitan Gorodetsky",
+    publisher: "Financevents",
+    url: "https://financevents.com/news/exclusive-interview-mr-eitan-gorodetsky-director-of-acquisition-at-betsson-group/",
+  },
+];
+
+/** Who Eitan is. On every page. */
 export function getPersonSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": PERSON_ID,
     name: SITE_NAME,
+    givenName: "Eitan",
+    familyName: "Gorodetsky",
+    alternateName: NAME_HE,
     jobTitle: "Website builder and marketer",
     description:
       "Builds websites and runs marketing for small businesses, with AI handling the execution. 15 years of marketing: local businesses, then online gaming (Head of SEO at Catena Media, Director of Acquisition at Betsson Group with a team of 120, Chief Product Officer at Speed Media Group, Director of Performance Marketing at TonyBet), now small businesses again.",
     url: SITE_URL,
-    mainEntityOfPage: SITE_URL,
-    hasOccupation: [
-      {
-        "@type": "Occupation",
-        name: "Website builder and marketer",
-        occupationLocation: { "@type": "Country", name: "Australia" },
-      },
-      { "@type": "Occupation", name: "Chief Product Officer" },
-      { "@type": "Occupation", name: "Director of Performance Marketing" },
-      { "@type": "Occupation", name: "Director of Acquisition & Digital Performance" },
-      { "@type": "Occupation", name: "Head of SEO" },
-    ],
-    alumniOf: [
-      { "@type": "Organization", name: "888 Holdings" },
-      { "@type": "Organization", name: "Catena Media" },
-      { "@type": "Organization", name: "Betsson Group" },
-      { "@type": "Organization", name: "Speed Media Group" },
-      { "@type": "Organization", name: "TonyBet" },
-    ],
+    mainEntityOfPage: `${SITE_URL}/about`,
+    image: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/images/site/eitan-beach.webp`,
+      caption: SITE_NAME,
+    },
+    hasOccupation: {
+      "@type": "Occupation",
+      name: "Website builder and marketer",
+      occupationLocation: { "@type": "Country", name: "Australia" },
+    },
+    alumniOf: PAST_JOBS.map(({ role, from, to, company }) => ({
+      "@type": "OrganizationRole",
+      roleName: role,
+      startDate: from,
+      endDate: to,
+      alumniOf: { "@type": "Organization", ...company },
+    })),
     worksFor: { "@id": ORG_ID },
+    knowsLanguage: ["en", "he"],
     knowsAbout: [
       "Website design",
       "Small business marketing",
       "Local search",
+      "Search engine optimisation",
       "Google Ads",
       "Meta ads",
-      "AI-native operations",
-      "Marketing operations",
-      "Operational intelligence",
-      "AI governance",
-      "Margin recovery",
-      "Organisational design",
-      "Generative AI in marketing",
-      "Marketing technology",
-      "Operations Intelligence Architecture",
-      "AI-native maturity ladder",
-      "The compounding test",
-      "Autonomous ingestion, gated promotion",
-      "iGaming",
+      "Lead tracking",
+      "Brand voice",
+      "AI in marketing",
+      "Being recommended by ChatGPT and other AI",
       "Performance marketing",
+      "iGaming",
     ],
     sameAs: PERSON_SAME_AS,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Central Coast",
-      addressRegion: "NSW",
-      addressCountry: "AU",
-    },
+    address: ADDRESS,
   };
 }
 
@@ -80,11 +168,20 @@ export function getOrganizationSchema() {
     "@type": "Organization",
     "@id": ORG_ID,
     name: SITE_NAME,
+    alternateName: NAME_HE,
     url: SITE_URL,
-    description:
-      "Websites and marketing for small businesses, built and run by Eitan Gorodetsky.",
+    logo: { "@type": "ImageObject", url: `${SITE_URL}/images/site/logo.png` },
+    description: "Websites and marketing for small businesses, built and run by Eitan Gorodetsky.",
     founder: { "@id": PERSON_ID },
-    sameAs: PERSON_SAME_AS,
+    address: ADDRESS,
+    areaServed: "Worldwide",
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      url: `${SITE_URL}/contact`,
+      email: "eitangorodetsky@gmail.com",
+      availableLanguage: ["en", "he"],
+    },
   };
 }
 
@@ -126,13 +223,13 @@ export function getCaseStudySchema(page: {
     description: page.description,
     image: page.image ?? DEFAULT_IMAGE,
     inLanguage: "en-AU",
-    author: { "@id": PERSON_ID },
-    publisher: { "@id": ORG_ID },
+    author: PERSON_REF,
+    publisher: ORG_REF,
     datePublished: page.datePublished,
     dateModified: page.dateModified ?? page.datePublished,
     url,
     mainEntityOfPage: url,
-    isPartOf: { "@id": `${SITE_URL}/#website` },
+    isPartOf: { "@id": WEBSITE_ID },
     about: { "@type": "WebSite", name: page.about.name, url: page.about.url },
     ...(page.wordCount ? { wordCount: page.wordCount } : {}),
     ...citations(page.sources),
@@ -158,13 +255,13 @@ export function getEssayArticleSchema(
     image: DEFAULT_IMAGE,
     description: frontmatter.excerpt,
     inLanguage: "en-AU",
-    author: { "@id": PERSON_ID },
-    publisher: { "@id": ORG_ID },
+    author: PERSON_REF,
+    publisher: ORG_REF,
     datePublished: frontmatter.date,
     dateModified: frontmatter.dateModified ?? frontmatter.date,
     url,
     mainEntityOfPage: url,
-    isPartOf: { "@id": `${SITE_URL}/#website` },
+    isPartOf: { "@id": WEBSITE_ID },
     ...(keywords.length ? { keywords } : {}),
     ...(section ? { articleSection: section } : {}),
     ...(wordCount ? { wordCount } : {}),
@@ -208,27 +305,116 @@ export function getWebsiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${SITE_URL}/#website`,
+    "@id": WEBSITE_ID,
     name: SITE_NAME,
+    alternateName: [NAME_HE, "eitangorodetsky.com"],
     url: SITE_URL,
     description: SITE_DESCRIPTION,
-    publisher: { "@id": PERSON_ID },
+    inLanguage: Object.values(LANGUAGE),
+    about: { "@id": PERSON_ID },
+    publisher: ORG_REF,
   };
 }
 
-// ProfilePage for /about — lets LLMs resolve "Eitan Gorodetsky" as an entity.
-export function getProfilePageSchema() {
-  return {
+/** Something a page lists: an article, a website, a tool. */
+export interface ListedItem {
+  name: string;
+  url: string;
+}
+
+export interface PageSchemaOptions {
+  /** The page's address, such as /about or /he/about. */
+  path: string;
+  /** The page's own metadata, so the schema says the same as the title and the description. */
+  metadata: Metadata;
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "ProfilePage";
+  lang?: Lang;
+  /** The pages above this one, without Home. */
+  parents?: { name: string; path: string }[];
+  /** What the page lists, in the order it shows. */
+  items?: ListedItem[];
+  /** What the page is mainly about, when it has its own schema. */
+  mainEntity?: Record<string, unknown>;
+}
+
+function pageUrl(path: string) {
+  return path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+}
+
+function pageTitle(title: Metadata["title"]): string {
+  if (typeof title === "string") return title;
+  if (title && "absolute" in title && title.absolute) return title.absolute;
+  throw new Error("A page needs a title for its schema.");
+}
+
+/** The page itself, and where it sits in the site. */
+export function getPageSchema({ path, metadata, type = "WebPage", lang = "en", parents = [], items, mainEntity }: PageSchemaOptions) {
+  const url = pageUrl(path);
+  const name = pageTitle(metadata.title);
+  const home = lang === "he" ? "/he" : "/";
+  const english = lang === "he" ? path.replace(/^\/he(?=\/|$)/, "") || "/" : path;
+  const translated = TRANSLATED_PATHS.includes(english) ? languageUrls(SITE_URL, english) : undefined;
+
+  const page = {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    mainEntity: getPersonSchema(),
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    ...(metadata.description ? { description: metadata.description } : {}),
+    inLanguage: LANGUAGE[lang],
+    isPartOf: { "@id": WEBSITE_ID },
+    publisher: ORG_REF,
+    ...(path === home ? { about: { "@id": PERSON_ID } } : {}),
+    ...(translated
+      ? lang === "he"
+        ? { translationOfWork: { "@type": type, "@id": `${translated.en}#webpage` } }
+        : { workTranslation: { "@type": type, "@id": `${translated.he}#webpage` } }
+      : {}),
+    ...(items
+      ? {
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: items.length,
+            itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, ...item })),
+          },
+        }
+      : {}),
+    ...(mainEntity ? { mainEntity } : {}),
+  };
+  if (path === home) return [page];
+  return [
+    page,
+    getBreadcrumbSchema([
+      { name: lang === "he" ? "בית" : "Home", url: pageUrl(home) },
+      ...parents.map((parent) => ({ name: parent.name, url: pageUrl(parent.path) })),
+      { name, url },
+    ]),
+  ];
+}
+
+/** Everything about Eitan, with the interviews. For the About pages. */
+export function getFullPersonSchema() {
+  return {
+    ...getPersonSchema(),
+    "@context": undefined,
+    subjectOf: PRESS.map(({ type, name, publisher, date, url }) => ({
+      "@type": type,
+      name,
+      url,
+      ...(date ? { datePublished: date } : {}),
+      ...(type === "PodcastEpisode"
+        ? { partOfSeries: { "@type": "PodcastSeries", name: publisher } }
+        : { headline: name, publisher: { "@type": "Organization", name: publisher } }),
+    })),
   };
 }
 
-export function getFAQPageSchema(items: Question[]) {
+export function getFAQPageSchema(items: Question[], lang: Lang = "en") {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: LANGUAGE[lang],
     mainEntity: items.map((it) => ({
       "@type": "Question",
       name: it.question,
@@ -237,63 +423,25 @@ export function getFAQPageSchema(items: Question[]) {
   };
 }
 
-// One Service node per offering (with an Offer when a price is given).
+/** One Service per thing Eitan offers. Prices stay off the site, so they stay out of here too. */
 export function getServiceSchema(
-  services: { title: string; description: string; investment?: string }[]
+  services: { title: string; description: string }[],
+  { path, lang = "en" }: { path: string; lang?: Lang }
 ) {
   return services.map((s) => ({
     "@context": "https://schema.org",
     "@type": "Service",
     name: s.title,
     description: s.description,
-    provider: { "@id": PERSON_ID },
+    url: pageUrl(path),
+    provider: ORG_REF,
     areaServed: "Worldwide",
-    ...(s.investment
-      ? { offers: { "@type": "Offer", description: s.investment, priceCurrency: "AUD" } }
-      : {}),
-  }));
-}
-
-/**
- * Speaker page — Person with speaker-specific knowsAbout and past performer roles.
- * Follows the same PERSON_ID anchor so crawlers merge it with the global Person node.
- */
-export function getSpeakerPageSchema() {
-  const pageUrl = `${SITE_URL}/speaking`;
-  return {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "@id": `${pageUrl}#page`,
-    url: pageUrl,
-    mainEntity: {
-      ...getPersonSchema(),
-      knowsAbout: [
-        "AI-native marketing operations",
-        "AI governance",
-        "Generative engine optimisation",
-        "Answer engine optimisation",
-        "AI-native maturity ladder",
-        "Architecture over headcount",
-        "Blast-radius governance",
-        "Marketing operations",
-        "Performance marketing",
-        "iGaming",
-        "Organisational design",
-      ],
-      performerIn: [
-        {
-          "@type": "Event",
-          name: "SIGMA Gaming Summit",
-          description: "Industry panels on digital acquisition and operational intelligence.",
-        },
-        {
-          "@type": "Event",
-          name: "MARE BALTICUM Gaming Summit",
-          description: "Industry panels on digital acquisition and operational intelligence.",
-        },
-      ],
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: pageUrl(lang === "he" ? "/he/contact" : "/contact"),
+      availableLanguage: ["en", "he"],
     },
-  };
+  }));
 }
 
 /**
@@ -331,8 +479,8 @@ export function getFrameworkSchema(opts: {
       name: opts.name,
       description: opts.description,
       url,
-      author: { "@id": PERSON_ID },
-      publisher: { "@id": ORG_ID },
+      author: PERSON_REF,
+      publisher: ORG_REF,
       ...(opts.datePublished ? { datePublished: opts.datePublished } : {}),
     },
   ];
@@ -353,13 +501,14 @@ export function getFreeToolSchema(tool: { path: string; name: string; descriptio
     browserRequirements: "Requires JavaScript",
     isAccessibleForFree: true,
     inLanguage: "en-AU",
-    author: { "@id": PERSON_ID },
+    author: PERSON_REF,
+    publisher: ORG_REF,
     offers: { "@type": "Offer", price: "0", priceCurrency: "AUD" },
   };
 }
 
 /** Numbers we counted ourselves, with a file anyone can download. */
-export function getDatasetSchema(data: { path: string; name: string; description: string; csv: string; datePublished: string }) {
+export function getDatasetSchema(data: { path: string; name: string; description: string; csv: string; datePublished: string; period: string; measured: string[]; method: string }) {
   const url = `${SITE_URL}${data.path}`;
   return {
     "@context": "https://schema.org",
@@ -369,7 +518,12 @@ export function getDatasetSchema(data: { path: string; name: string; description
     description: data.description,
     url,
     datePublished: data.datePublished,
-    creator: { "@id": PERSON_ID },
+    creator: PERSON_REF,
+    publisher: ORG_REF,
+    inLanguage: "en-AU",
+    temporalCoverage: data.period,
+    variableMeasured: data.measured,
+    measurementTechnique: data.method,
     isAccessibleForFree: true,
     license: "https://creativecommons.org/licenses/by/4.0/",
     distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE_URL}${data.csv}` }],

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
 import PhoneGame from "@/components/free-tools/PhoneGame";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import Ending from "@/components/site/Ending";
@@ -66,6 +67,7 @@ const SOURCES = [
 export default function PhoneIsRingingPage() {
   return (
     <div className="site">
+      <PageSchema path={PATH} parents={[{ name: "Free tools", path: "/free-tools" }]} metadata={metadata} />
       <SchemaOrg data={getFreeToolSchema({ path: PATH, name: "The phone is ringing", description: DESCRIPTION })} />
       <PhoneGame />
       <section className="band band-mint">

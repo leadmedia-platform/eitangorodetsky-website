@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/global/PageSchema";
 import SwapTest from "@/components/free-tools/SwapTest";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import Ending from "@/components/site/Ending";
@@ -50,6 +51,7 @@ const QUESTIONS = [
 export default function SwapTestPage() {
   return (
     <div className="site">
+      <PageSchema path={PATH} parents={[{ name: "Free tools", path: "/free-tools" }]} metadata={metadata} />
       <SchemaOrg data={getFreeToolSchema({ path: PATH, name: "The swap test", description: DESCRIPTION })} />
       <section className="opening on-dark swap">
         <h1 className="display display-1">Put your competitor’s name on your website.</h1>

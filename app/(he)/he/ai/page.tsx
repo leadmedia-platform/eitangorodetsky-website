@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import PageSchema from "@/components/global/PageSchema";
 import Stage from "@/components/lights/Stage";
 import CommandCenter from "@/components/site/CommandCenter";
 import Ending from "@/components/site/Ending";
@@ -46,6 +47,7 @@ const tests = [
 export default function HebrewAiPage() {
   return (
     <div className="site">
+      <PageSchema path="/he/ai" lang="he" metadata={metadata} />
       <section className="on-dark">
         <Stage
           scene="ai"
