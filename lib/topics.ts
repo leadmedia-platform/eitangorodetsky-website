@@ -26,14 +26,14 @@ const TOPICS: Topic[] = [
     name: "Your website and your words",
     line: "Why people look and don’t call, and what to say about yourself.",
     picture: "phone",
-    slugs: ["website-nobody-calls", "write-about-yourself", "ashamed-to-call", "could-be-any-hotel"],
+    slugs: ["website-nobody-calls", "write-about-yourself", "ashamed-to-call", "could-be-any-hotel", "what-a-website-costs"],
   },
   {
     id: "clients-you-want",
     name: "The clients you want",
     line: "How to get more of the jobs you like.",
     picture: "talk",
-    slugs: [],
+    slugs: ["weekly-contracts", "hate-selling"],
   },
   {
     id: "ads-and-leads",
