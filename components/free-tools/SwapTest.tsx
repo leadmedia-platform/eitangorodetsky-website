@@ -17,6 +17,11 @@ Contact us today to book your perfect getaway.`;
 const LIMIT = 20000;
 const MAX_ASK = 5;
 
+/**
+ * People paste their own words here, and we promise that nothing is sent.
+ * data-clarity-mask keeps those words out of Clarity's session recordings, so
+ * every screen that shows them needs it.
+ */
 export default function SwapTest() {
   const [mine, setMine] = useState("");
   const [theirs, setTheirs] = useState("");
@@ -65,6 +70,7 @@ export default function SwapTest() {
     return (
       <form
         className="swap-form"
+        data-clarity-mask="true"
         onSubmit={(e) => {
           e.preventDefault();
           run(mine);
@@ -116,7 +122,7 @@ export default function SwapTest() {
   if (asking.length) {
     const line = lines.find((l) => l.id === asking[0])!;
     return (
-      <div ref={result} className="swap-ask" aria-live="polite">
+      <div ref={result} className="swap-ask" data-clarity-mask="true" aria-live="polite">
         <h2 className="tool-ask" ref={heading} tabIndex={-1}>
           Could another business like yours say this?
         </h2>
@@ -145,7 +151,7 @@ export default function SwapTest() {
   const n = counted.length;
 
   return (
-    <div ref={result} className="swap-result">
+    <div ref={result} className="swap-result" data-clarity-mask="true">
       <h2 className="display" ref={heading} tabIndex={-1}>
         {any.length === 0
           ? "Nobody else could use this page."
