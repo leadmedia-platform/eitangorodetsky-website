@@ -41,10 +41,15 @@ export default function PrivacyPage() {
           are visited, how long people read). No personally identifiable information is collected
           through analytics.
         </p>
+        <p>
+          This site also uses Microsoft Clarity, which records how people move around it: the pages
+          they open, where they click and how far they scroll. What you type in a form is hidden
+          from it.
+        </p>
 
         <h2>Cookies</h2>
         <p>
-          This site uses minimal cookies — only those set by Google Analytics (analytics) and
+          This site uses minimal cookies — only those set by Google Analytics and Microsoft Clarity (analytics) and
           sessionStorage for the newsletter popup dismiss state. No advertising or tracking
           cookies are used.
         </p>
