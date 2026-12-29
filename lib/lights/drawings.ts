@@ -968,3 +968,87 @@ export const drop: Drawing = (c) => {
     c.stroke();
   }
 };
+
+/** Four piles of coins. One of them is the one to look at. */
+export const coins: Drawing = (c) => {
+  [3, 5, 9, 6].forEach((count, pile) => {
+    c.fillStyle = pile === 2 ? AM : "#fff";
+    c.globalAlpha = pile === 2 ? 1 : 0.6;
+    for (let i = 0; i < count; i++) {
+      c.beginPath();
+      c.roundRect(140 + pile * 320, 1330 - i * 112, 280, 84, 34);
+      c.fill();
+    }
+  });
+  c.globalAlpha = 1;
+};
+
+/** Two price tags: a small one, and a big one that is worth more. */
+export const tags: Drawing = (c) => {
+  for (const { x, y, size, color, alpha } of [
+    { x: 370, y: 1130, size: 0.62, color: "#fff", alpha: 0.65 },
+    { x: 960, y: 830, size: 1.15, color: AM, alpha: 1 },
+  ]) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(0.22);
+    c.scale(size, size);
+    c.fillStyle = color;
+    c.globalAlpha = alpha;
+    c.beginPath();
+    c.moveTo(-110, -400);
+    c.lineTo(110, -400);
+    c.lineTo(260, -230);
+    c.lineTo(260, 420);
+    c.lineTo(-260, 420);
+    c.lineTo(-260, -230);
+    c.fill();
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = "destination-out";
+    c.beginPath();
+    c.arc(0, -230, 62, 0, 7);
+    c.fill();
+    c.restore();
+  }
+};
+
+/** A window at night, with the moon in it. */
+export const night: Drawing = (c) => {
+  c.globalAlpha = 0.22;
+  c.fillRect(290, 330, 940, 1080);
+  c.globalAlpha = 1;
+  c.globalCompositeOperation = "destination-out";
+  c.beginPath();
+  c.arc(960, 640, 210, 0, 7);
+  c.fill();
+  c.globalCompositeOperation = "source-over";
+  c.fillStyle = AM;
+  c.beginPath();
+  c.arc(960, 640, 150, 0.35, 4.35);
+  c.arc(1035, 585, 135, 3.7, 1, true);
+  c.fill();
+  c.fillStyle = "#fff";
+  c.lineWidth = 34;
+  c.strokeRect(290, 330, 940, 1080);
+  c.fillRect(746, 330, 28, 1080);
+  c.fillRect(290, 900, 940, 28);
+  c.fillRect(210, 1420, 1100, 60);
+};
+
+/** A hotel where every window is the same, except one. */
+export const hotel: Drawing = (c) => {
+  c.lineWidth = 28;
+  c.strokeRect(290, 270, 940, 1210);
+  for (let i = 0; i < 20; i++) {
+    const row = Math.floor(i / 4);
+    if (row === 4 && (i % 4 === 1 || i % 4 === 2)) continue;
+    const special = i === 6;
+    c.globalAlpha = special ? 1 : 0.42;
+    c.fillStyle = special ? AM : "#fff";
+    c.fillRect(370 + (i % 4) * 206, 350 + row * 218, 162, 150);
+  }
+  c.globalAlpha = 0.9;
+  c.fillStyle = "#fff";
+  c.fillRect(640, 1230, 240, 236);
+  c.globalAlpha = 1;
+};
