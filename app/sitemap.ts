@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/free-tools/phone-is-ringing`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/free-tools/swap-test`,        changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/why-clients-leave`,           changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/who-chatgpt-recommends`,      changeFrequency: "monthly", priority: 0.9 },
 
     // Thinking section
     { url: `${SITE_URL}/thinking`,                    changeFrequency: "monthly", priority: 0.8 },

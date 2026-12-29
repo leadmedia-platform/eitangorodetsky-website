@@ -13,6 +13,11 @@ export const metadata: Metadata = {
 
 const TOOLS = [
   {
+    href: "/who-chatgpt-recommends",
+    title: "Who does ChatGPT recommend?",
+    line: "We asked it for a plumber, a dentist and a lawyer on the Central Coast 120 times. See who it named. One minute.",
+  },
+  {
     href: "/free-tools/call-the-plumber",
     title: "Call the plumber",
     line: "Your toilet is overflowing. Find the phone number on a terrible website before the water gets to the top. Two minutes.",

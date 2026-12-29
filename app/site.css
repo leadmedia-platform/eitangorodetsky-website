@@ -1338,7 +1338,7 @@ body:has(.site) .site-head {
 .leave {
   margin-top: 48px;
 }
-.leave > .display {
+:is(.leave, .leave > div) > .display {
   margin-top: 44px;
   max-width: 19em;
   font-size: clamp(32px, 3.9vw, 54px);
@@ -1392,6 +1392,32 @@ body:has(.site) .site-head {
 }
 .leave-lights .is-top {
   background: var(--amber);
+}
+.leave-lights .is-off {
+  opacity: 0.22;
+}
+.leave-tabs + .leave-tabs {
+  margin-top: 12px;
+}
+.coast-tables {
+  display: block;
+  columns: 2;
+  column-gap: clamp(28px, 6vw, 96px);
+}
+.coast-tables .is-none {
+  opacity: 0.6;
+}
+.coast-tables :is(th, td):not(:first-child) {
+  width: 15%;
+}
+.coast-tables > div {
+  margin-bottom: 56px;
+  break-inside: avoid;
+  scroll-margin-top: 90px;
+}
+.coast-once {
+  margin-top: 14px;
+  font-size: 18px;
 }
 .leave-lights b {
   font-weight: 500;
@@ -1891,5 +1917,23 @@ body:has(.flood.is-playing) .site-head {
   .flood-water::before {
     animation: none;
     transition: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .coast-tables {
+    columns: 1;
+  }
+  .coast-tables table {
+    font-size: 16px;
+  }
+  .coast-tables :is(th, td) {
+    padding-inline-end: 6px;
+  }
+  .coast-tables :is(th, td):not(:first-child) {
+    width: 16.5%;
+  }
+  .coast-tables th {
+    font-size: 13px;
   }
 }
