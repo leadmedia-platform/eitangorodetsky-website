@@ -144,8 +144,8 @@ export default async function EssayPage({ params }: EssayPageProps) {
             </section>
           )
         )}
-        {fm.faqs && fm.faqs.length > 0 && <Questions items={fm.faqs} className={band()} />}
-        {fm.sources && fm.sources.length > 0 && <Sources items={fm.sources} className={band()} />}
+        {!fm.hidden && fm.faqs && fm.faqs.length > 0 && <Questions items={fm.faqs} className={band()} />}
+        {!fm.hidden && fm.sources && fm.sources.length > 0 && <Sources items={fm.sources} className={band()} />}
       </article>
       <nav className={band()} aria-labelledby="more-articles">
         <h2 id="more-articles" className="display">
