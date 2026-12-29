@@ -6,6 +6,11 @@ export interface EssaySource {
   date?: string;
 }
 
+export interface Question {
+  question: string;
+  answer: string;
+}
+
 export interface EssayFrontmatter {
   title: string;
   dek: string;
@@ -23,10 +28,10 @@ export interface EssayFrontmatter {
   framework?: string;
   /** Extra schema keywords beyond framework + pillar (e.g. primary target phrases). */
   keywords?: string[];
-  /** Machine-readable citations → Article.citation[] (AI-citation readiness). */
+  /** Shown under the essay, and in the schema as Article.citation[]. */
   sources?: EssaySource[];
-  /** Q&A pairs for FAQPage structured data — only add where genuine Q&A exists. */
-  faqs?: { question: string; answer: string }[];
+  /** Shown near the end of the essay, and in the schema as FAQPage. */
+  faqs?: Question[];
   /** Slug list for related-reading cluster links (2–5 slugs, same topical cluster). */
   related?: string[];
 }

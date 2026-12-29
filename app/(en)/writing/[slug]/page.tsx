@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import Link from "next/link";
 import { getEssayBySlug, getEssaySlugs, getListedEssays } from "@/lib/essays";
 import { mdxComponents } from "@/components/mdx/MDXComponents";
 import Stage from "@/components/lights/Stage";
+import Questions from "@/components/site/Questions";
+import Sources from "@/components/site/Sources";
 import Ending from "@/components/site/Ending";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import ScrollDepthTracker from "@/components/global/ScrollDepthTracker";
-import { getEssayArticleSchema, getBreadcrumbSchema, getFAQPageSchema } from "@/lib/structured-data";
+import { getEssayArticleSchema, getBreadcrumbSchema } from "@/lib/structured-data";
 import { splitEssay } from "@/lib/essay-parts";
 import { getTopics, topicPath } from "@/lib/topics";
 import { SITE_URL } from "@/lib/constants";
@@ -58,7 +61,11 @@ export default async function EssayPage({ params }: EssayPageProps) {
   const parts = await Promise.all(
     splitEssay(essay.content).map(async (part) => ({
       ...part,
-      content: (await compileMDX({ source: part.source, components: mdxComponents })).content,
+      content: (await compileMDX({
+        source: part.source,
+        components: mdxComponents,
+        options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
+      })).content,
     }))
   );
 
@@ -83,7 +90,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
   return (
     <div className="site">
       <ScrollDepthTracker slug={slug} />
-      <SchemaOrg data={getEssayArticleSchema(slug, fm, wordCount)} />
+      <SchemaOrg data={getEssayArticleSchema(slug, fm, { wordCount, section: topic?.name })} />
       <SchemaOrg
         data={getBreadcrumbSchema([
           { name: "Home", url: SITE_URL },
@@ -92,9 +99,6 @@ export default async function EssayPage({ params }: EssayPageProps) {
           { name: fm.title, url: `${SITE_URL}/writing/${slug}` },
         ])}
       />
-      {fm.faqs && fm.faqs.length > 0 && (
-        <SchemaOrg data={getFAQPageSchema(fm.faqs)} />
-      )}
 
       <article>
         <header className="on-dark">
@@ -120,15 +124,28 @@ export default async function EssayPage({ params }: EssayPageProps) {
               {part.heading ? (
                 <h2 className="display">{part.heading}</h2>
               ) : (
-                <p className="essay-date">
-                  {i === 0 && formatDate(fm.date)}
-                  {i === 0 && fm.readTime ? <span>{fm.readTime} read</span> : null}
-                </p>
+                <div className="essay-date">
+                  {i === 0 && (
+                    <>
+                      By{" "}
+                      <Link href="/about" rel="author">
+                        {fm.author ?? "Eitan Gorodetsky"}
+                      </Link>
+                      <span>
+                        {fm.dateModified ? "Updated " : ""}
+                        <time dateTime={fm.dateModified ?? fm.date}>{formatDate(fm.dateModified ?? fm.date)}</time>
+                      </span>
+                      {fm.readTime && <span>{fm.readTime} read</span>}
+                    </>
+                  )}
+                </div>
               )}
               <div className="essay-words">{part.content}</div>
             </section>
           )
         )}
+        {fm.faqs && fm.faqs.length > 0 && <Questions items={fm.faqs} className={band()} />}
+        {fm.sources && fm.sources.length > 0 && <Sources items={fm.sources} className={band()} />}
       </article>
       <nav className={band()} aria-labelledby="more-articles">
         <h2 id="more-articles" className="display">

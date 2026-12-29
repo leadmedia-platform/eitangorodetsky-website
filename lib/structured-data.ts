@@ -1,5 +1,5 @@
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "./constants";
-import type { EssayFrontmatter } from "./types";
+import type { EssayFrontmatter, EssaySource, Question } from "./types";
 
 /** Stable entity ids so schemas reference one canonical Person/Org (not duplicates). */
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -88,16 +88,66 @@ export function getOrganizationSchema() {
   };
 }
 
+/** The picture used when a page has none of its own. */
+const DEFAULT_IMAGE = `${SITE_URL}/opengraph-image.png`;
+
+/** Sources as Article.citation. */
+function citations(sources?: EssaySource[]) {
+  if (!sources?.length) return {};
+  return {
+    citation: sources.map((s) => ({
+      "@type": "CreativeWork",
+      name: s.name,
+      ...(s.url ? { url: s.url } : {}),
+      ...(s.date ? { datePublished: s.date } : {}),
+    })),
+  };
+}
+
+/** A case study of one website. */
+export function getCaseStudySchema(page: {
+  path: string;
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified?: string;
+  /** Full address of a picture of the website. */
+  image?: string;
+  about: { name: string; url: string };
+  sources?: EssaySource[];
+  wordCount?: number;
+}) {
+  const url = `${SITE_URL}${page.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": url,
+    headline: page.headline,
+    description: page.description,
+    image: page.image ?? DEFAULT_IMAGE,
+    inLanguage: "en-AU",
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": ORG_ID },
+    datePublished: page.datePublished,
+    dateModified: page.dateModified ?? page.datePublished,
+    url,
+    mainEntityOfPage: url,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@type": "WebSite", name: page.about.name, url: page.about.url },
+    ...(page.wordCount ? { wordCount: page.wordCount } : {}),
+    ...citations(page.sources),
+  };
+}
+
 export function getEssayArticleSchema(
   slug: string,
   frontmatter: EssayFrontmatter,
-  wordCount?: number
+  { wordCount, section }: { wordCount?: number; section?: string } = {}
 ) {
   const url = `${SITE_URL}/writing/${slug}`;
   const keywords = [
     ...(frontmatter.keywords ?? []),
     frontmatter.framework,
-    frontmatter.pillar,
   ].filter(Boolean) as string[];
 
   return {
@@ -105,6 +155,7 @@ export function getEssayArticleSchema(
     "@type": "BlogPosting",
     "@id": url,
     headline: frontmatter.title,
+    image: DEFAULT_IMAGE,
     description: frontmatter.excerpt,
     inLanguage: "en-AU",
     author: { "@id": PERSON_ID },
@@ -115,7 +166,7 @@ export function getEssayArticleSchema(
     mainEntityOfPage: url,
     isPartOf: { "@id": `${SITE_URL}/#website` },
     ...(keywords.length ? { keywords } : {}),
-    ...(frontmatter.pillar ? { articleSection: frontmatter.pillar } : {}),
+    ...(section ? { articleSection: section } : {}),
     ...(wordCount ? { wordCount } : {}),
     // Named framework as a DefinedTerm so AI systems can resolve the concept to its author.
     ...(frontmatter.framework
@@ -131,22 +182,12 @@ export function getEssayArticleSchema(
           },
         }
       : {}),
-    // Speakable: opening summary paragraph (".essay-words p" captures the
-    // "The short version:" bold lead that opens most essays).
+    // Speakable: the first paragraph, which holds the short answer.
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: [".essay-words > p:first-of-type"],
     },
-    ...(frontmatter.sources?.length
-      ? {
-          citation: frontmatter.sources.map((s) => ({
-            "@type": "CreativeWork",
-            name: s.name,
-            ...(s.url ? { url: s.url } : {}),
-            ...(s.date ? { datePublished: s.date } : {}),
-          })),
-        }
-      : {}),
+    ...citations(frontmatter.sources),
   };
 }
 
@@ -184,7 +225,7 @@ export function getProfilePageSchema() {
   };
 }
 
-export function getFAQPageSchema(items: { question: string; answer: string }[]) {
+export function getFAQPageSchema(items: Question[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",

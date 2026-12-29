@@ -688,6 +688,30 @@ body:has(.site) .site-head {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+.essay-words p a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.essay-words table {
+  margin-top: 1.4em;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86em;
+  line-height: 1.35;
+}
+.essay-words :is(th, td) {
+  padding: 13px 14px 13px 0;
+  border-bottom: 1px solid rgb(4 38 46 / 0.25);
+  text-align: start;
+  vertical-align: top;
+}
+.essay-words th {
+  border-bottom: var(--line);
+  font-weight: 600;
+}
+.essay-words :is(th, td):last-child {
+  padding-inline-end: 0;
+}
 .essay-words blockquote {
   padding-inline-start: 24px;
   border-inline-start: 4px solid var(--amber);
@@ -780,6 +804,23 @@ body:has(.site) .site-head {
 }
 .essay-built strong {
   display: block;
+}
+
+.sources h2 {
+  font-size: 26px;
+}
+.sources ul {
+  margin-top: 20px;
+  max-width: 44em;
+  font-size: 18px;
+}
+.sources li {
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.sources a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* ---------- Contact ---------- */
