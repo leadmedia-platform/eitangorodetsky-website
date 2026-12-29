@@ -823,6 +823,31 @@ body:has(.site) .site-head {
   text-underline-offset: 0.2em;
 }
 
+/* ---------- Case studies ---------- */
+.facts {
+  max-width: 44em;
+  border-bottom: var(--line);
+}
+.facts > div {
+  padding: 16px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 4px 24px;
+  border-top: var(--line);
+}
+.facts dd {
+  font-weight: 600;
+}
+.essay-part h2 + .essay-date {
+  margin-top: 18px;
+}
+.story > section + section {
+  margin-top: clamp(64px, 7vw, 104px);
+}
+.story h2 {
+  font-size: clamp(30px, 3.1vw, 44px);
+}
+
 /* ---------- Contact ---------- */
 .talk {
   display: grid;
