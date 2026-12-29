@@ -1052,3 +1052,33 @@ export const hotel: Drawing = (c) => {
   c.fillRect(640, 1230, 240, 236);
   c.globalAlpha = 1;
 };
+
+/** A power plug, just out of its socket. */
+export const plug: Drawing = (c) => {
+  const box = (x: number, y: number, w: number, h: number, r: number) => {
+    c.beginPath();
+    c.roundRect(x, y, w, h, r);
+    c.fill();
+  };
+  c.globalAlpha = 0.8;
+  box(900, 380, 500, 700, 90);
+  c.globalAlpha = 1;
+  c.globalCompositeOperation = "destination-out";
+  box(1000, 575, 190, 74, 30);
+  box(1000, 805, 190, 74, 30);
+  c.globalCompositeOperation = "source-over";
+  c.lineWidth = 66;
+  c.beginPath();
+  c.moveTo(270, 910);
+  c.bezierCurveTo(-20, 940, 80, 1420, 480, 1360);
+  c.bezierCurveTo(850, 1290, 960, 1480, 1440, 1390);
+  c.stroke();
+  c.save();
+  c.translate(470, 860);
+  c.rotate(-0.16);
+  c.fillStyle = AM;
+  box(-230, -190, 350, 380, 80);
+  box(100, -135, 200, 68, 20);
+  box(100, 67, 200, 68, 20);
+  c.restore();
+};

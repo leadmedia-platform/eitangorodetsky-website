@@ -25,6 +25,7 @@ import {
   note,
   phone,
   pin,
+  plug,
   screen,
   skyline,
   tags,
@@ -93,6 +94,7 @@ const pictures = {
   tags: () => stamp(6400, tags),
   night: () => stamp(6400, night),
   hotel: () => stamp(6400, hotel),
+  plug: () => stamp(6400, plug),
 } satisfies Record<string, () => Dot[]>;
 
 export type SceneName = keyof typeof scenes;

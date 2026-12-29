@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import PageSchema from "@/components/global/PageSchema";
 import Stage from "@/components/lights/Stage";
 import CommandCenter from "@/components/site/CommandCenter";
@@ -100,6 +101,11 @@ export default function AiPage() {
         <p className="band-label">The testing process</p>
         <h2 className="display">We try to break it first.</h2>
         <Steps steps={tests} />
+        <p className="after-rows">
+          <Link href="/ai-check" className="big-link">
+            I can check yours too
+          </Link>
+        </p>
       </section>
 
       <section className="on-dark">
