@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Flood from "@/components/free-tools/Flood";
+import PageSchema from "@/components/global/PageSchema";
 import SchemaOrg from "@/components/global/SchemaOrg";
 import Ending from "@/components/site/Ending";
 import Questions from "@/components/site/Questions";
@@ -44,6 +45,7 @@ const QUESTIONS = [
 export default function CallThePlumberPage() {
   return (
     <div className="site">
+      <PageSchema path={PATH} parents={[{ name: "Free tools", path: "/free-tools" }]} metadata={metadata} />
       <SchemaOrg data={getFreeToolSchema({ path: PATH, name: "Call the plumber", description: DESCRIPTION })} />
       <Flood />
       <section className="band band-mint">
