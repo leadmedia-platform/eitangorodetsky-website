@@ -1,6 +1,6 @@
 import { URGENT_WEBSITES, WEBSITES, type Website, type WebsiteCard } from "./clients";
 
-type Words = Partial<Pick<Website, "name">> & Omit<Website, "name" | "href" | "image">;
+type Words = Partial<Pick<Website, "name">> & Omit<Website, "name" | "slug" | "href" | "image">;
 type CardWords = Pick<WebsiteCard, "alt" | "kind" | "short">;
 
 const WORDS: Record<string, Words> = {

@@ -33,6 +33,11 @@ export default function WorkPage() {
               <a href={site.href} target="_blank" rel="noopener" className="step-shot">
                 <Image {...site.image} alt={site.alt} sizes="(max-width: 820px) 92vw, 560px" />
               </a>
+              <p>
+                <Link href={`/building/${site.slug}`} aria-label={`How we did it: ${site.name}`}>
+                  How we did it
+                </Link>
+              </p>
             </div>
           ))}
           <div className="step">
@@ -46,7 +51,7 @@ export default function WorkPage() {
         </Stage>
       </section>
       <section className="band band-white">
-        <WebsiteCards websites={URGENT_WEBSITES} small />
+        <WebsiteCards websites={URGENT_WEBSITES} small caseStudies />
       </section>
       <section className="band band-mint band-slim">
         <Link href="/ai" className="big-link">

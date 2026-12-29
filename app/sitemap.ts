@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getListedEssays } from "@/lib/essays";
 import { getTopics, topicPath } from "@/lib/topics";
+import { CASE_STUDIES } from "@/lib/case-studies";
 import { SITE_URL } from "@/lib/constants";
 import { TRANSLATED_PATHS, languageUrls } from "@/lib/i18n";
 
@@ -20,6 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Building (capability showcase)
     { url: `${SITE_URL}/building`,                    changeFrequency: "monthly", priority: 0.8 },
+
+    // The 90 days, week by week
+    { url: `${SITE_URL}/90-days`,                     changeFrequency: "monthly", priority: 0.9 },
 
     // What I build with AI
     { url: `${SITE_URL}/ai`,                          changeFrequency: "monthly", priority: 0.8 },
@@ -55,11 +59,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const caseStudyPages: MetadataRoute.Sitemap = CASE_STUDIES.map(({ website }) => ({
+    url: `${SITE_URL}/building/${website.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
   // Pages in both languages point at each other. Hebrew ones take the English page's settings.
   const pathOf = (url: string) => url.slice(SITE_URL.length) || "/";
   const translated = staticPages.filter((page) => TRANSLATED_PATHS.includes(pathOf(page.url)));
   for (const page of translated) page.alternates = { languages: languageUrls(SITE_URL, pathOf(page.url)) };
   const hebrewPages = translated.map((page) => ({ ...page, url: languageUrls(SITE_URL, pathOf(page.url)).he }));
 
-  return [...staticPages, ...hebrewPages, ...topicPages, ...essayPages];
+  return [...staticPages, ...hebrewPages, ...caseStudyPages, ...topicPages, ...essayPages];
 }

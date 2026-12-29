@@ -910,3 +910,61 @@ export const belt: Drawing = (c) => {
   c.fillStyle = AM;
   strip([[905, 1206], [1099, 1137], [1165, 1277], [965, 1356]]);
 };
+
+/** A house with the light on. */
+export const house: Drawing = (c) => {
+  c.globalAlpha = 0.7;
+  c.fillRect(330, 900, 860, 640);
+  c.globalAlpha = 1;
+  c.beginPath();
+  c.moveTo(760, 420);
+  c.lineTo(1330, 900);
+  c.lineTo(190, 900);
+  c.fill();
+  c.fillRect(1010, 500, 100, 240);
+  c.globalCompositeOperation = "destination-out";
+  c.fillRect(420, 1010, 280, 280);
+  c.fillRect(830, 1030, 230, 510);
+  c.globalCompositeOperation = "source-over";
+  c.lineWidth = 14;
+  c.strokeRect(850, 1050, 190, 490);
+  c.fillStyle = AM;
+  c.fillRect(445, 1035, 105, 105);
+  c.fillRect(570, 1035, 105, 105);
+  c.fillRect(445, 1160, 105, 105);
+  c.fillRect(570, 1160, 105, 105);
+  c.fillStyle = "#fff";
+  c.globalAlpha = 0.35;
+  c.fillRect(90, 1556, 1340, 12);
+};
+
+/** A drop of water, and the rings where it lands. */
+export const drop: Drawing = (c) => {
+  c.beginPath();
+  c.moveTo(760, 330);
+  c.bezierCurveTo(850, 560, 1060, 760, 1060, 960);
+  c.arc(760, 960, 300, 0, Math.PI);
+  c.bezierCurveTo(460, 760, 670, 560, 760, 330);
+  c.fill();
+  c.globalCompositeOperation = "destination-out";
+  c.lineWidth = 34;
+  c.beginPath();
+  c.arc(760, 960, 210, Math.PI * 0.62, Math.PI * 1.02);
+  c.stroke();
+  c.globalCompositeOperation = "source-over";
+  c.lineWidth = 16;
+  c.strokeStyle = AM;
+  c.beginPath();
+  c.ellipse(760, 1500, 260, 46, 0, 0, 7);
+  c.stroke();
+  c.strokeStyle = "#fff";
+  for (const [w, a] of [
+    [450, 0.7],
+    [650, 0.4],
+  ]) {
+    c.globalAlpha = a;
+    c.beginPath();
+    c.ellipse(760, 1500, w, w * 0.18, 0, 0, 7);
+    c.stroke();
+  }
+};

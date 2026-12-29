@@ -49,7 +49,7 @@ export default function Home() {
 
       <section className="band band-mint">
         <h2 className="display">Some websites I’ve built</h2>
-        <WebsiteCards websites={WEBSITES.slice(0, 4)} />
+        <WebsiteCards websites={WEBSITES.slice(0, 4)} caseStudies />
         <p className="works-more">
           <Link href="/building" className="big-link">
             See all the websites

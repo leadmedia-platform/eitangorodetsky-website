@@ -504,6 +504,33 @@ body:has(.site) .site-head {
   opacity: 0.8;
 }
 
+/* ---------- The 90 days and the case studies ---------- */
+.step > .step-done {
+  padding-inline-start: 20px;
+  border-inline-start: 3px solid var(--amber);
+}
+.two.two-top {
+  align-items: start;
+}
+.have {
+  border-bottom: var(--line);
+}
+.have li {
+  padding: 18px 0;
+  border-top: var(--line);
+  font-size: 22px;
+  line-height: 1.35;
+}
+.next-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+.lead + .rows {
+  margin-top: 48px;
+}
+
 /* ---------- About, Writing, Career ---------- */
 .two {
   display: grid;
