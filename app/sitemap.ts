@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getListedEssays } from "@/lib/essays";
+import { getTopics, topicPath } from "@/lib/topics";
 import { SITE_URL } from "@/lib/constants";
 import { TRANSLATED_PATHS, languageUrls } from "@/lib/i18n";
 
@@ -41,6 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/terms`,                       changeFrequency: "yearly",  priority: 0.2 },
   ];
 
+  const topicPages: MetadataRoute.Sitemap = getTopics().map((topic) => ({
+    url: `${SITE_URL}${topicPath(topic)}`,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
   const essayPages: MetadataRoute.Sitemap = getListedEssays().map((essay) => ({
     url: `${SITE_URL}/writing/${essay.slug}`,
     lastModified: new Date(essay.frontmatter.dateModified ?? essay.frontmatter.date),
@@ -54,5 +61,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const page of translated) page.alternates = { languages: languageUrls(SITE_URL, pathOf(page.url)) };
   const hebrewPages = translated.map((page) => ({ ...page, url: languageUrls(SITE_URL, pathOf(page.url)).he }));
 
-  return [...staticPages, ...hebrewPages, ...essayPages];
+  return [...staticPages, ...hebrewPages, ...topicPages, ...essayPages];
 }

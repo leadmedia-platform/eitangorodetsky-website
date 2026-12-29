@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Stage from "@/components/lights/Stage";
 import Ending from "@/components/site/Ending";
-import { getListedEssays } from "@/lib/essays";
-import { groupEssays } from "@/lib/writing-groups";
+import { getTopics, topicPath } from "@/lib/topics";
+
+/** A topic shows this many articles here. The rest are on its own page. */
+const SHOWN = 4;
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -13,32 +15,38 @@ export const metadata: Metadata = {
 };
 
 export default function WritingPage() {
-  const essays = groupEssays(getListedEssays()).flatMap((group) =>
-    group.essays.map((essay) => ({ ...essay, group: group.heading }))
-  );
+  const topics = getTopics();
   return (
     <div className="site">
       <section className="on-dark">
         <Stage
-          scene={["book", ...essays.map((essay) => essay.frontmatter.picture ?? "book")]}
-          label="Small lights that form an open book, then a picture for each article"
+          scene={["book", ...topics.map((topic) => topic.picture)]}
+          label="Small lights that form an open book, then a picture for each topic"
         >
           <div className="step">
             <h1 className="display display-1">What I’m building, and what I learned.</h1>
             <p>Real projects, real numbers. Some of it didn’t work.</p>
           </div>
-          {essays.map(({ slug, group, frontmatter }) => (
-            <div key={slug} className="step">
-              <p className="step-label">{group}</p>
+          {topics.map((topic) => (
+            <div key={topic.id} className="step">
               <h2 className="display essay-title">
-                <Link href={`/writing/${slug}`}>{frontmatter.title}</Link>
+                <Link href={topicPath(topic)}>{topic.name}</Link>
               </h2>
-              <p>{frontmatter.dek}</p>
-              <p className="step-note">
-                <Link href={`/writing/${slug}`} aria-label={`Read: ${frontmatter.title}`}>
-                  Read it
-                </Link>
-              </p>
+              <p>{topic.line}</p>
+              <ul className="step-list">
+                {topic.essays.slice(0, SHOWN).map(({ slug, frontmatter }) => (
+                  <li key={slug}>
+                    <Link href={`/writing/${slug}`}>{frontmatter.title}</Link>
+                  </li>
+                ))}
+              </ul>
+              {topic.essays.length > SHOWN && (
+                <p className="step-note">
+                  <Link href={topicPath(topic)} aria-label={`See all the articles: ${topic.name}`}>
+                    See all {topic.essays.length}
+                  </Link>
+                </p>
+              )}
             </div>
           ))}
         </Stage>

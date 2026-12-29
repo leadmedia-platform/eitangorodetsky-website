@@ -10,6 +10,7 @@ import SchemaOrg from "@/components/global/SchemaOrg";
 import ScrollDepthTracker from "@/components/global/ScrollDepthTracker";
 import { getEssayArticleSchema, getBreadcrumbSchema, getFAQPageSchema } from "@/lib/structured-data";
 import { splitEssay } from "@/lib/essay-parts";
+import { getTopics, topicPath } from "@/lib/topics";
 import { SITE_URL } from "@/lib/constants";
 
 interface EssayPageProps {
@@ -64,13 +65,15 @@ export default async function EssayPage({ params }: EssayPageProps) {
   const fm = essay.frontmatter;
   const wordCount = essay.content.trim().split(/\s+/).filter(Boolean).length;
   const allEssays = getListedEssays();
-  // Always three: the hand-picked ones first, then same pillar, then newest.
+  // Hidden essays have no topic.
+  const topic = getTopics().find((t) => t.essays.some((e) => e.slug === slug));
+  // Always three: the hand-picked ones first, then the same topic, then newest.
   const picked = allEssays.filter((e) => fm.related?.includes(e.slug));
   const others = allEssays.filter((e) => e.slug !== slug && !picked.includes(e));
   const relatedEssays = [
     ...picked,
-    ...others.filter((e) => e.frontmatter.pillar === fm.pillar),
-    ...others.filter((e) => e.frontmatter.pillar !== fm.pillar),
+    ...others.filter((e) => topic?.slugs.includes(e.slug)),
+    ...others.filter((e) => !topic?.slugs.includes(e.slug)),
   ].slice(0, Math.max(3, picked.length));
 
   // The words sit on white and mint in turn. Pictures get a dark band of their own.
@@ -85,6 +88,7 @@ export default async function EssayPage({ params }: EssayPageProps) {
         data={getBreadcrumbSchema([
           { name: "Home", url: SITE_URL },
           { name: "Writing", url: `${SITE_URL}/writing` },
+          ...(topic ? [{ name: topic.name, url: `${SITE_URL}${topicPath(topic)}` }] : []),
           { name: fm.title, url: `${SITE_URL}/writing/${slug}` },
         ])}
       />
@@ -96,6 +100,11 @@ export default async function EssayPage({ params }: EssayPageProps) {
         <header className="on-dark">
           <Stage scene={[fm.picture ?? "book"]} label="A picture made of small lights">
             <div className="step">
+              {topic && (
+                <p className="step-label">
+                  <Link href={topicPath(topic)}>{topic.name}</Link>
+                </p>
+              )}
               <h1 className="display essay-title">{fm.title}</h1>
               {fm.dek && <p>{fm.dek}</p>}
             </div>
