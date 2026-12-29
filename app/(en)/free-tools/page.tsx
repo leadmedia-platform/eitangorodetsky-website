@@ -13,6 +13,11 @@ export const metadata: Metadata = {
 
 const TOOLS = [
   {
+    href: "/free-tools/call-the-plumber",
+    title: "Call the plumber",
+    line: "Your toilet is overflowing. Find the phone number on a terrible website before the water gets to the top. Two minutes.",
+  },
+  {
     href: "/free-tools/phone-is-ringing",
     title: "The phone is ringing",
     line: "Five people call. Choose what you say, then hear what they were thinking. Three minutes.",
