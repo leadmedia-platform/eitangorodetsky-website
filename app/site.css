@@ -444,6 +444,26 @@ body:has(.site) .site-head {
   max-width: 28em;
 }
 
+/* ---------- AI and automation check ---------- */
+.band-night {
+  background: var(--night);
+}
+.found {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 40px clamp(24px, 4vw, 64px);
+}
+.found strong {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--amber);
+  font-size: clamp(46px, 5.4vw, 80px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
 /* ---------- What I build with AI ---------- */
 .band-label {
   margin-bottom: 14px;

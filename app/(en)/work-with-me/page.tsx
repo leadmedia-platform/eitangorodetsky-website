@@ -133,6 +133,11 @@ export default function ServicesPage() {
             </div>
           ))}
         </div>
+        <p className="after-rows">
+          <Link href="/ai-check" className="big-link">
+            Already have AI or automations? I can check them
+          </Link>
+        </p>
       </section>
       <Ending />
     </div>

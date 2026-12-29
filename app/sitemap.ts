@@ -25,6 +25,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The 90 days, week by week
     { url: `${SITE_URL}/90-days`,                     changeFrequency: "monthly", priority: 0.9 },
 
+    // The fixed-price check of a business's AI and automations
+    { url: `${SITE_URL}/ai-check`,                    changeFrequency: "monthly", priority: 0.9 },
+
     // What I build with AI
     { url: `${SITE_URL}/ai`,                          changeFrequency: "monthly", priority: 0.8 },
 

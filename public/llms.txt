@@ -6,6 +6,7 @@
 - [Home](https://eitangorodetsky.com/): Which clients do you actually want? The website and the marketing are built around the answer, and every lead is tracked.
 - [Work](https://eitangorodetsky.com/building): Some websites Eitan has built: Aviad Tendler, Acorn, Temple of the Soul and Dry Ice Blasters.
 - [Services](https://eitangorodetsky.com/work-with-me): The website, then content, Google and Meta ads every month after that. How it goes, and common questions.
+- [AI and automation check](https://eitangorodetsky.com/ai-check): A fixed-price check of a business's chatbot, automations and AI tools: what is broken, what fails quietly, what it costs, and what to fix first.
 - [About](https://eitangorodetsky.com/about): From local businesses to leading 120 people, and back to small businesses.
 - [What I build with AI](https://eitangorodetsky.com/ai): How the work is done. The AI handles the execution, people make the decisions.
 - [Career](https://eitangorodetsky.com/career): Full professional history (888 Holdings, Catena Media, Betsson Group, Speed Media Group, TonyBet).
