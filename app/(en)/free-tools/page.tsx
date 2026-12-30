@@ -6,7 +6,7 @@ import Ending from "@/components/site/Ending";
 
 export const metadata: Metadata = {
   title: "Free tools for small businesses",
-  description: "Check what you own and what your agency owns, test your website’s words, and play two short games. Free, with nothing to sign up for.",
+  description: "Check what you own and what your agency owns, see who ChatGPT recommends, and play two short games. Free, with nothing to sign up for.",
   alternates: { canonical: "/free-tools" },
   openGraph: { title: "Free tools for small businesses", url: "/free-tools", type: "website" },
 };
@@ -31,16 +31,6 @@ const TOOLS = [
     href: "/free-tools/phone-is-ringing",
     title: "The phone is ringing",
     line: "Five people call. Choose what you say, then hear what they were thinking. Three minutes.",
-  },
-  {
-    href: "/free-tools/swap-test",
-    title: "The swap test",
-    line: "Paste the words from your website, and see which ones could be on anyone’s. Two minutes.",
-  },
-  {
-    href: "/why-clients-leave",
-    title: "Why clients leave",
-    line: "Guess what people complain about most, then see what 256 of them said. Two minutes.",
   },
 ];
 

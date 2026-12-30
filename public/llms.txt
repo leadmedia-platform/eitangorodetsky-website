@@ -14,11 +14,9 @@
 
 ## Free tools and original numbers
 - [Who does ChatGPT recommend on the Central Coast?](https://www.eitangorodetsky.com/who-chatgpt-recommends): 120 ChatGPT answers about plumbers, dentists and lawyers on the Central Coast, NSW, asked on 30 December 2026. The 80 businesses it named, how often, what they have in common, the method and a table to download.
-- [Why clients leave](https://www.eitangorodetsky.com/why-clients-leave): What 256 people complained about after using a therapist, dentist, lawyer or builder. Price was the main reason in 19 of them. Counted from public comments, with the method and a table to download.
 - [What do you own?](https://www.eitangorodetsky.com/free-tools/what-do-you-own): Seven questions to find out whether a business or its agency owns the domain, website, Google accounts, phone number and content, how to check each one, and an email that asks the agency for whatever is missing.
 - [Call the plumber](https://www.eitangorodetsky.com/free-tools/call-the-plumber): A two-minute game. Your toilet is overflowing and the plumber's phone number is hidden on a terrible website. It shows five things that stop people calling a small business.
 - [The phone is ringing](https://www.eitangorodetsky.com/free-tools/phone-is-ringing): A short game about answering the phone at a small business, with what to say to a caller who only asks the price.
-- [The swap test](https://www.eitangorodetsky.com/free-tools/swap-test): Paste the words from a website and see which sentences could be on anyone's.
 
 ## Writing (essays)
 - [Writing index](https://eitangorodetsky.com/writing): What Eitan is building, and what didn’t work. Real projects, real numbers.
